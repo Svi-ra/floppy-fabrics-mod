@@ -38,10 +38,10 @@ import zombie.core.skinnedmodel.population.ClothingItem;
  * <p>
  * A failure disables only the probe (never the rest of the mod).
  */
-final class GarmentProbe {
+public final class GarmentProbe {
     private GarmentProbe() {}
 
-    static volatile boolean enabled = false;
+    public static volatile boolean enabled = false;
     /** Rotation applied to the front hem chain (Bip01_DressFront* and FF_TestFront*), degrees; 0 = off. */
     static volatile float tiltDeg = 0f;
     /** Bone-local axis of that rotation: 0 = x, 1 = y, 2 = z. */
@@ -53,7 +53,7 @@ final class GarmentProbe {
      */
     static volatile int ffMode = 2;
     /** ClothingItem name (lower case) → model file to use instead, or "male|female" (Stage 0 test of the model swap). */
-    static final Map<String, String> swap = new ConcurrentHashMap<>();
+    public static final Map<String, String> swap = new ConcurrentHashMap<>();
 
     static volatile long calls, touched;
     private static volatile boolean hookSeen, swapSeen, failed;
@@ -69,7 +69,7 @@ final class GarmentProbe {
     // ------------------------------------------------------------------ hooks
 
     /** Exit of {@code AnimatedModelInstanceRenderData.initMatrixPalette()}. */
-    static void onPalette(AnimatedModel.AnimatedModelInstanceRenderData data) {
+    public static void onPalette(AnimatedModel.AnimatedModelInstanceRenderData data) {
         if (!enabled || failed) return;
         try {
             calls++;
@@ -141,7 +141,7 @@ final class GarmentProbe {
     }
 
     /** Exit of {@code ClothingItem.getModel(boolean)}. */
-    static String onGetModel(ClothingItem item, boolean female, String model) {
+    public static String onGetModel(ClothingItem item, boolean female, String model) {
         if (swap.isEmpty() || item == null || item.mame == null) return model;
         String to = swap.get(item.mame.toLowerCase(Locale.ROOT));
         if (to == null) return model;
