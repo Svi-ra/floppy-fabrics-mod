@@ -13,6 +13,11 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
   options is kept.
 
 ### Fixed
+- **Mod options did nothing when the mod was enabled only in a save** (D116, FF-16): ZombieBuddy exposes a jar's
+  Lua globals only for mods active in the main-menu list at start-up, so `FloppyFabricsOptions.lua` had nothing to
+  call and every option stayed at its default. `SavedOptions` now reads `Lua/ModOptions.ini` on the Java side when a
+  world starts and whenever the file changes, and applies it through the same setters. Tolerates entries glued
+  together without line breaks (seen in a real file).
 - **Nothing worked on B42.23** (D114, FF-1): 42.23 removed `PerformanceSettings.fboRenderChunk` with the old
   renderer, and the jar read it directly in `SpriteMesh.begin` and `LayerGuard`, so the first cloth draw threw
   `NoSuchFieldError`. `RenderPathCompat` looks the field up once by name and treats a missing field as `true`; one jar

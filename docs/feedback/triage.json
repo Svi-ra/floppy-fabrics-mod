@@ -72,7 +72,7 @@
    "kind": "request",
    "status": "fixed",
    "area": "sound",
-   "notes": "Default volume 0.4 (was 0.8); saved values kept. FAQ entry on the mod page points to the slider.",
+   "notes": "Default volume 0.4 (was 0.8); saved values kept. FAQ entry on the mod page points to the slider. Related: FF-16 made the slider do nothing for players who enabled the mod only in a save.",
    "fixed_in": "next upload"
   },
   "FF-11": {
@@ -112,6 +112,14 @@
    "status": "fixed",
    "area": "mod page",
    "notes": "Answered in comments: purely visual. Worth a line on the mod page."
+  },
+  "FF-16": {
+   "title": "Mod options do nothing when the mod is enabled only in the save (not in the main menu)",
+   "kind": "bug",
+   "status": "fixed",
+   "area": "options / ZombieBuddy",
+   "notes": "Found 2026-12-15 while testing: ZombieBuddy exposes the jar's Lua globals only for mods active in the main-menu mod list at game start. Enabled per save only, the jar still loads and patches, but FloppyFabrics_* globals are missing, so FloppyFabricsOptions cannot apply anything (console: 'Lua global missing'). Volume, wind, quality, switches stay at Java defaults. Likely behind the 'too loud, how to turn it down' reports (FF-10). Fix options: Java reads the saved ModOptions values itself at world start, or expose the globals later. Fixed by D116 (SavedOptions), verified in game 2026-12-15.",
+   "fixed_in": "next upload"
   }
  },
  "items": {

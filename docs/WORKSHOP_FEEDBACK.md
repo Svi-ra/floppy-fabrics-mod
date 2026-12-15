@@ -82,6 +82,13 @@ Fixed in repo (commit 32e2908), in Pending of WORKSHOP_UPDATE_NOTES; reply once 
 
 - 2026-11-28 [Rossinauta](https://steamcommunity.com/sharedfiles/filedetails/comments/3842366760): Hi! Bug report (FloppyFabrics 0.8.0, B42.22 multiplayer client): FabricSound$Voice calls emitter.setPitch() for both loops on every frame. Vanilla FMODSoundEmitter.setPitch() writes "Set pitch for Instance" to the log on every call, so with a few fabrics nearby the client log gets about 300–500 l...
 
+### FF-16 — Mod options do nothing when the mod is enabled only in the save (not in the main menu)
+
+`bug` · `fixed` · area: options / ZombieBuddy · reports: 0, fixed in next upload
+
+Found 2026-12-15 while testing: ZombieBuddy exposes the jar's Lua globals only for mods active in the main-menu mod list at game start. Enabled per save only, the jar still loads and patches, but FloppyFabrics_* globals are missing, so FloppyFabricsOptions cannot apply anything (console: 'Lua global missing'). Volume, wind, quality, switches stay at Java defaults. Likely behind the 'too loud, how to turn it down' reports (FF-10). Fix options: Java reads the saved ModOptions values itself at world start, or expose the globals later. Fixed by D116 (SavedOptions), verified in game 2026-12-15.
+
+
 ### FF-7 — ZombieBuddy says the mod is invalid, Trust button disabled
 
 `compat` · `fixed` · area: ZombieBuddy · reports: 2, fixed in 0.8.0
@@ -103,7 +110,7 @@ D109 stopped WindSway's GrassCapture redrawing our cloths. Confirm with the repo
 
 `request` · `fixed` · area: sound · reports: 2, fixed in next upload
 
-Default volume 0.4 (was 0.8); saved values kept. FAQ entry on the mod page points to the slider.
+Default volume 0.4 (was 0.8); saved values kept. FAQ entry on the mod page points to the slider. Related: FF-16 made the slider do nothing for players who enabled the mod only in a save.
 
 - 2026-11-22 [Alkanshel](https://steamcommunity.com/sharedfiles/filedetails/comments/3842366760): after using it for a bit, the volume is too loud. needs to be reduced by at least 50%.
 - 2026-11-26 [JKbytheway](https://steamcommunity.com/sharedfiles/filedetails/comments/3842366760): Any way to turn down the sound of the flags? it's super loud for me. Aside from that this is a very cool mod.

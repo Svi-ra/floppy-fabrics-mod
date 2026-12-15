@@ -10,6 +10,8 @@ lives in `CHANGELOG.md` and `DECISIONS.md`.
 
 ## Pending (next upload)
 
+- **Fixed:** the settings in Options > Mods > Floppy Fabrics (sound volume, wind, quality, switches) did nothing
+  if the mod was enabled only for a save and not in the main menu's mod list. They now always apply.
 - **New option:** awnings, tarps and market canopies now have their own switch in Options > Mods > Floppy Fabrics,
   separate from bunting and string lights.
 - **Changed:** fabric sounds are quieter by default. If you already set the volume yourself, your setting is kept.

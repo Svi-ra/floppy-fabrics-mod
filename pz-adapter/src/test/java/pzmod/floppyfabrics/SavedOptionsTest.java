@@ -1,0 +1,109 @@
+package pzmod.floppyfabrics;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.junit.jupiter.api.Test;
+
+/** FF-16: reading ModOptions.ini on the Java side, and keeping its presets equal to FloppyFabricsOptions.lua. */
+class SavedOptionsTest {
+
+    private static String optionsLua() throws Exception {
+        Path p = Path.of(System.getProperty("floppyfabrics.modDir", "../mod"), "42", "media", "lua", "client",
+                "FloppyFabrics", "FloppyFabricsOptions.lua");
+        return Files.readString(p, StandardCharsets.UTF_8);
+    }
+
+    @Test
+    void parsesOnlyThisModsLines() {
+        Map<String, String> v = SavedOptions.parse(List.of(
+                "VERSION = 1",
+                "tickbox|OtherMod|enable|false",
+                "tickbox|FloppyFabrics|enable|false",
+                "slider|FloppyFabrics|soundVolume|0.25 ",
+                "combobox|FloppyFabrics|windPreset|2",
+                "garbage"));
+        assertEquals(Map.of("enable", "false", "soundVolume", "0.25", "windPreset", "2"), v);
+    }
+
+    @Test
+    void readsEntriesGluedWithoutLineBreaks() {
+        // seen in a real ModOptions.ini: the tail of the file written with no separators at all
+        Map<String, String> v = SavedOptions.parse(List.of(
+                "slider|FloppyFabrics|soundVolume|0.8",
+                "tickbox|PerfectPixelTextures|vehicles|truetickbox|FloppyFabrics|canopies|falseslider|FloppyFabrics|soundVolume|0.15tickbox|WindSway|enable|false"));
+        assertEquals("false", v.get("canopies"));
+        assertEquals("0.15", v.get("soundVolume")); // the later entry wins
+        assertEquals(2, v.size());
+    }
+
+    @Test
+    void resolvesPresetsAndSwitches() {
+        SavedOptions.Settings s = SavedOptions.resolve(Map.of(
+                "enable", "false", "windPreset", "2", "qualityPreset", "1",
+                "canopies", "false", "decorations", "true", "soundVolume", "0.1"));
+        assertFalse(s.enabled);
+        assertEquals(0.0, s.windMin);
+        assertEquals(0.25, s.windMax);
+        assertEquals(0.5, s.detail);
+        assertEquals(16, s.cap);
+        assertEquals(6, s.lod);
+        assertEquals(25, s.sim);
+        assertFalse(s.canopies);
+        assertTrue(s.decorations);
+        assertEquals(0.1, s.volume, 1e-9);
+    }
+
+    @Test
+    void customPresetsUseTheSliders() {
+        SavedOptions.Settings s = SavedOptions.resolve(Map.of(
+                "windPreset", "5", "windMin", "0.3", "windMax", "0.6",
+                "qualityPreset", "5", "detail", "1.5", "maxActive", "96", "simDistance", "90"));
+        assertEquals(0.3, s.windMin, 1e-9);
+        assertEquals(0.6, s.windMax, 1e-9);
+        assertEquals(1.5, s.detail, 1e-9);
+        assertEquals(96, s.cap, 1e-9);
+        assertEquals(90, s.sim, 1e-9);
+        assertEquals(24, s.lod, 1e-9); // 90 × 12 / 45
+    }
+
+    @Test
+    void missingValuesKeepTheOptionDefaults() throws Exception {
+        SavedOptions.Settings s = SavedOptions.resolve(Map.of());
+        assertTrue(s.enabled && s.interactions && s.curtains && s.curtainLight && s.decorations && s.canopies);
+        assertEquals(0.0, s.windMin);
+        assertEquals(1.0, s.windMax);
+        assertEquals(45, s.sim);
+        // the Java default volume is the slider's default in the Lua options
+        Matcher m = Pattern.compile("addSlider\\(\"soundVolume\",[^,]+,\\s*[\\d.]+,\\s*[\\d.]+,\\s*[\\d.]+,\\s*([\\d.]+)")
+                .matcher(optionsLua());
+        assertTrue(m.find());
+        assertEquals(Double.parseDouble(m.group(1)), s.volume, 1e-9);
+        assertEquals(s.volume, FabricSound.volume, 1e-6);
+    }
+
+    @Test
+    void presetsMatchTheLuaOptions() throws Exception {
+        String lua = optionsLua();
+        List<double[]> wind = new ArrayList<>();
+        Matcher w = Pattern.compile("\\{\\s*([\\d.]+),\\s*([\\d.]+)\\s*\\},\\s*--").matcher(
+                lua.substring(lua.indexOf("local windPresets"), lua.indexOf("local qualityPresets")));
+        while (w.find()) wind.add(new double[]{Double.parseDouble(w.group(1)), Double.parseDouble(w.group(2))});
+        assertEquals(SavedOptions.WIND.length, wind.size());
+        for (int i = 0; i < wind.size(); i++) assertArrayEquals(SavedOptions.WIND[i], wind.get(i), 1e-9, "wind " + i);
+
+        List<double[]> quality = new ArrayList<>();
+        Matcher q = Pattern.compile("detail = ([\\d.]+),\\s*cap = (\\d+),\\s*lod = (\\d+),\\s*sim = (\\d+)").matcher(lua);
+        while (q.find()) quality.add(new double[]{Double.parseDouble(q.group(1)), Double.parseDouble(q.group(2)),
+                Double.parseDouble(q.group(3)), Double.parseDouble(q.group(4))});
+        assertEquals(SavedOptions.QUALITY.length, quality.size());
+        for (int i = 0; i < quality.size(); i++) assertArrayEquals(SavedOptions.QUALITY[i], quality.get(i), 1e-9, "quality " + i);
+    }
+}

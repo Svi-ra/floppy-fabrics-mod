@@ -551,6 +551,11 @@ public final class Hooks {
             }
         }
         try {
+            SavedOptions.tick(); // FF-16: options work even when the Lua globals were never exposed
+        } catch (Throwable t) {
+            FloppyFabrics.warn("mod options: " + t);
+        }
+        try {
             FabricSound.update(); // after every cloth of this frame has reported (D111); stops all when inactive
         } catch (Throwable t) {
             // sound is never worth the cloth: drop it for the session, keep the simulation

@@ -1381,3 +1381,14 @@ CANOPY → canopies); `FloppyFabrics_canopies(bool)` clears only the canopy inst
 kept, so a saved value still applies to strings. Not done here: per-tile sway or hiding the seam itself.
 Also in this pass (FF-10): default sound volume 0.4 instead of 0.8; the option keeps a player's saved value.
 
+**D116 · Mod options applied from Java (FF-16).** ZombieBuddy exposes `@LuaMethod` globals only for jars of mods active
+in the main-menu mod list at game start. Enabled only in a save, the jar loads and patches but `FloppyFabrics_*` are
+nil, so the options file had nothing to call (console: `Lua global missing`). Players who wanted quieter sound could
+not get it (FF-10). *Fix:* `SavedOptions.tick()` from `Hooks.onUiRender` (main thread): at a new world, then every 120
+UI frames if the file's mtime changed, it reads `<cache>/Lua/ModOptions.ini`, keeps this mod's entries (regex over the
+whole text, later entry wins: a real file had entries glued with no separator) and applies them through the
+`LuaApi` setters, with the wind and quality presets resolved as in `FloppyFabricsOptions.lua`. A test parses the Lua
+presets and the slider default so the two sides cannot drift. With the globals present both sides apply the same
+values. Verified in-game on 42.23.0 with the mod off the main-menu list: globals missing, options applied from the
+file (`canopies=false`, volume 0.15), and a mid-game edit of the file re-applied within two seconds.
+
