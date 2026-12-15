@@ -47,7 +47,7 @@ final class Detail {
         Instances.clear();
         Runs.clearCaches();
         Decorations.clear();
-        FloppyFabrics.log("simulation detail " + p + "x");
+        FloppyFabrics.debug("simulation detail " + p + "x");
         return true;
     }
 

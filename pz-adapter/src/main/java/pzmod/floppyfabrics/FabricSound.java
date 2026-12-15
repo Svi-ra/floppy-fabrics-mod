@@ -303,7 +303,7 @@ final class FabricSound {
                 pitchAccess = 1;
             } catch (Throwable t) {
                 pitchAccess = -1;
-                System.out.println("FloppyFabrics: fabric sound pitch unavailable (" + t + ")");
+                FloppyFabrics.warn("fabric sound pitch unavailable (" + t + ")");
             }
         }
         return pitchAccess == 1 && fInstances.getDeclaringClass().isInstance(e);
@@ -318,7 +318,7 @@ final class FabricSound {
             }
         } catch (Throwable t) {
             pitchAccess = -1;
-            System.out.println("FloppyFabrics: fabric sound pitch disabled (" + t + ")");
+            FloppyFabrics.warn("fabric sound pitch disabled (" + t + ")");
         }
     }
 

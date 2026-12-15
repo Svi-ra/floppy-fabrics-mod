@@ -5,6 +5,9 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Changed
+- **Quiet console** (D118): the mod no longer floods console.txt (the status line was printed for every option
+  applied). A session now logs the version, one status line per world and real warnings/errors;
+  `FloppyFabrics_verbose(true)` brings back the diagnostics.
 - **The jar is signed again** (D117): ZombieBuddy shows svi_ra as the author and players can trust the author once,
   so later updates load without the approval prompt. The key now comes from ZombieBuddy's authors registry, not
   only the Steam profile, which removes the "invalid ZBS" block of 0.7.0.

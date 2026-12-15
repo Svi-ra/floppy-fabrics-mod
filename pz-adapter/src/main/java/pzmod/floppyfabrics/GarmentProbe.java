@@ -75,7 +75,7 @@ public final class GarmentProbe {
             calls++;
             if (!hookSeen) {
                 hookSeen = true;
-                FloppyFabrics.log("garment probe: palette hook is live (thread " + Thread.currentThread().getName() + ")");
+                FloppyFabrics.debug("garment probe: palette hook is live (thread " + Thread.currentThread().getName() + ")");
             }
             ModelInstance inst = data.modelInstance;
             if (inst == null || inst.model == null || inst.model.isStatic) return;
@@ -136,7 +136,7 @@ public final class GarmentProbe {
         } catch (Throwable t) {
             failed = true;
             FloppyFabrics.warn("garment probe failed, probe disabled: " + t);
-            for (StackTraceElement e : t.getStackTrace()) FloppyFabrics.log("    at " + e);
+            for (StackTraceElement e : t.getStackTrace()) FloppyFabrics.debug("    at " + e);
         }
     }
 
@@ -149,7 +149,7 @@ public final class GarmentProbe {
         if (bar >= 0) to = female ? to.substring(bar + 1) : to.substring(0, bar);
         if (!swapSeen) {
             swapSeen = true;
-            FloppyFabrics.log("garment probe: model swap live, " + item.mame + ": " + model + " -> " + to);
+            FloppyFabrics.debug("garment probe: model swap live, " + item.mame + ": " + model + " -> " + to);
         }
         return to;
     }
@@ -174,17 +174,17 @@ public final class GarmentProbe {
                 p.getX(), p.getY(), p.getZ(),
                 slot.model != null && slot.model.animPlayer != null ? slot.model.animPlayer.getRenderedAngle() : "?",
                 all.size()));
-        FloppyFabrics.log(sb.toString());
+        FloppyFabrics.debug(sb.toString());
         for (ModelInstance mi : all) {
             if (mi.model == null) continue;
             String name = modelName(mi.model);
             if (mi.model.isStatic || !(mi.model.tag instanceof SkinningData sd)) {
-                FloppyFabrics.log("  " + name + " static");
+                FloppyFabrics.debug("  " + name + " static");
                 continue;
             }
             SkinningData skel = mi.animPlayer != null ? mi.animPlayer.getSkinningData() : null;
             String item = mi.getItemVisual() != null ? String.valueOf(mi.getItemVisual().getItemType()) : "-";
-            FloppyFabrics.log("  " + name + " item=" + item + " bones=" + sd.boneIndices.size()
+            FloppyFabrics.debug("  " + name + " item=" + item + " bones=" + sd.boneIndices.size()
                     + " skeleton=" + (skel != null ? skel.boneIndices.size() : -1) + " extras=" + extras(sd, skel));
         }
         AnimationPlayer ap = slot.model != null ? slot.model.animPlayer : null;
@@ -196,7 +196,7 @@ public final class GarmentProbe {
                 Matrix4f m = PZMath.convertMatrix(ap.getModelTransformAt(i), new Matrix4f()).transpose();
                 Vector3f pos = m.getTranslation(new Vector3f());
                 Vector3f ax = m.getColumn(0, new Vector3f()), ay = m.getColumn(1, new Vector3f()), az = m.getColumn(2, new Vector3f());
-                FloppyFabrics.log(String.format(Locale.ROOT,
+                FloppyFabrics.debug(String.format(Locale.ROOT,
                         "  bone %-20s #%2d pos=(%.3f, %.3f, %.3f) x=(%.2f,%.2f,%.2f) y=(%.2f,%.2f,%.2f) z=(%.2f,%.2f,%.2f) scale=%.3f",
                         bone, i, pos.x, pos.y, pos.z, ax.x, ax.y, ax.z, ay.x, ay.y, ay.z, az.x, az.y, az.z, ax.length()));
             }
@@ -263,7 +263,7 @@ public final class GarmentProbe {
     }
 
     private static void logModel(String name, SkinningData sd, SkinningData skel) {
-        FloppyFabrics.log("garment probe: model " + name + " bones=" + sd.boneIndices.size() + " skeleton="
+        FloppyFabrics.debug("garment probe: model " + name + " bones=" + sd.boneIndices.size() + " skeleton="
                 + skel.boneIndices.size() + " extras=" + extras(sd, skel));
     }
 }

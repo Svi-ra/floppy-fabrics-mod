@@ -95,7 +95,7 @@ public final class FlagRegistry {
                     FloppyFabrics.warn("could not read " + f + ": " + t);
                 }
             }
-            FloppyFabrics.log("loaded " + byName.size() + " flag definitions (" + total + " entries) from " + files.size() + " file(s)");
+            FloppyFabrics.debug("loaded " + byName.size() + " flag definitions (" + total + " entries) from " + files.size() + " file(s)");
             preloadTextures();
         } catch (Throwable t) {
             // a broken data setup disables nothing else: the mod simply has no flags
@@ -124,7 +124,7 @@ public final class FlagRegistry {
         for (String err : parsed.errors()) FloppyFabrics.warn(err + " — entry skipped");
         for (FlagDef def : parsed.flags()) {
             FlagDef prev = byName.put(def.sprite, def);
-            if (prev != null) FloppyFabrics.log(source + ": " + def.sprite + " overrides entry from " + prev.source);
+            if (prev != null) FloppyFabrics.debug(source + ": " + def.sprite + " overrides entry from " + prev.source);
         }
         // a lit light draws its "<tileset>_on_<index>" sprite on top (IsoObject.renderAnimatedAttachments, D84): the same
         // definition bends it, through the same object's instance, so the glow follows the bulbs

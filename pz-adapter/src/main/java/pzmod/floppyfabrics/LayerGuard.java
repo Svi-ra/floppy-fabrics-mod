@@ -57,7 +57,7 @@ final class LayerGuard {
             int n = LayerRoute.apply();
             if (n > 0) {
                 int chunks = LayerRoute.invalidateLoadedChunks();
-                FloppyFabrics.log("depth-flag layer route: " + n + " sprites set to draw per frame ("
+                FloppyFabrics.debug("depth-flag layer route: " + n + " sprites set to draw per frame ("
                         + LayerRoute.markedCount() + " in total), " + chunks + " chunks re-baked");
             }
         }
@@ -69,7 +69,7 @@ final class LayerGuard {
         switch (watch.onFrame(true, hookSeen)) { // only called on frames the world was drawn
             case CONFIRMED -> {
                 hookState = watch.retried() ? "restored" : "ok";
-                if (watch.retried()) FloppyFabrics.log("layer hook restored after re-applying FBORenderCell");
+                if (watch.retried()) FloppyFabrics.debug("layer hook restored after re-applying FBORenderCell");
             }
             case RETRANSFORM -> {
                 hookState = "missing";
@@ -84,7 +84,7 @@ final class LayerGuard {
                     watch.stop();
                 } else {
                     LayerRoute.invalidateLoadedChunks();
-                    FloppyFabrics.log("FBORenderCell re-applied; checking the layer hook again");
+                    FloppyFabrics.debug("FBORenderCell re-applied; checking the layer hook again");
                 }
             }
             case GIVE_UP -> {

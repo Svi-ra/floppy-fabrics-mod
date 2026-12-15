@@ -85,8 +85,21 @@ public final class FloppyFabrics {
         return enabled && !failed;
     }
 
+    /**
+     * Verbose diagnostics, off in normal play so console.txt stays clean (release rule: a session logs the version
+     * line, one status line per world, and warnings/errors only). On with {@code FloppyFabrics_verbose(true)} or
+     * {@code -Dfloppyfabrics.verbose=true}.
+     */
+    static volatile boolean verbose = Boolean.getBoolean("floppyfabrics.verbose");
+
+    /** Always printed: only for the version line, the per-world status line and explicit console commands. */
     static void log(String msg) {
         System.out.println(TAG + msg);
+    }
+
+    /** Printed only when {@link #verbose} is on. */
+    static void debug(String msg) {
+        if (verbose) System.out.println(TAG + msg);
     }
 
     static void warn(String msg) {

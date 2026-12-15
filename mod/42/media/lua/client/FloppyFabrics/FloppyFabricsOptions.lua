@@ -19,16 +19,11 @@ if not PZAPI or not PZAPI.ModOptions then return end
 local FloppyFabricsOptions = {}
 local warned = {}
 
--- The Java globals are absent when ZombieBuddy did not load the jar: then there is nothing to set.
+-- The Java globals are absent when the mod is enabled only in a save (ZombieBuddy exposes them only for mods on the
+-- main-menu list) or the jar was not loaded. Nothing to print then: the Java side reads ModOptions.ini itself (D116).
 local function call(name, ...)
     local fn = _G[name]
-    if not fn then
-        if not warned[name] then
-            warned[name] = true
-            print("[FloppyFabrics] Lua global missing: " .. name)
-        end
-        return
-    end
+    if not fn then return end
     local ok, err = pcall(fn, ...)
     if not ok and not warned[name] then
         warned[name] = true

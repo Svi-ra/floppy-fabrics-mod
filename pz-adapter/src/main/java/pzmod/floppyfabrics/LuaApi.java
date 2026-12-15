@@ -10,6 +10,7 @@ import zombie.iso.weather.ClimateManager;
  * the class has static {@code @LuaMethod(global = true)} methods in our package; instantiated via the no-arg constructor.
  * <pre>
  *   FloppyFabrics_status()            -> one-line state + counters
+ *   FloppyFabrics_verbose(bool)       -> diagnostic lines in console.txt (off by default: clean console)
  *   FloppyFabrics_debug(true|false)   -> pulsing magenta overlay on rendered flags (on by default in Phase 2)
  *   FloppyFabrics_setEnabled(bool)    -> turn the mod off/on for this session (off = flags re-baked as vanilla)
  *   FloppyFabrics_wind()              -> current climate wind values + player position (for checking direction conventions)
@@ -41,8 +42,23 @@ import zombie.iso.weather.ClimateManager;
 public final class LuaApi {
     public LuaApi() {}
 
+    /** Logs the status line: on request from the console, and once per world (LayerGuard) for bug reports. */
     @LuaMethod(name = "FloppyFabrics_status", global = true)
     public static String status() {
+        String s = statusLine();
+        FloppyFabrics.log(s);
+        return s;
+    }
+
+    /** Verbose diagnostics in console.txt (debug lines); off by default. */
+    @LuaMethod(name = "FloppyFabrics_verbose", global = true)
+    public static String verbose(boolean on) {
+        FloppyFabrics.verbose = on;
+        return statusLine();
+    }
+
+    /** The status line, not printed: every setter returns it to the Lua caller. */
+    static String statusLine() {
         String s = "FloppyFabrics " + FloppyFabrics.VERSION + " enabled=" + FloppyFabrics.enabled + " failed=" + FloppyFabrics.failed
                 + " debugOverlay=" + FloppyFabrics.debugOverlay + " mesh=" + FloppyFabrics.useMesh + " depthBias=" + FloppyFabrics.depthBias + "@" + FloppyFabrics.depthBiasAmount
                 + " flagsDefined=" + FlagRegistry.size()
@@ -67,7 +83,6 @@ public final class LuaApi {
                         FloppyFabrics.interactions, FloppyFabrics.blockHeight, Scheduler.lastBlocked, Scheduler.lastContact,
                         Scheduler.lastBodies)
                 + " | " + FloppyFabrics.stats;
-        FloppyFabrics.log(s);
         return s;
     }
 
@@ -89,7 +104,7 @@ public final class LuaApi {
     public static String windBand(double min, double max) {
         WindProvider.bandMin = (float) Math.max(0.0, Math.min(1.0, min));
         WindProvider.bandMax = (float) Math.max(0.0, Math.min(1.0, max));
-        return status();
+        return statusLine();
     }
 
     /**
@@ -106,7 +121,7 @@ public final class LuaApi {
     @LuaMethod(name = "FloppyFabrics_simDistance", global = true)
     public static String simDistance(double tiles) {
         FloppyFabrics.simDistance = (float) Math.max(5.0, Math.min(200.0, tiles));
-        return status();
+        return statusLine();
     }
 
     /** Strings (bunting, string lights) move (default on). Off: drawn as vanilla. Canopies have their own switch. */
@@ -114,7 +129,7 @@ public final class LuaApi {
     public static String decorations(boolean on) {
         FloppyFabrics.decorations = on;
         if (!on) Decorations.clearLines();
-        return status();
+        return statusLine();
     }
 
     /** Awnings, tarps and market canopies move (default on). Off: drawn as vanilla (FF-11). */
@@ -122,14 +137,14 @@ public final class LuaApi {
     public static String canopies(boolean on) {
         FloppyFabrics.canopies = on;
         if (!on) Decorations.clearCanopies();
-        return status();
+        return statusLine();
     }
 
     /** Players, zombies, vehicles and scenery interact with flags (on by default). Off = wind only, as in 0.1.0. */
     @LuaMethod(name = "FloppyFabrics_interactions", global = true)
     public static String interactions(boolean on) {
         FloppyFabrics.interactions = on;
-        return status();
+        return statusLine();
     }
 
     /**
@@ -139,7 +154,7 @@ public final class LuaApi {
     @LuaMethod(name = "FloppyFabrics_blockHeight", global = true)
     public static String blockHeight(double metres) {
         FloppyFabrics.blockHeight = (float) Math.max(0.0, Math.min(10.0, metres));
-        return status();
+        return statusLine();
     }
 
     /**
@@ -151,7 +166,7 @@ public final class LuaApi {
         boolean was = FloppyFabrics.curtains;
         FloppyFabrics.curtains = on;
         if (was != on) FloppyFabrics.invalidateReclassified();
-        return status();
+        return statusLine();
     }
 
     /** Daylight flickers into the room past a closed curtain the wind lifts off an open window (default on). */
@@ -159,21 +174,21 @@ public final class LuaApi {
     public static String curtainLight(boolean on) {
         FloppyFabrics.curtainLight = on;
         if (!on) CurtainLight.removeAll();
-        return status();
+        return statusLine();
     }
 
     /** Strength of that light (lamppost level before the engine's ×2) at a fully lifted curtain; clamped to [0, 0.5]. */
     @LuaMethod(name = "FloppyFabrics_curtainLightGain", global = true)
     public static String curtainLightGain(double x) {
         FloppyFabrics.curtainLightGain = (float) Math.max(0.0, Math.min(0.5, x));
-        return status();
+        return statusLine();
     }
 
     /** Fraction of the outside wind that reaches a curtain through a fully open window; clamped to [0, 4]. */
     @LuaMethod(name = "FloppyFabrics_curtainExposure", global = true)
     public static String curtainExposure(double x) {
         FloppyFabrics.curtainExposure = (float) Math.max(0.0, Math.min(4.0, x));
-        return status();
+        return statusLine();
     }
 
     /** Dev: make the next flag draw throw, to verify fail-once → disabled for the session → vanilla flags. */
@@ -186,50 +201,50 @@ public final class LuaApi {
     @LuaMethod(name = "FloppyFabrics_overlay", global = true)
     public static String overlay(boolean on) {
         FloppyFabrics.overlay = on;
-        return status();
+        return statusLine();
     }
 
     @LuaMethod(name = "FloppyFabrics_stress", global = true)
     public static String stress(double n) {
         FloppyFabrics.stress = (int) Math.max(1, Math.min(64, Math.round(n)));
-        return status();
+        return statusLine();
     }
 
     @LuaMethod(name = "FloppyFabrics_setCap", global = true)
     public static String setCap(double n) {
         FloppyFabrics.maxActive = (int) Math.max(1, Math.min(1024, Math.round(n)));
-        return status();
+        return statusLine();
     }
 
     @LuaMethod(name = "FloppyFabrics_lodDistance", global = true)
     public static String lodDistance(double tiles) {
         FloppyFabrics.lodDistance = (float) Math.max(0.0, Math.min(200.0, tiles));
-        return status();
+        return statusLine();
     }
 
     @LuaMethod(name = "FloppyFabrics_debug", global = true)
     public static String debug(boolean on) {
         FloppyFabrics.debugOverlay = on;
-        return status();
+        return statusLine();
     }
 
     @LuaMethod(name = "FloppyFabrics_mesh", global = true)
     public static String mesh(boolean on) {
         FloppyFabrics.useMesh = on;
-        return status();
+        return statusLine();
     }
 
     @LuaMethod(name = "FloppyFabrics_depthBias", global = true)
     public static String depthBias(boolean on) {
         FloppyFabrics.depthBias = on;
-        return status();
+        return statusLine();
     }
 
     /** Sets the wall-flag depth bias (depth units, clamped to [0, 0.003]); 5e-5 = vanilla's highlight bias. */
     @LuaMethod(name = "FloppyFabrics_depthBiasAmount", global = true)
     public static String depthBiasAmount(double amount) {
         FloppyFabrics.depthBiasAmount = (float) Math.max(0.0, Math.min(0.003, amount));
-        return status();
+        return statusLine();
     }
 
     /** Dev: force the wind to {@code kph} at {@code angleDeg} (same convention as ClimateManager.getWindAngleDegrees). */
@@ -238,13 +253,13 @@ public final class LuaApi {
         WindProvider.forcedSpeed = (float) Math.max(0.0, Math.min(200.0, kph)) / 3.6f;
         WindProvider.forcedAngleDeg = (float) (((angleDeg % 360.0) + 360.0) % 360.0);
         WindProvider.forced = true;
-        return status();
+        return statusLine();
     }
 
     @LuaMethod(name = "FloppyFabrics_forceWindOff", global = true)
     public static String forceWindOff() {
         WindProvider.forced = false;
-        return status();
+        return statusLine();
     }
 
     @LuaMethod(name = "FloppyFabrics_setEnabled", global = true)
@@ -256,7 +271,7 @@ public final class LuaApi {
         } else if (on) {
             FloppyFabrics.enabled = true; // flags are picked up again as their chunks re-render (depth bits: next frame)
         }
-        return status();
+        return statusLine();
     }
 
     @LuaMethod(name = "FloppyFabrics_wind", global = true)

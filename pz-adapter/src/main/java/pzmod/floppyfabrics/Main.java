@@ -23,6 +23,6 @@ public final class Main {
         }
         FloppyFabrics.log("v" + FloppyFabrics.VERSION + " loaded (ZombieBuddy " + zb + ", game " + game + ", java "
                 + System.getProperty("java.version") + "). Flags file is read on first use: " + FlagRegistry.FLAGS_PATH);
-        FloppyFabrics.log("Lua: FloppyFabrics_status(), FloppyFabrics_debug(bool), FloppyFabrics_mesh(bool), FloppyFabrics_depthBias(bool), FloppyFabrics_forceWind(kph, deg), FloppyFabrics_forceWindOff(), FloppyFabrics_overlay(bool), FloppyFabrics_stress(n), FloppyFabrics_setCap(n), FloppyFabrics_lodDistance(tiles), FloppyFabrics_setEnabled(bool), FloppyFabrics_wind()");
+        FloppyFabrics.debug("Lua: FloppyFabrics_status(), FloppyFabrics_debug(bool), FloppyFabrics_mesh(bool), FloppyFabrics_depthBias(bool), FloppyFabrics_forceWind(kph, deg), FloppyFabrics_forceWindOff(), FloppyFabrics_overlay(bool), FloppyFabrics_stress(n), FloppyFabrics_setCap(n), FloppyFabrics_lodDistance(tiles), FloppyFabrics_setEnabled(bool), FloppyFabrics_wind()");
     }
 }

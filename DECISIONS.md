@@ -1399,3 +1399,14 @@ Verified: ZombieBuddy 2.3.4's verifier returns ValidSignature from the registry 
 unresolvable; in game the approval dialog names svi_ra and offers *Trust author*. `zbsSigningPaused = false`.
 Remaining risk: a player who can reach neither GitHub nor Steam and has no cached registry still gets "invalid ZBS";
 check `ZBS verification invalid ... detailedMessage=` in their console.txt.
+
+**D118 · Clean console in normal play.** Every option setter returned `LuaApi.status()`, which also printed the full
+status line, so applying the options (Lua, and since D116 Java as well) wrote about two dozen status lines; several
+one-off diagnostics (layer route, first flag seen, Lua help, simulation detail, options applied) printed too, and the
+options file printed "Lua global missing" for every setter when the mod was enabled per save. Now a normal session
+prints the version line, one status line per world, and WARN/ERROR only. Setters return `statusLine()` without
+printing; the rest goes through `FloppyFabrics.debug`, on with `FloppyFabrics_verbose(true)` or
+`-Dfloppyfabrics.verbose=true`. `ConsoleOutputTest` fails on any other `System.out`, an unlisted
+`FloppyFabrics.log`, or a Lua `print` that is not a failure. Verified in game: 2 `[FloppyFabrics]` lines after loading
+a world. Rule recorded in `CLAUDE.md` (deploy rules).
+

@@ -44,7 +44,7 @@ final class WindSwayCompat {
                 Class<?> c = Class.forName("pzmod.windsway.BatchSequencer", false, WindSwayCompat.class.getClassLoader());
                 MethodHandles.Lookup l = MethodHandles.privateLookupIn(c, MethodHandles.lookup());
                 vanillaDraw = l.findStatic(c, "onVanillaTranslucentDraw", MethodType.methodType(void.class, IsoObject.class, boolean.class));
-                FloppyFabrics.log("WindSway detected: cloths are drawn by Floppy Fabrics, everything else by WindSway");
+                FloppyFabrics.debug("WindSway detected: cloths are drawn by Floppy Fabrics, everything else by WindSway");
             } catch (Throwable t) {
                 FloppyFabrics.warn("WindSway BatchSequencer.onVanillaTranslucentDraw not found (" + t
                         + "); cloths still bypass WindSway's capture");

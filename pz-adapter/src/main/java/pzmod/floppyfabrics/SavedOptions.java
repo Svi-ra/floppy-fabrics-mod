@@ -69,7 +69,7 @@ final class SavedOptions {
             Map<String, String> values = parse(Files.readAllLines(f.toPath(), StandardCharsets.UTF_8));
             if (values.isEmpty()) return;
             apply(resolve(values));
-            FloppyFabrics.log("mod options applied from " + f.getName() + " (" + values.size() + " values)");
+            FloppyFabrics.debug("mod options applied from " + f.getName() + " (" + values.size() + " values)");
         } catch (Exception e) {
             FloppyFabrics.warn("could not read mod options: " + e);
         }

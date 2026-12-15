@@ -71,7 +71,7 @@ public final class Hooks {
             }
             if (!firstUseLogged) {
                 firstUseLogged = true;
-                FloppyFabrics.log("first flag seen: " + def + " at " + obj.getSquare()
+                FloppyFabrics.debug("first flag seen: " + def + " at " + obj.getSquare()
                         + " (layer " + layer + " -> per-frame)");
             }
             FloppyFabrics.noteReclassified(obj);
@@ -425,7 +425,7 @@ public final class Hooks {
                     FloppyFabrics.stats.sheetModelsSuppressed++;
                     if (!firstSheetLogged) {
                         firstSheetLogged = true;
-                        FloppyFabrics.log("first sheet drawn as its 2D sprite (window open): " + def + " at " + obj.getSquare());
+                        FloppyFabrics.debug("first sheet drawn as its 2D sprite (window open): " + def + " at " + obj.getSquare());
                     }
                 }
             }

@@ -90,6 +90,8 @@ Checked on 2026-12-15 with ZombieBuddy 2.3.4:
   VerificationError, the old "invalid ZBS" failure mode, so the registry is what makes it work.
 - In game: `[ZB] ZBS verification valid for ...FloppyFabrics.jar: uploaderID=76561199001294613`, and the approval
   dialog shows Author **svi_ra** with a *Trust author* checkbox.
+- Trust carries over: after *Allow* + *Trust author* + *Save decisions*, `mod_approvals.json` stored the entry with
+  `author_id`; the next build (a different jar hash) loaded straight into the save with no dialog.
 
 ## Known issue: "invalid ZBS" for some players (found 2026-11-20, v0.7.0)
 
