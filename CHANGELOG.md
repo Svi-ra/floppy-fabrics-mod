@@ -2,7 +2,7 @@
 
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: SemVer.
 
-## [Unreleased]
+## [0.8.1] - 2026-12-15
 
 ### Changed
 - **Quiet console** (D118): the mod no longer floods console.txt (the status line was printed for every option

@@ -10,6 +10,8 @@ lives in `CHANGELOG.md` and `DECISIONS.md`.
 
 ## Pending (next upload)
 
+- **Quieter console:** the mod no longer fills console.txt with its own status lines; it now writes one line
+  at start-up, one per loaded world, and real warnings only.
 - **Signed by the author again:** ZombieBuddy's approval window now shows svi_ra as the author. Tick *Trust author*
   once and future Floppy Fabrics updates load without asking.
 - **Fixed:** the settings in Options > Mods > Floppy Fabrics (sound volume, wind, quality, switches) did nothing

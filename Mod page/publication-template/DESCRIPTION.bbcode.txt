@@ -9,10 +9,7 @@ Real, dynamic physics for every fabric in Project Zomboid. Flags, curtains, bann
 [b]Build 42.21+ only[/b] (works on 42.23).
 [b]ZombieBuddy is required[/b] (this is a Java mod): subscribe to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853]ZombieBuddy[/url], install its launcher hook (see its page), then enable [b]ZombieBuddy[/b] and [b]Floppy Fabrics[/b] in the mod manager (ZombieBuddy version 2.3.4 or newer).
 
-On first launch ZombieBuddy asks you to approve the mod's Java jar.
-The jar is unsigned for now, so ZombieBuddy asks again after each update. Signing returns once the author is in ZombieBuddy's known authors.
-
-The mod is visual only and does not touch your saves, but approve Java code only from authors you trust.
+On first launch ZombieBuddy asks you to approve the mod's Java jar. The jar is signed by the author (svi_ra): tick [b]Trust author[/b] once and later updates load without asking.
 
 [h1]What moves[/h1]
 [list]
@@ -42,10 +39,8 @@ Every supported tile, with a preview picture, is listed in the [url=https://gith
 [h1]Performance[/h1]
 [list]
 [*]Only cloth that is awake (wind or contact) is simulated. Cloth with no wind and nothing touching it is drawn exactly like vanilla and costs nothing extra.
-[*]Measured on the author's PC at default quality: the mod's CPU time stayed under 1 ms per frame with about 50 flags awake at once. At low quality with 30 flags it was about 0.3 ms per frame.
-[*]Cost grows with how many cloths move at once: a storm over a town of flags costs more than a quiet room.
-[*]Single frames can briefly reach about 2 ms. Not yet tested on low-end PCs, very large cities or dedicated servers.
-[*]If you see a frame-rate drop, set Quality to Low first. Report it with your PC specs.
+[*]On the author's PC at default quality: under 1 ms of CPU per frame with about 50 flags awake (about 0.3 ms at Low with 30). Single frames can briefly reach about 2 ms; a storm over a town of flags costs more than a quiet room.
+[*]If you see a frame-rate drop, set Quality to Low first, and report it with your PC specs.
 [/list]
 
 [h1]Compatible mods[/h1]
@@ -58,20 +53,17 @@ Every supported tile, with a preview picture, is listed in the [url=https://gith
 
 [h1]FAQ[/h1]
 [list]
-[*][b]Does it work in multiplayer?[/b] Yes. Each player installs it on their own client; the server needs nothing, and nothing is synced.
+[*][b]Does it work in multiplayer?[/b] Yes. Each player installs it on their own client; the server needs nothing, and nothing is synced. Not yet tested on a dedicated server.
 [*][b]Does it cost FPS?[/b] Little: see Performance above. Only moving cloth is simulated. If your frame rate drops, set Quality to Low.
 [*][b]The fabric sounds are too loud.[/b] Lower [b]Fabric sound volume[/b] in Options > Mods > Floppy Fabrics (0 turns it off). It also follows the game's ambient volume.
-[*][b]Do moving curtains change what zombies see?[/b] No. Movement is drawing only (see How it behaves).
 [*][b]Do I need a new world?[/b] No. It works on existing saves and can be removed at any time.
 [/list]
 
 [h1]Safe to add and remove[/h1]
 Visual only and client-side. It adds no new objects, no mod data and nothing to your save. Disable the mod and everything returns to vanilla.
-[b]Multiplayer:[/b] nothing needs to be installed on the server and nothing is synced, because wind visuals are client-side. This has not been tested on a dedicated server yet.
 
 [h1]Known issues[/h1]
 [list]
-[*]Much of version 0.6.0 (flutter, multi-tile cloths, street and pole banners, strings, canopies, altar cloths) has not yet been played through in the game. Expect rough edges and please report them.
 [*]No Viewpoint support.
 [*]Curtains on player-built (thumpable) windows never move.
 [*]A player-hung sheet changes look when its window opens (it switches from its 3D model to its 2D sprite).

@@ -15,7 +15,7 @@ import zombie.iso.IsoObject;
  */
 public final class FloppyFabrics {
     /** Must equal {@code modversion} in mod/42/mod.info (VersionTest). */
-    public static final String VERSION = "0.8.0";
+    public static final String VERSION = "0.8.1";
     static final String TAG = "[FloppyFabrics] ";
 
     /** User toggle (Lua: FloppyFabrics_setEnabled). */
