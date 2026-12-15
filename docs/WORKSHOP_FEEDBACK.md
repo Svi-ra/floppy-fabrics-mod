@@ -68,7 +68,7 @@ In progress: docs/WORN_CLOTH_PLAN.md (Stage 0 probe).
 
 ### FF-1 — Mod does not work at all on B42.23
 
-`crash` · `fixed` · area: game version / render path · reports: 1, fixed in next upload
+`crash` · `fixed` · area: game version / render path · reports: 1, fixed in 0.8.1
 
 Cause: 42.23 removed PerformanceSettings.fboRenderChunk; the 0.8.0 jar read it on every cloth draw (NoSuchFieldError). Fixed by D114 (RenderPathCompat). Verified in game on 42.23.0 (2026-12-15): flag simulated (awake=1, stepped=1), shape changes between frames, no errors in console.txt.
 
@@ -76,7 +76,7 @@ Cause: 42.23 removed PerformanceSettings.fboRenderChunk; the 0.8.0 jar read it o
 
 ### FF-2 — Console spam 'Set pitch for Instance' from fabric sound
 
-`bug` · `fixed` · area: sound · reports: 1, fixed in next upload
+`bug` · `fixed` · area: sound · reports: 1, fixed in 0.8.1
 
 Fixed in repo (commit 32e2908), in Pending of WORKSHOP_UPDATE_NOTES; reply once uploaded.
 
@@ -84,7 +84,7 @@ Fixed in repo (commit 32e2908), in Pending of WORKSHOP_UPDATE_NOTES; reply once 
 
 ### FF-16 — Mod options do nothing when the mod is enabled only in the save (not in the main menu)
 
-`bug` · `fixed` · area: options / ZombieBuddy · reports: 0, fixed in next upload
+`bug` · `fixed` · area: options / ZombieBuddy · reports: 0, fixed in 0.8.1
 
 Found 2026-12-15 while testing: ZombieBuddy exposes the jar's Lua globals only for mods active in the main-menu mod list at game start. Enabled per save only, the jar still loads and patches, but FloppyFabrics_* globals are missing, so FloppyFabricsOptions cannot apply anything (console: 'Lua global missing'). Volume, wind, quality, switches stay at Java defaults. Likely behind the 'too loud, how to turn it down' reports (FF-10). Fix options: Java reads the saved ModOptions values itself at world start, or expose the globals later. Fixed by D116 (SavedOptions), verified in game 2026-12-15.
 
@@ -108,7 +108,7 @@ D109 stopped WindSway's GrassCapture redrawing our cloths. Confirm with the repo
 
 ### FF-10 — Fabric sound too loud by default
 
-`request` · `fixed` · area: sound · reports: 2, fixed in next upload
+`request` · `fixed` · area: sound · reports: 2, fixed in 0.8.1
 
 Default volume 0.4 (was 0.8); saved values kept. FAQ entry on the mod page points to the slider. Related: FF-16 made the slider do nothing for players who enabled the mod only in a save.
 
@@ -117,7 +117,7 @@ Default volume 0.4 (was 0.8); saved values kept. FAQ entry on the mod page point
 
 ### FF-11 — Awnings: own option, seam between tiles when swaying
 
-`request` · `fixed` · area: decorations / options · reports: 1, fixed in next upload
+`request` · `fixed` · area: decorations / options · reports: 1, fixed in 0.8.1
 
 D115: separate 'Awnings, tarps and canopies' option. Tell Rossinauta their server fix should force 'canopies' off now (or be dropped). Seam between canopy tiles itself not addressed.
 
@@ -125,7 +125,7 @@ D115: separate 'Awnings, tarps and canopies' option. Tell Rossinauta their serve
 
 ### FF-13 — FAQ: performance impact
 
-`question` · `fixed` · area: mod page · reports: 2, fixed in next upload
+`question` · `fixed` · area: mod page · reports: 2, fixed in 0.8.1
 
 FAQ section on the mod page (DESCRIPTION.bbcode.txt); goes live with the next description sync.
 
@@ -134,7 +134,7 @@ FAQ section on the mod page (DESCRIPTION.bbcode.txt); goes live with the next de
 
 ### FF-14 — FAQ: does it work in multiplayer
 
-`question` · `fixed` · area: mod page · reports: 1, fixed in next upload
+`question` · `fixed` · area: mod page · reports: 1, fixed in 0.8.1
 
 FAQ: works in multiplayer, client-side only.
 
@@ -142,7 +142,7 @@ FAQ: works in multiplayer, client-side only.
 
 ### FF-15 — FAQ: do moving curtains still block zombie sight
 
-`question` · `fixed` · area: mod page · reports: 1
+`question` · `fixed` · area: mod page · reports: 1, fixed in 0.8.1
 
 Answered in comments: purely visual. Worth a line on the mod page.
 

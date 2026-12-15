@@ -10,22 +10,26 @@ lives in `CHANGELOG.md` and `DECISIONS.md`.
 
 ## Pending (next upload)
 
-- **Quieter console:** the mod no longer fills console.txt with its own status lines; it now writes one line
-  at start-up, one per loaded world, and real warnings only.
-- **Signed by the author again:** ZombieBuddy's approval window now shows svi_ra as the author. Tick *Trust author*
-  once and future Floppy Fabrics updates load without asking.
-- **Fixed:** the settings in Options > Mods > Floppy Fabrics (sound volume, wind, quality, switches) did nothing
-  if the mod was enabled only for a save and not in the main menu's mod list. They now always apply.
-- **New option:** awnings, tarps and market canopies now have their own switch in Options > Mods > Floppy Fabrics,
-  separate from bunting and string lights.
-- **Changed:** fabric sounds are quieter by default. If you already set the volume yourself, your setting is kept.
-- **Fixed:** the mod did nothing at all on Build 42.23. It now works on 42.23 again, and still on 42.21 and 42.22.
-- **Fixed:** with fabric sounds on, the console filled with endless "Set pitch for Instance" lines. The calm and
-  strong layers of a sound also now keep their own pitch, as intended.
-- **Fixed (Functional Storm Shutters):** curtains behind closed storm shutters no longer blow about, let daylight
-  in or rustle when the window behind them is open or broken. Nothing changes without that mod.
+(nothing yet)
 
 ## Published
+
+- 0.8.1 (2026-12-15, item 3842366760)
+
+    - **Quieter console:** the mod no longer fills console.txt with its own status lines; it now writes one line
+      at start-up, one per loaded world, and real warnings only.
+    - **Signed by the author again:** ZombieBuddy's approval window now shows svi_ra as the author. Tick *Trust author*
+      once and future Floppy Fabrics updates load without asking.
+    - **Fixed:** the settings in Options > Mods > Floppy Fabrics (sound volume, wind, quality, switches) did nothing
+      if the mod was enabled only for a save and not in the main menu's mod list. They now always apply.
+    - **New option:** awnings, tarps and market canopies now have their own switch in Options > Mods > Floppy Fabrics,
+      separate from bunting and string lights.
+    - **Changed:** fabric sounds are quieter by default. If you already set the volume yourself, your setting is kept.
+    - **Fixed:** the mod did nothing at all on Build 42.23. It now works on 42.23 again, and still on 42.21 and 42.22.
+    - **Fixed:** with fabric sounds on, the console filled with endless "Set pitch for Instance" lines. The calm and
+      strong layers of a sound also now keep their own pitch, as intended.
+    - **Fixed (Functional Storm Shutters):** curtains behind closed storm shutters no longer blow about, let daylight
+      in or rustle when the window behind them is open or broken. Nothing changes without that mod.
 
 - 0.8.0 (2026-11-21, item 3842366760)
 
