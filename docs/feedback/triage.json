@@ -3,9 +3,10 @@
   "FF-1": {
    "title": "Mod does not work at all on B42.23",
    "kind": "crash",
-   "status": "fixing",
+   "status": "fixed",
    "area": "game version / render path",
-   "notes": "Cause: 42.23 removed PerformanceSettings.fboRenderChunk; the 0.8.0 jar read it on every cloth draw (NoSuchFieldError). Fixed by D114 (RenderPathCompat); in-game check on 42.23 pending."
+   "notes": "Cause: 42.23 removed PerformanceSettings.fboRenderChunk; the 0.8.0 jar read it on every cloth draw (NoSuchFieldError). Fixed by D114 (RenderPathCompat). Verified in game on 42.23.0 (2026-12-15): flag simulated (awake=1, stepped=1), shape changes between frames, no errors in console.txt.",
+   "fixed_in": "next upload"
   },
   "FF-2": {
    "title": "Console spam 'Set pitch for Instance' from fabric sound",

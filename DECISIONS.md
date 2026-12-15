@@ -1370,5 +1370,5 @@ with the pre-FBO renderer; FBO render chunks are the only path. Our jar, compile
 moved (Workshop report FF-1). *Fix:* `RenderPathCompat.fboRenderChunk()`: a static `VarHandle` found once with
 `publicLookup().findStaticVarHandle`; no field means `true`. Kept rather than compiling against 42.23 only, so one jar
 serves `versionMin=42.21` and later. Every `@Patch` target and reflected member (`IsoDoor.curtainInside`, the FMOD
-emitter fields, `IsoSprite.depthFlags`) was listed by reflection from the 42.23 jar: same names and signatures.
-
+emitter fields, `IsoSprite.depthFlags`) was listed by reflection from the 42.23 jar: same names and signatures. Verified in-game on 42.23.0 (2026-12-15, TestBridge): a pole flag simulates
+(`awake=1 stepped=1`) and changes shape between frames at forced 70 km/h; no errors in console.txt.
