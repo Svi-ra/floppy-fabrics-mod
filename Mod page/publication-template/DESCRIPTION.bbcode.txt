@@ -11,6 +11,9 @@ Real, dynamic physics for every fabric in Project Zomboid. Flags, curtains, bann
 
 On first launch ZombieBuddy asks you to approve the mod's Java jar. The jar is signed by the author (svi_ra): tick [b]Trust author[/b] once and later updates load without asking.
 
+[quote][b]ZombieBuddy says the signature is invalid and Allow is greyed out?[/b]
+Your ZombieBuddy could not download its list of known authors (console.txt: [i]Authors list fetch failed[/i]). Fix: save [url=https://raw.githubusercontent.com/zed-0xff/ZombieBuddy/refs/heads/master/authors.json]this authors.json[/url] (right-click, Save link as) into the folder [b]C:/Users/<your name>/.zombie_buddy/[/b], then restart the game.[/quote]
+
 [h1]What moves[/h1]
 [list]
 [*][b]Flags:[/b] wall flags, the American flag on its pole (turns with the wind, droops when calm), the Fort Knox flags and the white bar banner. Multi-tile flags are one cloth across their tiles, with no seams.
@@ -30,7 +33,7 @@ Every supported tile, with a preview picture, is listed in the [url=https://gith
 [*]Curtains move only while their window is open, smashed or an empty frame. A closed curtain lifted by wind lets a little daylight flicker into the room.
 [*]With no wind, fabric is pixel-identical to vanilla.
 [*][b]Sound:[/b] cloth flaps, rustles and snaps as it moves, and fades as you zoom out. Zombies do not hear it.
-[*][b]Gameplay is untouched.[/b] Movement is drawing only. When curtains, sheets or tarps move in the wind, nothing about what zombies can see changes: a hung sheet blocks their line of sight exactly as it does in vanilla, open or closed, still or swaying. The mod does not touch vision, noise, collision or any game rule.
+[*][b]Gameplay is untouched.[/b] Movement is drawing only: a hung sheet blocks zombies' line of sight exactly as in vanilla, still or swaying. Vision, noise, collision and game rules are not touched.
 [/list]
 
 [h1]Settings[/h1]
@@ -38,13 +41,13 @@ Every supported tile, with a preview picture, is listed in the [url=https://gith
 
 [h1]Performance[/h1]
 [list]
-[*]Only cloth that is awake (wind or contact) is simulated. Cloth with no wind and nothing touching it is drawn exactly like vanilla and costs nothing extra.
+[*]Only cloth that is awake (wind or contact) is simulated; still cloth is drawn like vanilla and costs nothing.
 [*]On the author's PC at default quality: under 1 ms of CPU per frame with about 50 flags awake (about 0.3 ms at Low with 30). Single frames can briefly reach about 2 ms; a storm over a town of flags costs more than a quiet room.
 [*]If you see a frame-rate drop, set Quality to Low first, and report it with your PC specs.
 [/list]
 
 [h1]Compatible mods[/h1]
-[b]Wind sway support:[/b] Floppy Fabrics animates the fabric these mods add, so their sheets and tarps sway in the wind with no extra setup. You do not need any of them, and nothing changes if you do not use them.
+Floppy Fabrics animates the fabric these mods add, with no extra setup. None of them is required.
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3785740658][img]https://images.steamusercontent.com/ugc/11810053326347896396/BAC2DE2B8B6F5579A4F5F0C02DC1D365FFE78DA5/?imw=128&imh=128[/img][/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3785740658][b]Fence Sheets[/b][/url]: sheets and tarps hung on fences and empty door frames billow in the wind and get pushed aside when something walks through. Tarps stay tied at the top and sides, so a run of tarp tiles moves as one sheet.
 
@@ -54,7 +57,6 @@ Every supported tile, with a preview picture, is listed in the [url=https://gith
 [h1]FAQ[/h1]
 [list]
 [*][b]Does it work in multiplayer?[/b] Yes. Each player installs it on their own client; the server needs nothing, and nothing is synced. Not yet tested on a dedicated server.
-[*][b]Does it cost FPS?[/b] Little: see Performance above. Only moving cloth is simulated. If your frame rate drops, set Quality to Low.
 [*][b]The fabric sounds are too loud.[/b] Lower [b]Fabric sound volume[/b] in Options > Mods > Floppy Fabrics (0 turns it off). It also follows the game's ambient volume.
 [*][b]Do I need a new world?[/b] No. It works on existing saves and can be removed at any time.
 [/list]
