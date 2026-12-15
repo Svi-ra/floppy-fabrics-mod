@@ -121,6 +121,14 @@
    "area": "options / ZombieBuddy",
    "notes": "Found 2026-12-15 while testing: ZombieBuddy exposes the jar's Lua globals only for mods active in the main-menu mod list at game start. Enabled per save only, the jar still loads and patches, but FloppyFabrics_* globals are missing, so FloppyFabricsOptions cannot apply anything (console: 'Lua global missing'). Volume, wind, quality, switches stay at Java defaults. Likely behind the 'too loud, how to turn it down' reports (FF-10). Fix options: Java reads the saved ModOptions values itself at world start, or expose the globals later. Fixed by D116 (SavedOptions), verified in game 2026-12-15.",
    "fixed_in": "0.8.1"
+  },
+  "FF-17": {
+   "title": "Signed jar blocked: ZombieBuddy cannot fetch the authors list (\"platform encoding not initialized\")",
+   "kind": "bug",
+   "status": "confirmed",
+   "area": "signing / ZombieBuddy",
+   "fixed_in": "",
+   "notes": "0.8.1 (signed, D117). Player log: '[ZB] Authors list fetch failed: platform encoding not initialized', then 'ZBS verification invalid ... Could not verify signature' with uploaderID=N/A; Allow is disabled. All HTTP from ZombieBuddy fails on that machine (Steam API too), and with no cached authors.json there is no key source. Reproduced with ZombieBuddy 2.3.4's verifier and no network: VerificationError; with a cached authors.json and no network: ValidSignature. Upstream: zed-0xff/ZombieBuddy#30 (GamerKreep reports the same error even for registered authors; workaround there is deleting the .zbs); PR #63 open, not confirmed to fix it. Player workarounds: put authors.json from raw.githubusercontent.com/zed-0xff/ZombieBuddy/refs/heads/master/authors.json into %USERPROFILE%/.zombie_buddy/, or delete FloppyFabrics.jar.zbs. Same failure mode as the 0.7.0 reports (FF-7)."
   }
  },
  "items": {
@@ -407,6 +415,16 @@
   "573809207646651472": {
    "issue": "FF-14",
    "label": "question",
+   "replied": false
+  },
+  "573809425300626093": {
+   "issue": "FF-17",
+   "label": "bug",
+   "replied": false
+  },
+  "573809425300629394": {
+   "issue": "FF-17",
+   "label": "bug",
    "replied": false
   }
  }
