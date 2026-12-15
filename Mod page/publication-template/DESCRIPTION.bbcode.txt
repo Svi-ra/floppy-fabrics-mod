@@ -17,11 +17,11 @@ Your ZombieBuddy could not download its list of known authors (console.txt: [i]A
 [h1]What moves[/h1]
 [list]
 [*][b]Flags:[/b] wall flags, the American flag on its pole (turns with the wind, droops when calm), the Fort Knox flags and the white bar banner. Multi-tile flags are one cloth across their tiles, with no seams.
-[*][b]Curtains and sheets:[/b] window curtains and player-hung sheets (they move while the window is open or broken; sheets on doors move while they face the outdoors, and any sheet hung on the outside of a window moves whatever the window is doing), hospital privacy curtains, theatre stage curtains and car-wash entrance covers (they hang free across the middle of their square and can be pushed from either side).
-[*][b]Banners and cloths:[/b] church banners, the Riverside street banner (16 tiles, hung from a sagging cable) and the banners on its light poles, altar cloths.
+[*][b]Curtains and sheets:[/b] window curtains and player-hung sheets (while the window is open or broken; sheets on doors while they face the outdoors), hospital privacy curtains, theatre stage curtains and car-wash entrance covers (pushed from either side).
+[*][b]Banners and cloths:[/b] church banners, the Riverside street banner on its sagging cable and its pole banners, altar cloths.
 [*][b]Strings, awnings and canopies:[/b] bunting and string lights swing on their strings (the glow of lit bulbs follows them); awnings and market canopies billow and flap in strong wind while their valances flutter.
-[*][b]Tents and shelters:[/b] the tarp tent, all four camping tents, the improvised tent, and the tarp and hide shelters breathe in the wind and flap in a storm. The military tents (green and tan) move too: roof, gables and eaves. Poles, pegs, floors and walls stay put.
-[*][b]Nets:[/b] volleyball nets and the military training nets (the cargo net under a beam and the tall net between posts) sway and give when you walk into them, each as one piece across its whole length. Poles and frames stay put.
+[*][b]Tents and shelters:[/b] tarp, camping and improvised tents, tarp and hide shelters, and the military tents (roof, gables and eaves) breathe in the wind and flap in a storm.
+[*][b]Nets:[/b] volleyball nets and the military training nets sway and give when you walk into them, each as one piece across its whole length.
 [*][b]Fence and doorway covers:[/b] sheets and tarps from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3785740658]Fence Sheets[/url] (see Compatible mods).
 [/list]
 Every supported tile, with a preview picture, is listed in the [url=https://github.com/Svi-ra/floppy-fabrics-mod/blob/main/docs/TILE_REGISTRY.md]tile registry[/url].
@@ -43,7 +43,7 @@ Every supported tile, with a preview picture, is listed in the [url=https://gith
 [list]
 [*]Only cloth that is awake (wind or contact) is simulated; still cloth is drawn like vanilla and costs nothing.
 [*]On the author's PC at default quality: under 1 ms of CPU per frame with about 50 flags awake (about 0.3 ms at Low with 30). Single frames can briefly reach about 2 ms; a storm over a town of flags costs more than a quiet room.
-[*]If you see a frame-rate drop, set Quality to Low first, and report it with your PC specs.
+[*]Frame-rate drop? Set Quality to Low, and report it with your PC specs.
 [/list]
 
 [h1]Compatible mods[/h1]
@@ -53,6 +53,13 @@ Floppy Fabrics animates the fabric these mods add, with no extra setup. None of 
 
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3794207681][img]https://images.steamusercontent.com/ugc/11949640646152024147/951BB1502A99B420FCCDB378A7B50001792AD437/?imw=128&imh=128[/img][/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3794207681][b]Fitted Sheets[/b][/url]: made-to-measure sheets on windows move like the vanilla ones, including on the outside of a window.
+
+[h1]Incompatible mods[/h1]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3809306528][b]Project Viewpoint[/b][/url]: not supported. Floppy Fabrics moves cloth only in the normal isometric view.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3818873810][b][V2] 3D Curtains & Blinds - Project Viewpoint[/b][/url]: replaces the same curtains, sheets, tent flaps and awnings with its own 3D models.
+[/list]
+Do not use them together with Floppy Fabrics.
 
 [h1]FAQ[/h1]
 [list]
@@ -66,7 +73,6 @@ Visual only and client-side. It adds no new objects, no mod data and nothing to 
 
 [h1]Known issues[/h1]
 [list]
-[*]No Viewpoint support.
 [*]Curtains on player-built (thumpable) windows never move.
 [*]A player-hung sheet changes look when its window opens (it switches from its 3D model to its 2D sprite).
 [*]Where the vanilla art of two neighbouring tiles does not line up (the Knox flag differs by about 5 px), a small step stays visible.
