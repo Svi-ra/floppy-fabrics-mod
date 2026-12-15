@@ -1363,3 +1363,12 @@ suspends the shutter (no guard then). Re-classification when the shutters open: 
 `Hooks.onAttachedSprite`, which invalidates the window's curtains only for a shutter sprite on an `IsoWindow` (one
 `instanceof` for every other attach). A sheet hung on the outdoor face (D97) is left as is: it hangs outside the
 shutter. Not yet verified in-game.
+
+**D114 · Read the render-path switch by name (42.23).** Build 42.23 removed `PerformanceSettings.fboRenderChunk` along
+with the pre-FBO renderer; FBO render chunks are the only path. Our jar, compiled against 42.21, read the field in
+`SpriteMesh.begin` (every cloth draw) and in `LayerGuard`, so on 42.23 every draw threw `NoSuchFieldError` and nothing
+moved (Workshop report FF-1). *Fix:* `RenderPathCompat.fboRenderChunk()`: a static `VarHandle` found once with
+`publicLookup().findStaticVarHandle`; no field means `true`. Kept rather than compiling against 42.23 only, so one jar
+serves `versionMin=42.21` and later. Every `@Patch` target and reflected member (`IsoDoor.curtainInside`, the FMOD
+emitter fields, `IsoSprite.depthFlags`) was listed by reflection from the 42.23 jar: same names and signatures.
+

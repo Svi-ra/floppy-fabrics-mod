@@ -1,0 +1,399 @@
+{
+ "issues": {
+  "FF-1": {
+   "title": "Mod does not work at all on B42.23",
+   "kind": "crash",
+   "status": "fixing",
+   "area": "game version / render path",
+   "notes": "Cause: 42.23 removed PerformanceSettings.fboRenderChunk; the 0.8.0 jar read it on every cloth draw (NoSuchFieldError). Fixed by D114 (RenderPathCompat); in-game check on 42.23 pending."
+  },
+  "FF-2": {
+   "title": "Console spam 'Set pitch for Instance' from fabric sound",
+   "kind": "bug",
+   "status": "fixed",
+   "area": "sound",
+   "fixed_in": "next upload",
+   "notes": "Fixed in repo (commit 32e2908), in Pending of WORKSHOP_UPDATE_NOTES; reply once uploaded."
+  },
+  "FF-3": {
+   "title": "Curtains do not move behind (open) Functional Storm Shutters",
+   "kind": "compat",
+   "status": "fixing",
+   "area": "curtains",
+   "notes": "D113 made closed shutters seal the window. The report is about OPEN shutters still stopping the curtain: check that open shutters (attached sprite present) no longer count as a barricade."
+  },
+  "FF-4": {
+   "title": "Curtain on a smashed window does not react to wind",
+   "kind": "bug",
+   "status": "need-info",
+   "area": "curtains",
+   "notes": "D65 already gives smashed windows full exposure. Ask which building/window, and whether it was barricaded or had shutters (FF-3)."
+  },
+  "FF-5": {
+   "title": "Fabric goes crazy in snow",
+   "kind": "bug",
+   "status": "need-info",
+   "area": "wind / simulation",
+   "notes": "Ask for a clip or screenshot and the Wind option. Check snow/blizzard wind values in WindProvider (gusts at high wind?)."
+  },
+  "FF-6": {
+   "title": "US flag in Big Bear Lake does not move on an existing save",
+   "kind": "bug",
+   "status": "need-info",
+   "area": "flags / map",
+   "notes": "Reported on 0.7.x. Check that Big Bear Lake flag sprites are in the tile registry; then ask whether it still happens on 0.8.0."
+  },
+  "FF-7": {
+   "title": "ZombieBuddy says the mod is invalid, Trust button disabled",
+   "kind": "compat",
+   "status": "fixed",
+   "area": "ZombieBuddy",
+   "fixed_in": "0.8.0",
+   "notes": "D106: jar ships unsigned again."
+  },
+  "FF-8": {
+   "title": "FPS tanks together with WindSway",
+   "kind": "compat",
+   "status": "fixed",
+   "area": "performance / WindSway",
+   "fixed_in": "0.8.0",
+   "notes": "D109 stopped WindSway's GrassCapture redrawing our cloths. Confirm with the reporter on 0.8.0."
+  },
+  "FF-9": {
+   "title": "ViewPoint support",
+   "kind": "request",
+   "status": "new",
+   "area": "compat",
+   "notes": "Most requested feature by far. Needs a look at how ViewPoint changes the camera/render path."
+  },
+  "FF-10": {
+   "title": "Fabric sound too loud by default",
+   "kind": "request",
+   "status": "new",
+   "area": "sound",
+   "notes": "Volume slider exists (Options > Mods > Floppy Fabrics). Consider a lower default and naming the slider on the mod page."
+  },
+  "FF-11": {
+   "title": "Awnings: own option, seam between tiles when swaying",
+   "kind": "request",
+   "status": "new",
+   "area": "decorations / options",
+   "notes": "A server fix mod (3844921781) forces the shared decorations option off because of it. Split awnings into their own option; per-tile sway or hiding the seam."
+  },
+  "FF-12": {
+   "title": "Cloth physics for worn clothes (capes, ponchos, long cloth)",
+   "kind": "request",
+   "status": "fixing",
+   "area": "worn cloth",
+   "notes": "In progress: docs/WORN_CLOTH_PLAN.md (Stage 0 probe)."
+  },
+  "FF-13": {
+   "title": "FAQ: performance impact",
+   "kind": "question",
+   "status": "new",
+   "area": "mod page",
+   "notes": "Answer on the mod page: Quality presets, simulation distance, what costs FPS."
+  },
+  "FF-14": {
+   "title": "FAQ: does it work in multiplayer",
+   "kind": "question",
+   "status": "new",
+   "area": "mod page",
+   "notes": "Client-side only; state clearly on the page (title says B42.21+ only)."
+  },
+  "FF-15": {
+   "title": "FAQ: do moving curtains still block zombie sight",
+   "kind": "question",
+   "status": "fixed",
+   "area": "mod page",
+   "notes": "Answered in comments: purely visual. Worth a line on the mod page."
+  }
+ },
+ "items": {
+  "570429280068220692": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "570429280068220707": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "570429280068240794": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "570429280068243473": {
+   "issue": "FF-13",
+   "label": "question",
+   "replied": false
+  },
+  "570429280068244801": {
+   "issue": "FF-9",
+   "label": "request",
+   "replied": false
+  },
+  "570429280068250115": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "570429280068258349": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "570429280068270136": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "570429280068281320": {
+   "issue": "FF-15",
+   "label": "question",
+   "replied": true
+  },
+  "570429280068311691": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "570429280068313168": {
+   "issue": "FF-7",
+   "label": "compat",
+   "replied": true
+  },
+  "570429280068315549": {
+   "issue": null,
+   "label": "noise",
+   "replied": false
+  },
+  "570429280068320628": {
+   "issue": "FF-7",
+   "label": "compat",
+   "replied": true
+  },
+  "570429280068324936": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "570429280068331107": {
+   "issue": "FF-9",
+   "label": "request",
+   "replied": false
+  },
+  "570429280068338048": {
+   "issue": "FF-8",
+   "label": "compat",
+   "replied": false
+  },
+  "570429280068346227": {
+   "issue": null,
+   "label": "noise",
+   "replied": false
+  },
+  "570429280068351758": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "570429280068369675": {
+   "issue": "FF-12",
+   "label": "request",
+   "replied": false
+  },
+  "570429562442229134": {
+   "issue": "FF-6",
+   "label": "bug",
+   "replied": false
+  },
+  "570429562442240934": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "570429562442243758": {
+   "issue": null,
+   "label": "noise",
+   "replied": false
+  },
+  "570429562442297626": {
+   "issue": null,
+   "label": "question",
+   "replied": false
+  },
+  "570429562442302426": {
+   "issue": "FF-3",
+   "label": "compat",
+   "replied": false
+  },
+  "570429562442323380": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "570429562442341943": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "570429562442345227": {
+   "issue": null,
+   "label": "noise",
+   "replied": false
+  },
+  "570429562442411303": {
+   "issue": "FF-9",
+   "label": "request",
+   "replied": false
+  },
+  "570429562442417312": {
+   "issue": "FF-10",
+   "label": "request",
+   "replied": false
+  },
+  "570429562442425552": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "570429562442427999": {
+   "issue": "FF-9",
+   "label": "request",
+   "replied": false
+  },
+  "570429562442439353": {
+   "issue": "FF-9",
+   "label": "request",
+   "replied": false
+  },
+  "570429562442462317": {
+   "issue": "FF-9",
+   "label": "request",
+   "replied": false
+  },
+  "570429562442465600": {
+   "issue": null,
+   "label": "noise",
+   "replied": false
+  },
+  "570429562442465762": {
+   "issue": "FF-12",
+   "label": "request",
+   "replied": false
+  },
+  "570429827456172171": {
+   "issue": null,
+   "label": "noise",
+   "replied": false
+  },
+  "570429827456234316": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "570429827456245384": {
+   "issue": null,
+   "label": "noise",
+   "replied": false
+  },
+  "570429827456251543": {
+   "issue": "FF-9",
+   "label": "request",
+   "replied": false
+  },
+  "570429913810600004": {
+   "issue": null,
+   "label": "noise",
+   "replied": false
+  },
+  "570429913810601080": {
+   "issue": null,
+   "label": "noise",
+   "replied": false
+  },
+  "570429913810661546": {
+   "issue": null,
+   "label": "noise",
+   "replied": false
+  },
+  "570429913810696896": {
+   "issue": null,
+   "label": "noise",
+   "replied": false
+  },
+  "570429913810712844": {
+   "issue": null,
+   "label": "noise",
+   "replied": false
+  },
+  "570429913810716205": {
+   "issue": "FF-13",
+   "label": "question",
+   "replied": false
+  },
+  "570429913810716244": {
+   "issue": null,
+   "label": "noise",
+   "replied": false
+  },
+  "570429913810720771": {
+   "issue": null,
+   "label": "noise",
+   "replied": false
+  },
+  "570429913810738351": {
+   "issue": "FF-4",
+   "label": "bug",
+   "replied": false
+  },
+  "570429913810746160": {
+   "issue": "FF-10",
+   "label": "request",
+   "replied": false
+  },
+  "570430176742092414": {
+   "issue": "FF-9",
+   "label": "request",
+   "replied": false
+  },
+  "570430176742160120": {
+   "issue": "FF-2",
+   "label": "bug",
+   "replied": false
+  },
+  "570430176742165383": {
+   "issue": "FF-11",
+   "label": "request",
+   "replied": false
+  },
+  "564800680986057158": {
+   "issue": "FF-5",
+   "label": "bug",
+   "replied": false
+  },
+  "570430548526292748": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "573808881816592329": {
+   "issue": "FF-1",
+   "label": "crash",
+   "replied": false
+  },
+  "573808881816602899": {
+   "issue": null,
+   "label": "praise",
+   "replied": false
+  },
+  "573809207646651472": {
+   "issue": "FF-14",
+   "label": "question",
+   "replied": false
+  }
+ }
+}

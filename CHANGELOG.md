@@ -5,6 +5,10 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Fixed
+- **Nothing worked on B42.23** (D114, FF-1): 42.23 removed `PerformanceSettings.fboRenderChunk` with the old
+  renderer, and the jar read it directly in `SpriteMesh.begin` and `LayerGuard`, so the first cloth draw threw
+  `NoSuchFieldError`. `RenderPathCompat` looks the field up once by name and treats a missing field as `true`; one jar
+  still runs on 42.21 to 42.23. Patch targets and reflected fields were checked against the 42.23 jar: unchanged.
 - **Curtains behind closed Functional Storm Shutters** (D113): a curtain on an open or broken window kept billowing,
   letting curtain light in and rustling, while that mod's shutters were closed over it. `Curtains.openness` now treats
   a window carrying a `stormshutters_*` / `fssmp_swing_*` attached sprite as sealed; new patches on

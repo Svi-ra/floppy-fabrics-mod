@@ -10,6 +10,7 @@ lives in `CHANGELOG.md` and `DECISIONS.md`.
 
 ## Pending (next upload)
 
+- **Fixed:** the mod did nothing at all on Build 42.23. It now works on 42.23 again, and still on 42.21 and 42.22.
 - **Fixed:** with fabric sounds on, the console filled with endless "Set pitch for Instance" lines. The calm and
   strong layers of a sound also now keep their own pitch, as intended.
 - **Fixed (Functional Storm Shutters):** curtains behind closed storm shutters no longer blow about, let daylight

@@ -3,7 +3,6 @@ package pzmod.floppyfabrics;
 import java.lang.instrument.Instrumentation;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
-import zombie.core.PerformanceSettings;
 import zombie.iso.IsoCell;
 import zombie.iso.IsoWorld;
 import zombie.iso.fboRenderChunk.FBORenderCell;
@@ -62,7 +61,7 @@ final class LayerGuard {
                         + LayerRoute.markedCount() + " in total), " + chunks + " chunks re-baked");
             }
         }
-        if (PerformanceSettings.fboRenderChunk) watchHook();
+        if (RenderPathCompat.fboRenderChunk()) watchHook();
         if (framesInWorld == REPORT_FRAMES) LuaApi.status(); // one line in console.txt per world, for bug reports
     }
 

@@ -3,7 +3,6 @@ package pzmod.floppyfabrics;
 import java.util.function.Consumer;
 import zombie.core.Color;
 import zombie.core.Core;
-import zombie.core.PerformanceSettings;
 import zombie.core.SpriteRenderer;
 import zombie.core.textures.Texture;
 import zombie.core.textures.TextureDraw;
@@ -83,7 +82,7 @@ final class SpriteMesh {
         if (!tex.isReady()) { st.fallbackNotReady++; return FALLBACK; }
         if (a == 0f) return SKIP_DRAWN; // vanilla draws nothing either (GenericSpriteRenderState.render: a != 0)
         if (tex.flip) { st.fallbackFlip++; return FALLBACK; }
-        if (!PerformanceSettings.fboRenderChunk || WeatherFxMask.isRenderingMask()) { st.fallbackPath++; return FALLBACK; }
+        if (!RenderPathCompat.fboRenderChunk() || WeatherFxMask.isRenderingMask()) { st.fallbackPath++; return FALLBACK; }
         if (!RenderStateProbe.isPlain()) { st.fallbackState++; return FALLBACK; }
         if (tex.getWidth() <= 0 || tex.getWidthOrig() <= 0) { st.fallbackPath++; return FALLBACK; }
 
