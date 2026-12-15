@@ -40,8 +40,10 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Záclony se hýbou, dokud je jejich okno otevřené nebo rozbité.",
     "UI_FloppyFabrics_CurtainLight": "Světlo kolem záclon",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "Denní světlo se mihotá v místnosti, když vítr nadzvedne záclonu.",
-    "UI_FloppyFabrics_Decorations": "Praporky, světelné řetězy a stříšky",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Šňůry, markýzy a stříšky stánků se hýbou. Vyp.: vykreslují se jako v základní hře.",
+    "UI_FloppyFabrics_Decorations": "Praporky a světelné řetězy",
+    "UI_FloppyFabrics_Decorations_Tooltip": "Praporky a světelné řetězy se pohybují. Vypnuto: vykreslí se jako ve vanilla hře.",
+    "UI_FloppyFabrics_Canopies": "Markýzy, plachty a stříšky",
+    "UI_FloppyFabrics_Canopies_Tooltip": "Markýzy, plachty a stříšky tržních stánků se pohybují. Vypnuto: vykreslí se jako ve vanilla hře.",
     "UI_FloppyFabrics_SoundVolume": "Hlasitost látek",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Plácání, šustění a práskání látek ve větru podle pohybu každé látky. Řídí se hlasitostí okolních zvuků hry. 0 = vypnuto."
 }

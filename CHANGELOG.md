@@ -4,6 +4,14 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- **Awnings and canopies have their own switch** (D115, FF-11): option *Awnings, tarps and canopies* (`canopies`,
+  Lua `FloppyFabrics_canopies(bool)`); *decorations* now covers bunting and string lights only. Labels and tooltips
+  updated in all 28 languages. A server-side mod that forced *decorations* off to stop awnings must force
+  `canopies` instead.
+- **Default fabric sound volume 0.8 → 0.4** (FF-10): players found it too loud. A value already saved in the mod
+  options is kept.
+
 ### Fixed
 - **Nothing worked on B42.23** (D114, FF-1): 42.23 removed `PerformanceSettings.fboRenderChunk` with the old
   renderer, and the jar read it directly in `SpriteMesh.begin` and `LayerGuard`, so the first cloth draw threw

@@ -88,7 +88,8 @@ FloppyFabricsOptions.interactions = options:addTickBox("interactions", "UI_Flopp
 FloppyFabricsOptions.curtains = options:addTickBox("curtains", "UI_FloppyFabrics_Curtains", true, "UI_FloppyFabrics_Curtains_Tooltip")
 FloppyFabricsOptions.curtainLight = options:addTickBox("curtainLight", "UI_FloppyFabrics_CurtainLight", true, "UI_FloppyFabrics_CurtainLight_Tooltip")
 FloppyFabricsOptions.decorations = options:addTickBox("decorations", "UI_FloppyFabrics_Decorations", true, "UI_FloppyFabrics_Decorations_Tooltip")
-FloppyFabricsOptions.soundVolume = options:addSlider("soundVolume", "UI_FloppyFabrics_SoundVolume", 0, 1, 0.05, 0.8, "UI_FloppyFabrics_SoundVolume_Tooltip")
+FloppyFabricsOptions.canopies = options:addTickBox("canopies", "UI_FloppyFabrics_Canopies", true, "UI_FloppyFabrics_Canopies_Tooltip")
+FloppyFabricsOptions.soundVolume = options:addSlider("soundVolume", "UI_FloppyFabrics_SoundVolume", 0, 1, 0.05, 0.4, "UI_FloppyFabrics_SoundVolume_Tooltip")
 
 function FloppyFabricsOptions.applyWind()
     local band = windPresets[FloppyFabricsOptions.wind:getValue()]
@@ -119,6 +120,7 @@ function FloppyFabricsOptions.applyAll()
     call("FloppyFabrics_curtains", FloppyFabricsOptions.curtains:getValue())
     call("FloppyFabrics_curtainLight", FloppyFabricsOptions.curtainLight:getValue())
     call("FloppyFabrics_decorations", FloppyFabricsOptions.decorations:getValue())
+    call("FloppyFabrics_canopies", FloppyFabricsOptions.canopies:getValue())
     call("FloppyFabrics_soundVolume", FloppyFabricsOptions.soundVolume:getValue())
 end
 

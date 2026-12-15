@@ -40,8 +40,10 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Штори рухаються, поки їхнє вікно відчинене або розбите.",
     "UI_FloppyFabrics_CurtainLight": "Світло з-за штор",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "Денне світло мерехтить у кімнаті, коли вітер піднімає штору.",
-    "UI_FloppyFabrics_Decorations": "Прапорці, гірлянди та навіси",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Гірлянди, маркізи й ринкові навіси рухаються. Вимк.: малюються як у звичайній грі.",
+    "UI_FloppyFabrics_Decorations": "Прапорці та гірлянди",
+    "UI_FloppyFabrics_Decorations_Tooltip": "Прапорці та гірлянди рухаються. Вимк.: малюються як у звичайній грі.",
+    "UI_FloppyFabrics_Canopies": "Маркізи, тенти та навіси",
+    "UI_FloppyFabrics_Canopies_Tooltip": "Маркізи, тенти та ринкові навіси рухаються. Вимк.: малюються як у звичайній грі.",
     "UI_FloppyFabrics_SoundVolume": "Гучність тканини",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Ляскіт, шелест і клацання тканини на вітрі відповідно до руху кожного полотна. Залежить від гучності оточення в грі. 0 = вимк."
 }

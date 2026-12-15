@@ -19,30 +19,30 @@
   "FF-3": {
    "title": "Curtains do not move behind (open) Functional Storm Shutters",
    "kind": "compat",
-   "status": "fixing",
+   "status": "need-info",
    "area": "curtains",
-   "notes": "D113 made closed shutters seal the window. The report is about OPEN shutters still stopping the curtain: check that open shutters (attached sprite present) no longer count as a barricade."
+   "notes": "Could not reproduce on 42.23 (2026-12-15): behind a smashed window with OPEN FSS shutters the curtain visibly moves. FSS attaches nothing to the window and creates no guard while shutters are open. Closed shutters are handled by D113. Ask the reporter to retest on the next version; if it persists, which window/building."
   },
   "FF-4": {
    "title": "Curtain on a smashed window does not react to wind",
    "kind": "bug",
    "status": "need-info",
    "area": "curtains",
-   "notes": "D65 already gives smashed windows full exposure. Ask which building/window, and whether it was barricaded or had shutters (FF-3)."
+   "notes": "Could not reproduce on 42.23 (2026-12-15): smashed windows give openness 1 and the curtain moves. Ask for the building/location and whether the window had planks, metal sheet or storm shutters."
   },
   "FF-5": {
    "title": "Fabric goes crazy in snow",
    "kind": "bug",
    "status": "need-info",
    "area": "wind / simulation",
-   "notes": "Ask for a clip or screenshot and the Wind option. Check snow/blizzard wind values in WindProvider (gusts at high wind?)."
+   "notes": "Could not reproduce (2026-12-15): forced snow at 85 and 120 km/h, pole flag flaps but stays stable; climate wind angle steady during snow. Ask which fabric (flag, curtain, awning, tent), wind setting, and a short clip."
   },
   "FF-6": {
    "title": "US flag in Big Bear Lake does not move on an existing save",
    "kind": "bug",
    "status": "need-info",
    "area": "flags / map",
-   "notes": "Reported on 0.7.x. Check that Big Bear Lake flag sprites are in the tile registry; then ask whether it still happens on 0.8.0."
+   "notes": "Big Bear Lake (map mod BBL) uses the vanilla pole flag tiles street_decoration_01_16/_24, both in flags.json. Reported before 0.8.0; most likely D107 (nothing moved alongside WindSway). Ask to confirm on the current version."
   },
   "FF-7": {
    "title": "ZombieBuddy says the mod is invalid, Trust button disabled",
@@ -70,16 +70,18 @@
   "FF-10": {
    "title": "Fabric sound too loud by default",
    "kind": "request",
-   "status": "new",
+   "status": "fixed",
    "area": "sound",
-   "notes": "Volume slider exists (Options > Mods > Floppy Fabrics). Consider a lower default and naming the slider on the mod page."
+   "notes": "Default volume 0.4 (was 0.8); saved values kept. FAQ entry on the mod page points to the slider.",
+   "fixed_in": "next upload"
   },
   "FF-11": {
    "title": "Awnings: own option, seam between tiles when swaying",
    "kind": "request",
-   "status": "new",
+   "status": "fixed",
    "area": "decorations / options",
-   "notes": "A server fix mod (3844921781) forces the shared decorations option off because of it. Split awnings into their own option; per-tile sway or hiding the seam."
+   "notes": "D115: separate 'Awnings, tarps and canopies' option. Tell Rossinauta their server fix should force 'canopies' off now (or be dropped). Seam between canopy tiles itself not addressed.",
+   "fixed_in": "next upload"
   },
   "FF-12": {
    "title": "Cloth physics for worn clothes (capes, ponchos, long cloth)",
@@ -91,16 +93,18 @@
   "FF-13": {
    "title": "FAQ: performance impact",
    "kind": "question",
-   "status": "new",
+   "status": "fixed",
    "area": "mod page",
-   "notes": "Answer on the mod page: Quality presets, simulation distance, what costs FPS."
+   "notes": "FAQ section on the mod page (DESCRIPTION.bbcode.txt); goes live with the next description sync.",
+   "fixed_in": "next upload"
   },
   "FF-14": {
    "title": "FAQ: does it work in multiplayer",
    "kind": "question",
-   "status": "new",
+   "status": "fixed",
    "area": "mod page",
-   "notes": "Client-side only; state clearly on the page (title says B42.21+ only)."
+   "notes": "FAQ: works in multiplayer, client-side only.",
+   "fixed_in": "next upload"
   },
   "FF-15": {
    "title": "FAQ: do moving curtains still block zombie sight",

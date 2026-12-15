@@ -29,11 +29,12 @@ import zombie.iso.weather.ClimateManager;
  *   FloppyFabrics_curtainExposure(x)  -> fraction of the outside wind reaching a curtain through a fully open window (default 0.5)
  *   FloppyFabrics_curtainLight(bool)  -> daylight flickers in past a closed curtain the wind lifts (default on)
  *   FloppyFabrics_curtainLightGain(x) -> strength of that light at a fully lifted curtain (default 0.12)
- *   FloppyFabrics_decorations(bool)   -> bunting, string lights and canopies move (default on)
+ *   FloppyFabrics_decorations(bool)   -> bunting and string lights move (default on)
+ *   FloppyFabrics_canopies(bool)      -> awnings, tarps and market canopies move (default on)
  *   FloppyFabrics_setDetail(x)        -> simulation detail 0.5..4 (x the shipped resolution; mod options set it too)
  *   FloppyFabrics_simDistance(tiles)  -> cloths farther than this are drawn still (default 45; mod options set it too)
  *   FloppyFabrics_windBand(min, max)  -> wind floor and ceiling, game wind power 0..1 (x120 km/h); 0, 1 = vanilla
- *   FloppyFabrics_soundVolume(x)      -> fabric sound volume 0..1 (default 0.8; 0 = off; mod options set it too)
+ *   FloppyFabrics_soundVolume(x)      -> fabric sound volume 0..1 (default 0.4; 0 = off; mod options set it too)
  * </pre>
  * Note: Lua needs the parentheses — {@code FloppyFabrics_status} alone is a syntax error in the console.
  */
@@ -48,7 +49,7 @@ public final class LuaApi {
                 + " curtains=" + FloppyFabrics.curtains + "@" + FloppyFabrics.curtainExposure
                 + " curtainLight=" + FloppyFabrics.curtainLight + "@" + FloppyFabrics.curtainLightGain
                 + " detail=" + Detail.factor() + "x"
-                + " decorations=" + FloppyFabrics.decorations
+                + " decorations=" + FloppyFabrics.decorations + " canopies=" + FloppyFabrics.canopies
                 + String.format(java.util.Locale.ROOT, " windBand=%.2f..%.2f simDist=%.0f", WindProvider.bandMin,
                         WindProvider.bandMax, FloppyFabrics.simDistance)
                 + String.format(java.util.Locale.ROOT, "{drawn=%d awake=%d stepped=%d bodies=%d}", Decorations.lastDrawn,
@@ -108,11 +109,19 @@ public final class LuaApi {
         return status();
     }
 
-    /** Strings (bunting, string lights) and canopies move (default on). Off: drawn as vanilla. */
+    /** Strings (bunting, string lights) move (default on). Off: drawn as vanilla. Canopies have their own switch. */
     @LuaMethod(name = "FloppyFabrics_decorations", global = true)
     public static String decorations(boolean on) {
         FloppyFabrics.decorations = on;
-        if (!on) Decorations.clear();
+        if (!on) Decorations.clearLines();
+        return status();
+    }
+
+    /** Awnings, tarps and market canopies move (default on). Off: drawn as vanilla (FF-11). */
+    @LuaMethod(name = "FloppyFabrics_canopies", global = true)
+    public static String canopies(boolean on) {
+        FloppyFabrics.canopies = on;
+        if (!on) Decorations.clearCanopies();
         return status();
     }
 

@@ -55,7 +55,7 @@ final class FabricSound {
     static final float MOTION_WALL = 1.3f, MOTION_POLE = 2.4f, MOTION_CANOPY = 4.0f, MOTION_LINE = 1.8f;
 
     /** Option volume 0..1 (Lua FloppyFabrics_soundVolume, mod option); 0 = no sound at all (no emitters). */
-    static volatile float volume = 0.8f;
+    static volatile float volume = 0.4f;
 
     /** Cloths farther than this (tiles) from the listener are not voiced; the last quarter fades out. */
     static final float RADIUS = 24f;

@@ -40,8 +40,10 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "As cortinas se movem enquanto a janela estiver aberta ou quebrada.",
     "UI_FloppyFabrics_CurtainLight": "Luz pelas cortinas",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "A luz do dia tremula no cômodo quando o vento levanta uma cortina.",
-    "UI_FloppyFabrics_Decorations": "Bandeirinhas, cordões de luz e toldos",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Cordões, toldos e coberturas de feira se movem. Desligado: desenhados como no jogo base.",
+    "UI_FloppyFabrics_Decorations": "Bandeirinhas e cordões de luzes",
+    "UI_FloppyFabrics_Decorations_Tooltip": "As bandeirinhas e os cordões de luzes se movem. Desligado: desenhados como no jogo base.",
+    "UI_FloppyFabrics_Canopies": "Toldos, lonas e coberturas",
+    "UI_FloppyFabrics_Canopies_Tooltip": "Os toldos, as lonas e as barracas de feira se movem. Desligado: desenhados como no jogo base.",
     "UI_FloppyFabrics_SoundVolume": "Volume dos tecidos",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Tecidos tremulando, farfalhando e estalando ao vento, seguindo o movimento de cada tecido. Ajustado pelo volume de ambiente do jogo. 0 = desligado."
 }

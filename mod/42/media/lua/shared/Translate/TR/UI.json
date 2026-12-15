@@ -40,8 +40,10 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Perdeler, pencereleri açık ya da kırıkken hareket eder.",
     "UI_FloppyFabrics_CurtainLight": "Perdelerden sızan ışık",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "Rüzgâr bir perdeyi kaldırdığında gün ışığı odada titreşir.",
-    "UI_FloppyFabrics_Decorations": "Flamalar, ipli ışıklar ve tenteler",
-    "UI_FloppyFabrics_Decorations_Tooltip": "İpler, tenteler ve pazar tenteleri hareket eder. Kapalı: vanilla oyundaki gibi çizilir.",
+    "UI_FloppyFabrics_Decorations": "Bayrak dizileri ve ışık zincirleri",
+    "UI_FloppyFabrics_Decorations_Tooltip": "Bayrak dizileri ve ışık zincirleri hareket eder. Kapalı: temel oyundaki gibi çizilir.",
+    "UI_FloppyFabrics_Canopies": "Tenteler, brandalar ve saçaklar",
+    "UI_FloppyFabrics_Canopies_Tooltip": "Tenteler, brandalar ve pazar tezgâhı saçakları hareket eder. Kapalı: temel oyundaki gibi çizilir.",
     "UI_FloppyFabrics_SoundVolume": "Kumaş ses düzeyi",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Kumaşların rüzgârda dalgalanma, hışırtı ve şaklama sesleri; her kumaşın kendi hareketini izler. Oyunun ortam ses düzeyine göre ölçeklenir. 0 = kapalı."
 }

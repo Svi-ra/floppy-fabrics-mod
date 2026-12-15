@@ -1372,3 +1372,12 @@ moved (Workshop report FF-1). *Fix:* `RenderPathCompat.fboRenderChunk()`: a stat
 serves `versionMin=42.21` and later. Every `@Patch` target and reflected member (`IsoDoor.curtainInside`, the FMOD
 emitter fields, `IsoSprite.depthFlags`) was listed by reflection from the 42.23 jar: same names and signatures. Verified in-game on 42.23.0 (2026-12-15, TestBridge): a pole flag simulates
 (`awake=1 stepped=1`) and changes shape between frames at forced 70 km/h; no errors in console.txt.
+
+**D115 · Awnings and canopies get their own switch.** One *decorations* option covered strings (bunting, string
+lights) and canopies (awnings, market canopies, tarps). A canopy sways as one piece, so the seam between its tiles
+shows; a server added a fix mod that forced *decorations* off to stop awnings, losing bunting too (Workshop FF-11).
+*Fix:* `FloppyFabrics.canopies` beside `decorations`, checked per kind in `Decorations.draw` (LINE → decorations,
+CANOPY → canopies); `FloppyFabrics_canopies(bool)` clears only the canopy instances. The option id `decorations` is
+kept, so a saved value still applies to strings. Not done here: per-tile sway or hiding the seam itself.
+Also in this pass (FF-10): default sound volume 0.4 instead of 0.8; the option keeps a player's saved value.
+

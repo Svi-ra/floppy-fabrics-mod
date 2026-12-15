@@ -69,8 +69,10 @@ public final class FloppyFabrics {
     static volatile boolean curtainLight = true;
     /** Strength of that light at a fully lifted curtain in full daylight. Lua: FloppyFabrics_curtainLightGain. */
     static volatile float curtainLightGain = 0.12f;
-    /** Strings (bunting, string lights) and canopies move (D80, D81). Lua: FloppyFabrics_decorations. */
+    /** Strings (bunting, string lights) move (D80). Canopies have their own switch since FF-11. Lua: FloppyFabrics_decorations. */
     static volatile boolean decorations = true;
+    /** Awnings, tarps and market canopies move (FF-11: own switch, split from {@link #decorations}). Lua: FloppyFabrics_canopies. */
+    static volatile boolean canopies = true;
 
     /** Flag objects we moved to the per-frame layer; weak so unloaded chunks can be collected. IsoObject uses identity equality. */
     private static final Set<IsoObject> reclassified = Collections.newSetFromMap(new WeakHashMap<>());

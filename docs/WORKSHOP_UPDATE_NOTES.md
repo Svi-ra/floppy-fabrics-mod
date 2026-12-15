@@ -10,6 +10,9 @@ lives in `CHANGELOG.md` and `DECISIONS.md`.
 
 ## Pending (next upload)
 
+- **New option:** awnings, tarps and market canopies now have their own switch in Options > Mods > Floppy Fabrics,
+  separate from bunting and string lights.
+- **Changed:** fabric sounds are quieter by default. If you already set the volume yourself, your setting is kept.
 - **Fixed:** the mod did nothing at all on Build 42.23. It now works on 42.23 again, and still on 42.21 and 42.22.
 - **Fixed:** with fabric sounds on, the console filled with endless "Set pitch for Instance" lines. The calm and
   strong layers of a sound also now keep their own pitch, as intended.

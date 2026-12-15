@@ -6,7 +6,7 @@ With this mod, wind is no longer something the game only tells you about. Now yo
 Real, dynamic physics for every fabric in Project Zomboid. Flags, curtains, banners, bunting and awnings billow in the wind, swing when something brushes past, and react to players, zombies and vehicles.
 
 [h1]Requirements[/h1]
-[b]Build 42.21+ only.[/b]
+[b]Build 42.21+ only[/b] (works on 42.23).
 [b]ZombieBuddy is required[/b] (this is a Java mod): subscribe to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853]ZombieBuddy[/url], install its launcher hook (see its page), then enable [b]ZombieBuddy[/b] and [b]Floppy Fabrics[/b] in the mod manager (ZombieBuddy version 2.3.4 or newer).
 
 On first launch ZombieBuddy asks you to approve the mod's Java jar.
@@ -37,7 +37,7 @@ Every supported tile, with a preview picture, is listed in the [url=https://gith
 [/list]
 
 [h1]Settings[/h1]
-[b]Options > Mods > Floppy Fabrics[/b]: an Enable switch; Wind (Vanilla, Calm, Breezy, Windy or Custom, felt only by fabric); Quality (Low to Ultra, or Custom); sound volume; switches for interactions, curtains, curtain light and decorations.
+[b]Options > Mods > Floppy Fabrics[/b]: an Enable switch; Wind (Vanilla, Calm, Breezy, Windy or Custom, felt only by fabric); Quality (Low to Ultra, or Custom); fabric sound volume; switches for interactions, curtains, curtain light, bunting and string lights, and awnings and canopies (each on its own).
 
 [h1]Performance[/h1]
 [list]
@@ -56,6 +56,15 @@ Every supported tile, with a preview picture, is listed in the [url=https://gith
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3794207681][img]https://images.steamusercontent.com/ugc/11949640646152024147/951BB1502A99B420FCCDB378A7B50001792AD437/?imw=128&imh=128[/img][/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3794207681][b]Fitted Sheets[/b][/url]: made-to-measure sheets on windows move like the vanilla ones, including on the outside of a window.
 
+[h1]FAQ[/h1]
+[list]
+[*][b]Does it work in multiplayer?[/b] Yes. Each player installs it on their own client; the server needs nothing, and nothing is synced.
+[*][b]Does it cost FPS?[/b] Little: see Performance above. Only moving cloth is simulated. If your frame rate drops, set Quality to Low.
+[*][b]The fabric sounds are too loud.[/b] Lower [b]Fabric sound volume[/b] in Options > Mods > Floppy Fabrics (0 turns it off). It also follows the game's ambient volume.
+[*][b]Do moving curtains change what zombies see?[/b] No. Movement is drawing only (see How it behaves).
+[*][b]Do I need a new world?[/b] No. It works on existing saves and can be removed at any time.
+[/list]
+
 [h1]Safe to add and remove[/h1]
 Visual only and client-side. It adds no new objects, no mod data and nothing to your save. Disable the mod and everything returns to vanilla.
 [b]Multiplayer:[/b] nothing needs to be installed on the server and nothing is synced, because wind visuals are client-side. This has not been tested on a dedicated server yet.
@@ -63,7 +72,7 @@ Visual only and client-side. It adds no new objects, no mod data and nothing to 
 [h1]Known issues[/h1]
 [list]
 [*]Much of version 0.6.0 (flutter, multi-tile cloths, street and pole banners, strings, canopies, altar cloths) has not yet been played through in the game. Expect rough edges and please report them.
-[*][*]No Viewpoint support.
+[*]No Viewpoint support.
 [*]Curtains on player-built (thumpable) windows never move.
 [*]A player-hung sheet changes look when its window opens (it switches from its 3D model to its 2D sprite).
 [*]Where the vanilla art of two neighbouring tiles does not line up (the Knox flag differs by about 5 px), a small step stays visible.
@@ -77,7 +86,7 @@ Garments hanging on clothing racks, then more fabric tiles as they are mapped.
 Other mods can add or override flags and cloths with data only (a JSON file, no code). The reference and tools are in the repository: [url=https://github.com/Svi-ra/floppy-fabrics-mod]github.com/Svi-ra/floppy-fabrics-mod[/url].
 
 [h1]Found a bug?[/h1]
-Report it on the [url=https://github.com/Svi-ra/floppy-fabrics-mod/issues]GitHub issues page[/url] or in the comments. Please include your game build and a console.txt excerpt.
+Report it in the [url=https://steamcommunity.com/workshop/filedetails/discussion/3842366760/564799780534012435/]Bug reports[/url] discussion, on the [url=https://github.com/Svi-ra/floppy-fabrics-mod/issues]GitHub issues page[/url] or in the comments. Please include your game build and a console.txt excerpt.
 
 [hr][/hr]
 Released under the MIT licence.

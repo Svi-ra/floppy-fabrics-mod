@@ -40,8 +40,10 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "ผ้าม่านจะเคลื่อนไหวขณะที่หน้าต่างเปิดอยู่หรือแตก",
     "UI_FloppyFabrics_CurtainLight": "แสงลอดผ้าม่าน",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "แสงแดดจะวูบวาบเข้ามาในห้องเมื่อลมพัดผ้าม่านขึ้น",
-    "UI_FloppyFabrics_Decorations": "ธงราว ไฟประดับ และหลังคาผ้าใบ",
-    "UI_FloppyFabrics_Decorations_Tooltip": "เชือก กันสาด และหลังคาผ้าใบตลาดจะเคลื่อนไหว ปิด: แสดงแบบเกมดั้งเดิม",
+    "UI_FloppyFabrics_Decorations": "ธงราวและไฟประดับ",
+    "UI_FloppyFabrics_Decorations_Tooltip": "ธงราวและไฟประดับจะเคลื่อนไหว ปิด: วาดแบบเกมต้นฉบับ",
+    "UI_FloppyFabrics_Canopies": "กันสาด ผ้าใบ และหลังคาผ้า",
+    "UI_FloppyFabrics_Canopies_Tooltip": "กันสาด ผ้าใบ และหลังคาแผงตลาดจะเคลื่อนไหว ปิด: วาดแบบเกมต้นฉบับ",
     "UI_FloppyFabrics_SoundVolume": "ระดับเสียงผ้า",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "เสียงผ้าสะบัด เสียดสี และดีดตัวในลม ตามการเคลื่อนไหวของผ้าแต่ละผืน ปรับตามระดับเสียงบรรยากาศของเกม 0 = ปิด"
 }

@@ -43,7 +43,7 @@ final class Decorations {
 
     static boolean draw(FlagDef def, IsoObject obj, int frame, float dt, float distance, Texture tex,
                         float x, float y, float w, float h, float r, float g, float b, float a, Consumer<TextureDraw> modifier) {
-        if (!FloppyFabrics.decorations) return false;
+        if (def.kind == FlagDef.Kind.LINE ? !FloppyFabrics.decorations : !FloppyFabrics.canopies) return false;
         IsoGridSquare sq = obj.getSquare();
         if (sq == null) return false;
         tick(frame, dt);
@@ -299,6 +299,10 @@ final class Decorations {
         lines.clear();
         canopies.clear();
     }
+
+    static void clearLines() { lines.clear(); }
+
+    static void clearCanopies() { canopies.clear(); }
 
     /** Real seconds this frame, frozen while paused (as for flags). */
     static float frameDt() {
