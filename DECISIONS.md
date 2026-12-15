@@ -1392,3 +1392,10 @@ presets and the slider default so the two sides cannot drift. With the globals p
 values. Verified in-game on 42.23.0 with the mod off the main-menu list: globals missing, options applied from the
 file (`canopies=false`, volume 0.15), and a mid-game edit of the file re-applied within two seconds.
 
+**D117 · ZombieBuddy signing resumed.** D106 paused signing because, with svi_ra known only from the Steam profile,
+players whose game could not reach steamcommunity.com got "invalid ZBS" and the mod was blocked. svi_ra is now in
+ZombieBuddy's signed `authors.json` (#148 merged 2026-11-25), which ZombieBuddy downloads from GitHub and caches.
+Verified: ZombieBuddy 2.3.4's verifier returns ValidSignature from the registry alone with steamcommunity.com
+unresolvable; in game the approval dialog names svi_ra and offers *Trust author*. `zbsSigningPaused = false`.
+Remaining risk: a player who can reach neither GitHub nor Steam and has no cached registry still gets "invalid ZBS";
+check `ZBS verification invalid ... detailedMessage=` in their console.txt.

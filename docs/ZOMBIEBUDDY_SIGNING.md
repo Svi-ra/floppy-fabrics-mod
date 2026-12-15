@@ -78,11 +78,18 @@ key from the Steam profile. Step 2 opened as
 [zed-0xff/ZombieBuddy#148](https://github.com/zed-0xff/ZombieBuddy/pull/148) (from the fork Svi-ra/ZombieBuddy, branch
 `add-author-svi_ra`), waiting for review.
 
-## Paused (D106, since 0.7.1)
+## Signing is on again (D117, 2026-12-15)
 
-Signing is switched off by `zbsSigningPaused = true` in `pz-adapter/build.gradle` because of the issue below. When
-[zed-0xff/ZombieBuddy#148](https://github.com/zed-0xff/ZombieBuddy/pull/148) is merged, set it to `false`, rebuild
-(the `.zbs` is packaged again) and upload the next version.
+[zed-0xff/ZombieBuddy#148](https://github.com/zed-0xff/ZombieBuddy/pull/148) was merged on 2026-11-25; the live
+`authors.json` (signed registry, 59 authors) lists svi_ra with the key above. `zbsSigningPaused` is now `false`
+(it was `true` under D106, from 0.7.1).
+
+Checked on 2026-12-15 with ZombieBuddy 2.3.4:
+- Offline, `ZBSVerifier.verify` with the registry as the only source (a `jdk.net.hosts.file` in which
+  steamcommunity.com does not resolve): **ValidSignature**. The same run without the registry gives
+  VerificationError, the old "invalid ZBS" failure mode, so the registry is what makes it work.
+- In game: `[ZB] ZBS verification valid for ...FloppyFabrics.jar: uploaderID=76561199001294613`, and the approval
+  dialog shows Author **svi_ra** with a *Trust author* checkbox.
 
 ## Known issue: "invalid ZBS" for some players (found 2026-11-20, v0.7.0)
 

@@ -5,6 +5,9 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Changed
+- **The jar is signed again** (D117): ZombieBuddy shows svi_ra as the author and players can trust the author once,
+  so later updates load without the approval prompt. The key now comes from ZombieBuddy's authors registry, not
+  only the Steam profile, which removes the "invalid ZBS" block of 0.7.0.
 - **Awnings and canopies have their own switch** (D115, FF-11): option *Awnings, tarps and canopies* (`canopies`,
   Lua `FloppyFabrics_canopies(bool)`); *decorations* now covers bunting and string lights only. Labels and tooltips
   updated in all 28 languages. A server-side mod that forced *decorations* off to stop awnings must force

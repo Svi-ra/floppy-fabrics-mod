@@ -10,6 +10,8 @@ lives in `CHANGELOG.md` and `DECISIONS.md`.
 
 ## Pending (next upload)
 
+- **Signed by the author again:** ZombieBuddy's approval window now shows svi_ra as the author. Tick *Trust author*
+  once and future Floppy Fabrics updates load without asking.
 - **Fixed:** the settings in Options > Mods > Floppy Fabrics (sound volume, wind, quality, switches) did nothing
   if the mod was enabled only for a save and not in the main menu's mod list. They now always apply.
 - **New option:** awnings, tarps and market canopies now have their own switch in Options > Mods > Floppy Fabrics,

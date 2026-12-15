@@ -101,10 +101,9 @@ tasks.register('verifyPatches', JavaExec) {
 }
 
 // ZombieBuddy signing is on when this machine has a Steam ID and key configured (gradle.properties, never committed).
-// D106: PAUSED until zed-0xff/ZombieBuddy#148 (svi_ra in the authors registry) is merged. Until then players whose
-// game cannot reach steamcommunity.com get "invalid ZBS" and the mod is blocked; an unsigned jar just gets ZombieBuddy's
-// normal approval prompt. To sign again: set zbsSigningPaused to false (or build with -PzbsSign=true).
-def zbsSigningPaused = true
+// D106 paused it until svi_ra was in ZombieBuddy's authors registry; D117 resumed it (#148 merged, verified in game).
+// Set zbsSigningPaused to true again to ship unsigned.
+def zbsSigningPaused = false
 def zbsSigning = (!zbsSigningPaused || project.findProperty('zbsSign') == 'true') &&
         project.hasProperty('zbsSteamID64') && project.hasProperty('zbsPrivateKeyFile')
 
