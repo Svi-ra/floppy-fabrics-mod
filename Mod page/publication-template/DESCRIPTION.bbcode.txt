@@ -30,7 +30,7 @@ Every supported tile, with a preview picture, is listed in the [url=https://gith
 [list]
 [*]Follows the game's own wind (speed and direction). Wind indoors is zero, so nothing moves in a closed room.
 [*]Players, zombies and vehicles push the cloth and drag it by friction. Walls and furniture stop it.
-[*]Curtains move only while their window is open, smashed or an empty frame. A closed curtain lifted by wind lets a little daylight flicker into the room.
+[*]Curtains move only while their window is open, smashed or an empty frame. By day, wind lifting a closed curtain brightens the room, and the light moves with the cloth.
 [*]With no wind, fabric is pixel-identical to vanilla.
 [*][b]Sound:[/b] cloth flaps, rustles and snaps as it moves, and fades as you zoom out. Zombies do not hear it.
 [*][b]Gameplay is untouched.[/b] Movement is drawing only: a hung sheet blocks zombies' line of sight exactly as in vanilla, still or swaying. Vision, noise, collision and game rules are not touched.
@@ -64,7 +64,7 @@ Do not use them together with Floppy Fabrics.
 [h1]FAQ[/h1]
 [list]
 [*][b]Does it work in multiplayer?[/b] Yes. Each player installs it on their own client; the server needs nothing, and nothing is synced. Not yet tested on a dedicated server.
-[*][b]The fabric sounds are too loud.[/b] Lower [b]Fabric sound volume[/b] in Options > Mods > Floppy Fabrics (0 turns it off). It also follows the game's ambient volume.
+[*][b]The fabric sounds are too loud.[/b] Lower [b]Fabric sound volume[/b] in Options > Mods > Floppy Fabrics (0 turns it off). It also follows the game's Sound Volume option.
 [*][b]Do I need a new world?[/b] No. It works on existing saves and can be removed at any time.
 [/list]
 

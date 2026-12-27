@@ -4,6 +4,8 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-27
+
 ### Changed
 - **Fabric motion reworked for every wind force** (D119): tents, awnings and canopies belly with the wind and breathe
   with the gusts instead of vibrating at 12-23 Hz; flags, banners, bunting and lashed covers speed up with the wind
