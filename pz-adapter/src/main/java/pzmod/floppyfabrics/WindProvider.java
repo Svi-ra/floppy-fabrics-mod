@@ -56,6 +56,12 @@ final class WindProvider {
         return kph;
     }
 
+    /** For tests: the wind as if {@link #update} had set it. */
+    static void setForTests(float x, float y) {
+        wx = x; wy = y;
+        speed = (float) Math.sqrt(x * x + y * y);
+    }
+
     static float x() { return wx; }
     static float y() { return wy; }
     static float speed() { return speed; }

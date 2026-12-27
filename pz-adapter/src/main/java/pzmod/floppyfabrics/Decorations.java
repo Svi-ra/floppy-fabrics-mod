@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.Consumer;
 import pzmod.floppyfabrics.cloth.Canopy;
+import pzmod.floppyfabrics.cloth.GustField;
 import zombie.GameTime;
 import zombie.core.Core;
 import zombie.iso.IsoCamera;
@@ -24,8 +25,8 @@ final class Decorations {
     /** Strings by their absolute end points: every tile of one string finds the same simulation. */
     private static final Map<LineKey, LineInstance> lines = new HashMap<>();
     private static final Map<IsoObject, CanopyInstance> canopies = new WeakHashMap<>();
-    /** Shared real-time clock for the gust field (paused with the game). */
-    private static float clock;
+    /** The moving air every decoration shares (D119); stands still while the game is paused. */
+    private static final GustField gusts = new GustField();
     private static int clockFrame = Integer.MIN_VALUE;
     /** Last completed frame's counters (status / overlay). */
     static int lastDrawn, lastStepped, lastAwake, lastBodies;
@@ -65,8 +66,7 @@ final class Decorations {
         cDrawn = cStepped = cAwake = cBodies = 0;
         countFrame = frame;
         clockFrame = frame;
-        clock += dt;
-        if (clock > 1.0e5f) clock -= 1.0e5f; // keep float precision (the gust noise has no period, a jump is one blip)
+        gusts.advance(dt, WindProvider.x(), WindProvider.y());
         if ((frame & 127) == 0) evict(frame - FloppyFabrics.evictFrames);
     }
 
@@ -107,7 +107,7 @@ final class Decorations {
             }
             float lwx = WindProvider.x() * exposure + wx, lwy = WindProvider.y() * exposure + wy;
             inst.line.setWind(lwx, lwy, 0f);
-            int steps = inst.line.step(dt * def.timeScale, clock * def.timeScale); // the gusts and eddies slow down too (D102)
+            int steps = inst.line.step(dt * def.timeScale, gusts);
             if (steps > 0) cStepped++;
             FabricSound.Material mat = FabricSound.volume > 0f ? FabricSound.materialOf(def) : null;
             if (mat != null) { // D111
@@ -199,7 +199,7 @@ final class Decorations {
             }
             float cwx = WindProvider.x() * exposure + wx, cwy = WindProvider.y() * exposure + wy;
             inst.canopy.setWind(cwx, cwy, 0f);
-            int steps = inst.canopy.step(dt * def.timeScale, clock * def.timeScale); // the gusts and eddies slow down too (D102)
+            int steps = inst.canopy.step(dt * def.timeScale, gusts);
             if (steps > 0) cStepped++;
             if (FabricSound.volume > 0f) { // D111: panel modes and flap swings (metres) are the canopy's motion
                 Canopy c = inst.canopy;
@@ -209,7 +209,8 @@ final class Decorations {
                 float speed = inst.motion.updateScalars(canopyMotion, m + k, dt);
                 if (!c.isSleeping()) {
                     FabricSound.report(inst, FabricSound.Material.TARP, inst.cx, inst.cy, inst.cz / Projection.LEVEL_M,
-                            (float) Math.sqrt(cwx * cwx + cwy * cwy), speed, FabricSound.MOTION_CANOPY);
+                            (float) Math.sqrt(cwx * cwx + cwy * cwy), speed,
+                            k > 0 ? FabricSound.MOTION_CANOPY : FabricSound.MOTION_PANEL);
                 }
             }
         }

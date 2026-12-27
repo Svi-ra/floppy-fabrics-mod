@@ -327,8 +327,8 @@ public final class Hooks {
                                            float w, float h, float r, float g, float b, float a,
                                            Consumer<TextureDraw> modifier) {
         float lodDist = FloppyFabrics.lodDistance;
-        if (inst.lod == Prototypes.NEAR && lodMetric > lodDist + 1f) inst.switchLod(Prototypes.FAR);
-        else if (inst.lod == Prototypes.FAR && lodMetric < lodDist - 1f) inst.switchLod(Prototypes.NEAR);
+        if (inst.lod == Prototypes.NEAR && (lodMetric > lodDist + 1f || !inst.fine)) inst.switchLod(Prototypes.FAR);
+        else if (inst.lod == Prototypes.FAR && inst.fine && lodMetric < lodDist - 1f) inst.switchLod(Prototypes.NEAR);
         Scheduler.noteDrawn(inst, distance, ghost);
 
         if (inst.allowed && distance <= FloppyFabrics.simDistance) {
@@ -381,7 +381,8 @@ public final class Hooks {
             z = (inst.anchored ? inst.anchorZ : sq.getZ()) + 0.5f;
         }
         FabricSound.report(inst, FabricSound.materialOf(def), x, y, z, inst.lastWindSpeed, speed,
-                def.kind == FlagDef.Kind.POLE ? FabricSound.MOTION_POLE : FabricSound.MOTION_WALL);
+                def.kind == FlagDef.Kind.POLE ? FabricSound.MOTION_POLE
+                        : inst.lashed() ? FabricSound.MOTION_LASHED : FabricSound.MOTION_WALL);
     }
 
     /** Planar distance from the camera character in tiles, plus 2 tiles per level of height difference. */

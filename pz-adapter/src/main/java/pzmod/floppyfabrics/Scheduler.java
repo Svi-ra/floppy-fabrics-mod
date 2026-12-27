@@ -19,6 +19,7 @@ final class Scheduler {
     private static final float[] dist = new float[MAX_TRACK];
     private static final float[] sortBuf = new float[MAX_TRACK];
     private static int drawnCount;
+    static final int MAX_FINE = 12, FINE_MARGIN = 4, HEAVY_PARTICLES = 100;
     private static int frame = Integer.MIN_VALUE;
 
     // counters for the frame in progress
@@ -75,8 +76,35 @@ final class Scheduler {
                 drawn[i].allowed = ok;
             }
         }
+        rankFine(n);
         for (int i = 0; i < n; i++) drawn[i] = null;
         drawnCount = 0;
+    }
+
+    /**
+     * Only the nearest {@link #MAX_FINE} finely meshed cloths keep their near grid, so a street full of flags costs little
+     * more than a few (D120). One that has it keeps it for a few ranks more, so two flags do not swap back and forth.
+     */
+    private static void rankFine(int n) {
+        int m = 0;
+        for (int i = 0; i < n; i++) if (heavy(drawn[i])) sortBuf[m++] = dist[i];
+        if (m <= MAX_FINE) {
+            for (int i = 0; i < n; i++) drawn[i].fine = true;
+            return;
+        }
+        Arrays.sort(sortBuf, 0, m);
+        float enter = sortBuf[MAX_FINE - 1], leave = sortBuf[Math.min(m, MAX_FINE + FINE_MARGIN) - 1];
+        int count = 0;
+        for (int i = 0; i < n; i++) {
+            FlagInstance f = drawn[i];
+            if (!heavy(f)) { f.fine = true; continue; }
+            f.fine = count < MAX_FINE + FINE_MARGIN && dist[i] <= (f.fine ? leave : enter);
+            if (f.fine) count++;
+        }
+    }
+
+    private static boolean heavy(FlagInstance f) {
+        return f.def.profile.cols * f.def.profile.rows > HEAVY_PARTICLES;
     }
 
     private static void evict(int frameNo) {

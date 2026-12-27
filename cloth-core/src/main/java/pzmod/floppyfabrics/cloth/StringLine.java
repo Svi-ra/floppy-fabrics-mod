@@ -40,13 +40,13 @@ public final class StringLine {
         /** Velocity damping, 1/s (air and material losses beyond the explicit drag). */
         public final float damping;
         public final int iterations;
-        public final float gustAmount, gustFrequency, turbulence, turbulenceFrequency;
+        public final float gustAmount, turbulence, eddySize;
         /** Below this air speed (m/s) a string with no contacts may fall asleep. */
         public final float sleepWindSpeed;
 
         public Profile(String name, int segments, float lineMassPerMetre, float lineDiameter, PendantShape shape,
                        float pendantLength, float pendantMass, float pendantArea, float pendantDrag, float damping,
-                       int iterations, float gustAmount, float gustFrequency, float turbulence, float turbulenceFrequency,
+                       int iterations, float gustAmount, float turbulence, float eddySize,
                        float sleepWindSpeed) {
             if (segments < 2 || segments > 64) throw new IllegalArgumentException("segments 2..64");
             if (!(lineMassPerMetre > 0f && lineDiameter > 0f)) throw new IllegalArgumentException("line mass/diameter > 0");
@@ -57,8 +57,7 @@ public final class StringLine {
             this.name = name; this.segments = segments; this.lineMassPerMetre = lineMassPerMetre; this.lineDiameter = lineDiameter;
             this.shape = shape; this.pendantLength = pendantLength; this.pendantMass = pendantMass; this.pendantArea = pendantArea;
             this.pendantDrag = pendantDrag; this.damping = damping; this.iterations = iterations;
-            this.gustAmount = gustAmount; this.gustFrequency = gustFrequency; this.turbulence = turbulence;
-            this.turbulenceFrequency = turbulenceFrequency; this.sleepWindSpeed = sleepWindSpeed;
+            this.gustAmount = gustAmount; this.turbulence = turbulence; this.eddySize = eddySize; this.sleepWindSpeed = sleepWindSpeed;
         }
 
         /**
@@ -69,13 +68,13 @@ public final class StringLine {
             n = Math.max(4, Math.min(64, n));
             float k = (float) (segments - 1) / Math.max(1, n - 1); // pendants per model pendant
             return new Profile(name, n, lineMassPerMetre, lineDiameter, shape, pendantLength, pendantMass * k, pendantArea * k,
-                    pendantDrag, damping, iterations, gustAmount, gustFrequency, turbulence, turbulenceFrequency, sleepWindSpeed);
+                    pendantDrag, damping, iterations, gustAmount, turbulence, eddySize, sleepWindSpeed);
         }
 
         /** Same profile with another pendant hang length (measured from the art). */
         public Profile withPendantLength(float l) {
             return new Profile(name, segments, lineMassPerMetre, lineDiameter, shape, l, pendantMass, pendantArea, pendantDrag,
-                    damping, iterations, gustAmount, gustFrequency, turbulence, turbulenceFrequency, sleepWindSpeed);
+                    damping, iterations, gustAmount, turbulence, eddySize, sleepWindSpeed);
         }
     }
 
@@ -84,13 +83,13 @@ public final class StringLine {
      * string; a light cord.
      */
     public static final Profile BUNTING = new Profile("bunting", 12, 0.012f, 0.003f, PendantShape.PLATE,
-            0.15f, 0.0033f, 0.012f, 1.2f, 0.12f, 16, 0.5f, 0.35f, 0.45f, 2.2f, 0.3f);
+            0.15f, 0.0033f, 0.012f, 1.2f, 0.12f, 16, 0.45f, 0.25f, 1.6f, 0.3f);
     /** Large-bulb festoon lights: a heavy cable, ≈ 25 g bulbs on 8 cm sockets every 0.25 m. */
     public static final Profile BULBS = new Profile("bulbs", 12, 0.06f, 0.008f, PendantShape.SPHERE,
-            0.08f, 0.02f, 0.0028f, 0.5f, 0.35f, 16, 0.4f, 0.35f, 0.25f, 1.6f, 0.3f);
+            0.08f, 0.02f, 0.0028f, 0.5f, 0.35f, 16, 0.45f, 0.3f, 3f, 0.3f);
     /** Fairy lights: a thin wire with tiny bulbs on the wire itself. */
     public static final Profile FAIRY = new Profile("fairy", 12, 0.02f, 0.003f, PendantShape.SPHERE,
-            0.03f, 0.004f, 0.0005f, 0.5f, 0.35f, 16, 0.4f, 0.35f, 0.25f, 1.6f, 0.3f);
+            0.03f, 0.004f, 0.0005f, 0.5f, 0.35f, 16, 0.45f, 0.3f, 3f, 0.3f);
 
     public static Profile byName(String name) {
         if (name == null) return null;
@@ -110,8 +109,11 @@ public final class StringLine {
     private static final float SETTLE_SECONDS = 4f;
     /** Asleep when calm for this long with every particle within {@link #SLEEP_DIST} of its reference. */
     private static final float SLEEP_AFTER = 1.5f, SLEEP_DIST = 0.003f;
-    /** Pennant flutter (D86): Strouhal number, share of the dynamic pressure, wavelength along the string (m). */
-    private static final float FLUTTER_ST = 0.15f, FLUTTER_SHARE = 0.45f, FLUTTER_WAVELENGTH = 0.9f;
+    /**
+     * Pennant flutter (D86, D119): air travel per flap (m; √(8U)/2.8 = 2.9 Hz at 8 m/s, 5.8 Hz at 33 m/s, slow enough to
+     * read as flapping at 60 frames/s), share of the dynamic pressure, wavelength along the string (m).
+     */
+    private static final float FLUTTER_TRAVEL = 2.8f, FLUTTER_SHARE = 0.25f, FLUTTER_WAVELENGTH = 0.9f;
     /** Pull toward the reference while calm (1/s): the line settles back onto the exact picture. */
     private static final float CALM_RESTORE = 1.5f;
 
@@ -126,7 +128,7 @@ public final class StringLine {
 
     private float worldX, worldY, worldZ;
     private float windX, windY, windZ;
-    private float clock;
+    private GustField field = new GustField();
     private float accumulator;
     private boolean sleeping;
     private float quietTime;
@@ -218,13 +220,13 @@ public final class StringLine {
     /**
      * Advances by a frame's worth of real time.
      *
-     * @param clock the shared gust clock (seconds), the same for every object
+     * @param field the shared gust field, already advanced to this frame
      * @return the number of fixed steps taken (0 while asleep)
      */
-    public int step(float frameDt, float clock) {
+    public int step(float frameDt, GustField field) {
         if (!(frameDt > 0f)) return 0;
         if (frameDt > MAX_FRAME_DT) frameDt = MAX_FRAME_DT;
-        this.clock = clock - frameDt; // the substeps walk up to `clock`
+        this.field = field;
         boolean touching = colliders != null && colliders.dynamicCount() > 0
                 && colliders.dynamicTouches(minRef(0) - 0.1f, minRef(1) - 0.1f, minRef(2) - pendRest - 0.1f,
                 maxRef(0) + 0.1f, maxRef(1) + 0.1f, maxRef(2) + 0.1f, CONTACT_MARGIN);
@@ -237,7 +239,6 @@ public final class StringLine {
         accumulator += frameDt;
         int steps = 0;
         while (accumulator >= TIMESTEP && steps < MAX_SUBSTEPS) {
-            this.clock += TIMESTEP;
             simulate(TIMESTEP, true, p.damping);
             accumulator -= TIMESTEP;
             steps++;
@@ -296,7 +297,8 @@ public final class StringLine {
         float rho = WindForce.AIR_DENSITY;
         float wsp = windSpeed();
         float turbAmp = p.turbulence * wsp;
-        float ttf = p.turbulenceFrequency;
+        float cell = p.eddySize;
+        float flutter = field.phase(FLUTTER_TRAVEL);
         // the string itself: thin-cylinder drag on the wind across it, per interior node
         float kl = 0.5f * rho * 1.1f * p.lineDiameter;
         for (int i = 1; i < nodes - 1; i++) {
@@ -306,7 +308,7 @@ public final class StringLine {
             if (tl < 1e-6f) continue;
             tx /= tl; ty /= tl; tz /= tl;
             float wx = worldX + pos[o], wy = worldY + pos[o + 1];
-            float g = GustField.gust(clock, wx, wy, windX, windY, p.gustAmount, p.gustFrequency);
+            float g = field.gust(wx, wy, p.gustAmount);
             float ux = windX * g - vel(o, h), uy = windY * g - vel(o + 1, h), uz = windZ * g - vel(o + 2, h);
             float along = ux * tx + uy * ty + uz * tz;
             ux -= along * tx; uy -= along * ty; uz -= along * tz;
@@ -320,10 +322,11 @@ public final class StringLine {
         for (int k = 0; k < pendants; k++) {
             int pi = nodes + k, o = 3 * pi, no = 3 * (k + 1);
             float wx = worldX + pos[o], wy = worldY + pos[o + 1];
-            float g = GustField.gust(clock, wx, wy, windX, windY, p.gustAmount, p.gustFrequency);
-            // turbulence: sideways and vertical jitter, fixed in space, scaled by the wind speed
-            float tj = turbAmp * GustField.turbulence(clock, wx, wy, ttf, 0);
-            float tv = turbAmp * 0.5f * GustField.turbulence(clock, wx, wy, ttf, 1);
+            float g = field.gust(wx, wy, p.gustAmount);
+            // eddies carried by the wind: along it (in the gust factor), across it and vertically, scaled by its speed
+            float tj = turbAmp * field.turbulence(wx, wy, cell, 0);
+            float tv = turbAmp * 0.5f * field.turbulence(wx, wy, cell, 1);
+            g = Math.max(0f, g + p.turbulence * field.turbulence(wx, wy, cell, 2));
             float ax = windX * g, ay = windY * g;
             float hl = (float) Math.sqrt(ax * ax + ay * ay);
             float sx = hl > 1e-6f ? -ay / hl : 1f, sy = hl > 1e-6f ? ax / hl : 0f;
@@ -340,12 +343,12 @@ public final class StringLine {
                 nx /= nl; ny /= nl; nz /= nl;
                 float vn = ux * nx + uy * ny + uz * nz;
                 float fn = kp * vn * Math.abs(vn);
-                // flutter: vortices shed off the pennant at the Strouhal frequency f = St·U/c push it to and fro, a wave
-                // running along the string with the wind (D86); a pennant in a strong wind never just leans, it flaps
+                // flutter: vortices shed off the pennant push it to and fro, a wave running along the string with the
+                // wind (D86); a pennant in a strong wind never just leans, it flaps
                 float u2 = ux * ux + uy * uy + uz * uz;
                 if (u2 > 1f) {
-                    float fs = FLUTTER_ST * (float) Math.sqrt(u2) / pendRest;
-                    float ph = (float) (2 * Math.PI) * (fs * clock - (wx * 0.9f + wy * 1.3f) / FLUTTER_WAVELENGTH);
+                    // local coordinates: map coordinates in the thousands would cost float precision
+                    float ph = flutter - (float) (2 * Math.PI) * (pos[o] * 0.9f + pos[o + 1] * 1.3f) / FLUTTER_WAVELENGTH;
                     fn += kp * FLUTTER_SHARE * u2 * (float) Math.sin(ph);
                 }
                 float ft = 0.5f * rho * 0.06f * p.pendantArea; // skin friction on the tangential part

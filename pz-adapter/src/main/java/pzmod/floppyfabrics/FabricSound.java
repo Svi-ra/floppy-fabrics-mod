@@ -51,8 +51,10 @@ final class FabricSound {
         }
     }
 
-    /** Full-scale cloth speeds, m/s (measured in the cloth-core simulator at 16-20 m/s wind; D111). */
-    static final float MOTION_WALL = 1.3f, MOTION_POLE = 2.4f, MOTION_CANOPY = 4.0f, MOTION_LINE = 1.8f;
+    /**
+     * Full-scale cloth speeds, m/s (measured at 18 m/s wind with the motion of D119); PANEL = a canopy without
+     * a valance, LASHED = a cloth held at its bottom or sides too. */
+    static final float MOTION_WALL = 1.3f, MOTION_LASHED = 0.4f, MOTION_POLE = 1.2f, MOTION_CANOPY = 1.0f, MOTION_PANEL = 0.12f, MOTION_LINE = 1.8f;
 
     /** Option volume 0..1 (Lua FloppyFabrics_soundVolume, mod option); 0 = no sound at all (no emitters). */
     static volatile float volume = 0.4f;

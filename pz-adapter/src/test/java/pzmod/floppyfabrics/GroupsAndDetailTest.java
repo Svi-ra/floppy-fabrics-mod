@@ -118,8 +118,8 @@ class GroupsAndDetailTest {
     void detailScalesResolutionButKeepsPhysicsAndPins() {
         Detail.setForTests(0.5f);
         ClothProfile half = Detail.cloth(ClothProfiles.WALL);
-        assertEquals(3, half.cols);
-        assertEquals(4, half.rows);
+        assertEquals(5, half.cols);
+        assertEquals(8, half.rows);
         assertEquals(ClothProfiles.WALL.iterations, half.iterations, "never fewer iterations");
         assertEquals(ClothProfiles.WALL.mass, half.mass, 0f, "same cloth, coarser grid");
         assertEquals(ClothProfiles.WALL.pinLayout, half.pinLayout);
@@ -130,8 +130,8 @@ class GroupsAndDetailTest {
 
         Detail.setForTests(4f);
         ClothProfile quad = Detail.cloth(ClothProfiles.WALL);
-        assertEquals(20, quad.cols);
-        assertEquals(32, quad.rows);
+        assertEquals(40, quad.cols);
+        assertEquals(64, quad.rows);
         assertEquals(ClothProfiles.WALL.iterations * 2, quad.iterations, "iterations grow with sqrt(detail)");
         assertEquals(20, Detail.mesh(5));
         assertEquals(32, Detail.mesh(22), "render mesh capped by the vertex budget");

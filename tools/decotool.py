@@ -271,9 +271,6 @@ TENT_TILT = {'tent': 60, 'leanto': 45}
 TENT_SIZE = {'tent': [1.0, 1.2], 'leanto': [1.0, 1.4]}
 TENT_HEIGHT = {'tent': 0.7, 'leanto': 1.0}
 TENT_EXPOSURE = 0.5
-# simulation seconds per real second: tent canvas moves at half the awning's pace (tested in-game: the awning's
-# flapping was too quick on a tent in a strong wind; D102)
-TENT_TIME_SCALE = 0.5
 
 
 def fabric_mask(img, fabric):
@@ -329,9 +326,9 @@ def tent_entry(sprite, img, fabric, family, slope):
     t = np.radians(TENT_TILT[family])
     normal = [round(ox * np.sin(t), 3), round(oy * np.sin(t), 3), round(float(np.cos(t)), 3)]
     c = {'columns': cols, 'normal': normal, 'out': [ox, oy], 'spread': 0, 'size': TENT_SIZE[family],
-         'flaps': 0, 'valance': 0, 'height': TENT_HEIGHT[family], 'type': 'awning'}
+         'flaps': 0, 'valance': 0, 'height': TENT_HEIGHT[family], 'type': 'tent'}
     return {'sprite': sprite, 'kind': 'canopy', 'facing': slope, 'family': family, 'fabric': fabric,
-            'exposure': TENT_EXPOSURE, 'timeScale': TENT_TIME_SCALE, 'canopy': c}
+            'exposure': TENT_EXPOSURE, 'canopy': c}
 
 
 # ---------------------------------------------------------------- military tent (D103)
@@ -380,9 +377,9 @@ def military_entry(sprite, img, piece, facing, row):
         normal = [round(ox * np.sin(t), 3), round(oy * np.sin(t), 3), round(float(np.cos(t)), 3)]
         flaps, valance = 0, 0
     c = {'columns': cols, 'normal': normal, 'out': [ox, oy], 'spread': 0, 'size': MIL_SIZE[piece],
-         'flaps': flaps, 'valance': valance, 'height': height, 'type': 'awning'}
+         'flaps': flaps, 'valance': valance, 'height': height, 'type': 'tent'}
     return {'sprite': sprite, 'kind': 'canopy', 'facing': facing, 'family': 'military_' + piece, 'fabric': 'canvas',
-            'exposure': MIL_EXPOSURE, 'timeScale': TENT_TIME_SCALE, 'canopy': c}
+            'exposure': MIL_EXPOSURE, 'canopy': c}
 
 
 def military_sprites():

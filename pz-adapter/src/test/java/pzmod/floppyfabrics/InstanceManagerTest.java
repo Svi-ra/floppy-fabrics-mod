@@ -22,11 +22,12 @@ class InstanceManagerTest {
 
     @Test
     void farProfilesAreCoarser() {
-        assertEquals(4, wall.profileFar.cols);
-        assertEquals(6, wall.profileFar.rows);
-        assertEquals(6, pole.profileFar.cols);
-        assertEquals(4, pole.profileFar.rows);
-        assertEquals(4, pole.profileFar.iterations);
+        // flags: twice the resolution per side of 0.8.1 at both levels of detail (D120)
+        assertArrayEquals(new int[]{10, 16, 10, 16}, new int[]{wall.profile.cols, wall.profile.rows, wall.meshCols, wall.meshRows});
+        assertArrayEquals(new int[]{16, 10}, new int[]{pole.profile.cols, pole.profile.rows});
+        assertArrayEquals(new int[]{8, 12}, new int[]{wall.profileFar.cols, wall.profileFar.rows});
+        assertArrayEquals(new int[]{12, 8}, new int[]{pole.profileFar.cols, pole.profileFar.rows});
+        assertTrue(pole.profileFar.iterations <= pole.profile.iterations);
         assertEquals(pole.profile.pinLayout, pole.profileFar.pinLayout);
     }
 
@@ -77,5 +78,30 @@ class InstanceManagerTest {
         } finally {
             FloppyFabrics.maxActive = cap;
         }
+    }
+
+    /** D120: in a crowd only the nearest flags use the near grid; one flag alone always may; curtains are not limited. */
+    @Test
+    void onlyTheNearestFlagsGetTheFineGrid() {
+        FlagInstance[] all = new FlagInstance[40];
+        for (int i = 0; i < all.length; i++) all[i] = new FlagInstance(wall, i, Prototypes.NEAR);
+        for (int f = 2000; f < 2004; f++) {
+            Scheduler.begin(f);
+            for (int i = 0; i < all.length; i++) Scheduler.noteDrawn(all[i], i, false);
+        }
+        Scheduler.begin(2004);
+        for (int i = 0; i < all.length; i++) {
+            if (i < Scheduler.MAX_FINE) assertTrue(all[i].fine, "near flag " + i);
+            if (i >= Scheduler.MAX_FINE + Scheduler.FINE_MARGIN) assertFalse(all[i].fine, "far flag " + i);
+        }
+        Scheduler.noteDrawn(all[39], 39f, false);
+        Scheduler.begin(2005);
+        assertTrue(all[39].fine, "alone again");
+    }
+
+    @Test
+    void curtainsKeepTheirResolution() {
+        FlagDef c = Curtains.measure("fixtures_windows_curtains_01_0", FlagDef.Facing.S, 10f, 10f, 50f, 120f);
+        assertArrayEquals(new int[]{5, 9, 4, 6}, new int[]{c.profile.cols, c.profile.rows, c.profileFar.cols, c.profileFar.rows});
     }
 }

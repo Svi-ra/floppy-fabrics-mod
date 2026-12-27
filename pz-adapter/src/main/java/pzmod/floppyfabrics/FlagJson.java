@@ -41,6 +41,9 @@ public final class FlagJson {
         return new Parsed(out, errors);
     }
 
+    /** Hanging cloth, kg/m²: a heavy flag or curtain fabric. */
+    private static final float FABRIC_DENSITY = 0.3f;
+
     static FlagDef entry(Map<String, Object> e, String source) {
         FlagDef.Builder b = new FlagDef.Builder();
         b.source = source;
@@ -81,6 +84,18 @@ public final class FlagJson {
             b.clothH = num(cloth, "h", Float.NaN);
             float[] mesh = nums(e, "mesh", 2);
             if (mesh != null) { b.meshCols = (int) mesh[0]; b.meshRows = (int) mesh[1]; }
+            else if (base == ClothProfiles.WALL) { b.meshCols = 10; b.meshRows = 16; } // flags: as fine as their cloth (D120)
+            // a cloth weighs what its area weighs, unless the entry says otherwise: with one mass for every size, a 2.4 m
+            // church banner or a hospital curtain was as light as tissue and flew up in a moderate wind (D119)
+            Map<String, Object> physics = map(e, "physics");
+            if (physics == null || !physics.containsKey("mass")) {
+                float area = b.clothW / Projection.PX_PER_M_X_2X * (b.clothH / Projection.PX_PER_M_Z_2X);
+                if (area > 0f) {
+                    float mass = Math.max(0.05f, FABRIC_DENSITY * area);
+                    b.profile = b.profile.toBuilder().mass(mass).build();
+                    b.profileFar = b.profileFar.toBuilder().mass(mass).build();
+                }
+            }
             b.inset = num(e, "inset", 0f);
             Object free = e.get("free");
             if (free != null && !(free instanceof Boolean)) throw new IllegalArgumentException(b.sprite + ": \"free\" must be true or false");
@@ -234,16 +249,17 @@ public final class FlagJson {
     }
 
     /**
-     * Coarse LOD profile: same physics with a smaller grid and 4 iterations. Default grid wall 4×6, pole 6×4;
+     * Coarse LOD profile: same physics with a smaller grid and up to 6 iterations. Default grid wall 8×12, pole 12×8 (D120);
      * override with {@code "physics": {"lodGrid": [cols, rows]}}.
      */
     static ClothProfile farProfile(ClothProfile near, FlagDef.Kind kind, Map<String, Object> physics) {
         float[] g = physics != null ? nums(physics, "lodGrid", 2) : null;
-        int c = g != null ? (int) g[0] : (kind == FlagDef.Kind.POLE ? 6 : 4);
-        int r = g != null ? (int) g[1] : (kind == FlagDef.Kind.POLE ? 4 : 6);
+        int c = g != null ? (int) g[0] : (kind == FlagDef.Kind.POLE ? 12 : 8);
+        int r = g != null ? (int) g[1] : (kind == FlagDef.Kind.POLE ? 8 : 12);
         c = Math.min(c, near.cols);
         r = Math.min(r, near.rows);
-        return near.toBuilder().name(near.name + "@far").grid(c, r).iterations(Math.min(4, near.iterations)).build();
+        return near.toBuilder().name(near.name + "@far").grid(c, r).iterations(Math.min(6, near.iterations))
+                .timestep(1f / 60f).build(); // the coarse grid is stable at one step per 60 fps frame
     }
 
     /** Optional per-flag physics overrides on top of a built-in profile. */

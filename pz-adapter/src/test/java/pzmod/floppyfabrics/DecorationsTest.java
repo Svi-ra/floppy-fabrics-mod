@@ -11,6 +11,8 @@ import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pzmod.floppyfabrics.cloth.Canopy;
+import pzmod.floppyfabrics.cloth.GustField;
+import pzmod.floppyfabrics.cloth.StringLine;
 
 /** decorations.json (strings, canopies, drapes, tents) and the displacement fields that draw them (D80-D84, D101). */
 class DecorationsTest {
@@ -28,6 +30,17 @@ class DecorationsTest {
 
     private static FlagDef def(String sprite) throws Exception {
         return shipped().flags().stream().filter(f -> f.sprite.equals(sprite)).findFirst().orElseThrow();
+    }
+
+    /** Four seconds in moving air (the object's own wind is already set). */
+    private static void blow(Canopy c) {
+        GustField air = new GustField();
+        for (int i = 0; i < 240; i++) { air.advance(1f / 60f, 8f, 4f); c.step(1f / 60f, air); }
+    }
+
+    private static void blow(StringLine l) {
+        GustField air = new GustField();
+        for (int i = 0; i < 180; i++) { air.advance(1f / 60f, 0f, 9f); l.step(1f / 60f, air); }
     }
 
     @Test
@@ -89,8 +102,7 @@ class DecorationsTest {
         assertEquals(64f, li.restX[0], 0.01f);
 
         li.line.setWind(0f, 9f, 0f);
-        float clock = 0f;
-        for (int i = 0; i < 180; i++) { clock += 1f / 60f; li.line.step(1f / 60f, clock); }
+        blow(li.line);
         li.project(2);
         float maxMoved = 0f, maxEnds = 0f;
         for (int x = 66; x < 126; x += 2) for (int y = 0; y < 120; y += 2) {
@@ -117,8 +129,7 @@ class DecorationsTest {
             assertEquals(1f, o[2], 0f);
         }
         ci.canopy.setWind(0f, 6f, 0f); // out through the south hem
-        float clock = 0f;
-        for (int i = 0; i < 240; i++) { clock += 1f / 60f; ci.canopy.step(1f / 60f, clock); }
+        blow(ci.canopy);
         ci.project();
         float[] c = d.canopyColumns;
         // the middle of the hem: the valance (below the pivot) moves, the panel's top edge never does
@@ -154,8 +165,7 @@ class DecorationsTest {
             assertEquals(0f, Math.abs(o[0]) + Math.abs(o[1]), 0f, "vanilla at rest");
         }
         ci.canopy.setWind(8f, 0f, 0f); // at its east-facing slope
-        float clock = 0f;
-        for (int i = 0; i < 240; i++) { clock += 1f / 60f; ci.canopy.step(1f / 60f, clock); }
+        blow(ci.canopy);
         ci.project();
         float moved = 0f;
         for (int x = 30; x < 80; x += 2) for (int y = 160; y < 230; y += 2) {
@@ -175,26 +185,13 @@ class DecorationsTest {
     }
 
     @Test
-    void aTentFlapsAtHalfTheAwningsPaceInAGale() throws Exception {
-        FlagDef d = def("camping_01_2");
-        assertEquals(0.5f, d.timeScale, 0f, "tents run at half speed (D102)");
-        // stepped as Decorations does (the step and the gust/eddy clock both scaled), the motion is the full-speed
-        // motion played at half speed: every frequency halves, amplitudes stay
-        CanopyInstance full = new CanopyInstance(d, 10, 20, 0), half = new CanopyInstance(d, 10, 20, 0);
-        full.canopy.setWind(0f, 16f, 0f);
-        half.canopy.setWind(0f, 16f, 0f);
-        float dt = 1f / 60f, ts = d.timeScale;
-        float maxAmp = 0f, maxDiff = 0f;
-        for (int i = 1; i <= 600; i++) {
-            full.canopy.step(dt, i * dt);
-            for (int k = 2 * i - 1; k <= 2 * i; k++) half.canopy.step(dt * ts, k * dt * ts);
-            for (int m = 0; m < Canopy.MODES; m++) {
-                maxAmp = Math.max(maxAmp, Math.abs(full.canopy.mode(m)));
-                maxDiff = Math.max(maxDiff, Math.abs(full.canopy.mode(m) - half.canopy.mode(m)));
-            }
+    void tentsUseTheTentCanvasInRealTime() throws Exception {
+        for (FlagDef d : shipped().flags()) {
+            boolean tent = d.sprite.startsWith("camping_") || d.sprite.startsWith("location_military_tent_");
+            if (d.kind != FlagDef.Kind.CANOPY) continue;
+            assertSame(tent ? Canopy.TENT : Canopy.AWNING, d.canopyProfile, d.sprite);
+            assertEquals(1f, d.timeScale, 0f, d.sprite + ": the tent profile has the right pace itself (D119)");
         }
-        assertTrue(maxAmp > 0.01f, "the gale moves the canvas: " + maxAmp);
-        assertTrue(maxDiff < 1e-3f * maxAmp + 1e-5f, "half speed = full speed slowed down: " + maxDiff + " of " + maxAmp);
     }
 
     @Test
@@ -204,13 +201,11 @@ class DecorationsTest {
         FlagDef roof = def("location_military_tent_01_20");
         assertEquals(0, roof.canopyFlaps, "a roof slope has no valance");
         assertEquals(0.6f, roof.canopyHeight, 1e-6f);
-        assertEquals(0.5f, roof.timeScale, 1e-6f, "tent pace (D102)");
         assertEquals(def("location_military_tent_01_84").canopyColumns.length, roof.canopyColumns.length, "tan = green");
         CanopyInstance ci = new CanopyInstance(roof, 10, 20, 1);
         f.inst = ci;
         ci.canopy.setWind(8f, 0f, 0f);
-        float clock = 0f;
-        for (int i = 0; i < 240; i++) { clock += 1f / 60f; ci.canopy.step(1f / 60f, clock); }
+        blow(ci.canopy);
         ci.project();
         float[] c = roof.canopyColumns;
         float moved = 0f;
@@ -237,8 +232,7 @@ class DecorationsTest {
         CanopyInstance ei = new CanopyInstance(eave, 10, 20, 0);
         f.inst = ei;
         ei.canopy.setWind(0f, 12f, 0f);
-        clock = 0f;
-        for (int i = 0; i < 240; i++) { clock += 1f / 60f; ei.canopy.step(1f / 60f, clock); }
+        blow(ei.canopy);
         ei.project();
         float mid = (e[0] + e[e.length - 4]) / 2f;
         f.sample(mid, CanopyInstance.columnAt(e, mid, 3) - 1f, o);

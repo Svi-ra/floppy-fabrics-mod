@@ -13,13 +13,13 @@ class StringLineTest {
         return new StringLine(StringLine.BUNTING.withPendantLength(0.22f), 2f, 0f, 0.05f, 0.23f);
     }
 
-    private static float run(StringLine l, float seconds, float clock0) {
-        float c = clock0;
+    /** Steps for {@code seconds} in air moving at 8 m/s (the string's own wind is set on it). */
+    private static void run(StringLine l, float seconds) {
+        GustField air = new GustField();
         for (int i = 0; i < (int) (seconds / DT); i++) {
-            c += DT;
-            l.step(DT, c);
+            air.advance(DT, 3f, 7f);
+            l.step(DT, air);
         }
-        return c;
     }
 
     @Test
@@ -27,7 +27,7 @@ class StringLineTest {
         StringLine l = bunting();
         assertTrue(l.isSleeping());
         assertArrayEquals(l.reference(), l.positions());
-        assertEquals(0, l.step(DT, DT), "calm: no work at all");
+        assertEquals(0, l.step(DT, new GustField()), "calm: no work at all");
         // the settled middle hangs about as far as requested (the pennants' weight adds a little)
         float[] r = l.reference();
         int mid = l.nodeCount() / 2;
@@ -40,7 +40,7 @@ class StringLineTest {
     void endsStayPinnedAndPennantsBlowDownwind() {
         StringLine l = bunting();
         l.setWind(0f, 8f, 0f); // across the string (it runs along x), toward +y
-        run(l, 4f, 0f);
+        run(l, 4f);
         float[] p = l.positions(), r = l.reference();
         int last = l.nodeCount() - 1;
         for (int c = 0; c < 3; c++) {
@@ -63,7 +63,7 @@ class StringLineTest {
     void pennantsOnlySwingAboutTheString() {
         StringLine l = bunting();
         l.setWind(5f, 6f, 0f); // partly along the string: a pennant must not slide or twist along it
-        run(l, 3f, 0f);
+        run(l, 3f);
         float[] p = l.positions();
         for (int i = 1; i < l.nodeCount() - 1; i++) {
             int o = 3 * i, a = o - 3, b = o + 3, q = 3 * l.pendantOf(i);
@@ -81,7 +81,7 @@ class StringLineTest {
     void stringStaysInextensibleInAStorm() {
         StringLine l = bunting();
         l.setWind(0f, 30f, 0f);
-        run(l, 5f, 0f);
+        run(l, 5f);
         float[] p = l.positions(), r = l.reference();
         for (int i = 0; i + 1 < l.nodeCount(); i++) {
             float d = dist(p, i, i + 1), d0 = dist(r, i, i + 1);
@@ -94,10 +94,10 @@ class StringLineTest {
     void returnsToSleepExactlyAtRestAfterTheWindDrops() {
         StringLine l = bunting();
         l.setWind(0f, 10f, 0f);
-        float c = run(l, 3f, 0f);
+        run(l, 3f);
         assertFalse(l.isSleeping());
         l.setWind(0f, 0f, 0f);
-        run(l, 30f, c);
+        run(l, 30f);
         assertTrue(l.isSleeping(), "calm again within 30 s");
         assertArrayEquals(l.reference(), l.positions(), "snapped onto the exact rest pose (the vanilla picture)");
     }
@@ -106,8 +106,8 @@ class StringLineTest {
     void bulbsSwingFreelyAndHugeFramesAreHarmless() {
         StringLine l = new StringLine(StringLine.BULBS, 0f, 2f, 0f, 0.2f);
         l.setWind(40f, 0f, 0f);
-        float c = 0f;
-        for (int i = 0; i < 200; i++) { c += 0.5f; l.step(0.5f, c); } // frame hitches: capped and dropped
+        GustField air = new GustField();
+        for (int i = 0; i < 200; i++) { air.advance(0.5f, 40f, 0f); l.step(0.5f, air); } // frame hitches: capped and dropped
         for (float v : l.positions()) assertTrue(Float.isFinite(v) && Math.abs(v) < 10f);
         assertEquals(0, l.resets(), "no health resets needed");
     }
@@ -119,9 +119,9 @@ class StringLineTest {
         b.setWorldOrigin(10f, 20f, 2.4f);
         a.setWind(3f, 7f, 0f);
         b.setWind(3f, 7f, 0f);
-        run(a, 2f, 5f);
-        run(b, 2f, 5f);
-        assertArrayEquals(a.positions(), b.positions(), "same place, same clock: same motion");
+        run(a, 2f);
+        run(b, 2f);
+        assertArrayEquals(a.positions(), b.positions(), "same place, same air: same motion");
     }
 
     @Test
@@ -132,7 +132,7 @@ class StringLineTest {
         // a truck's box reaching up through the middle of the string, standing still
         col.addBox(1f, 0f, -3f, 0.1f, 0.6f, 0.3f, 1f, 0f, 0f, 0f, true);
         l.setWind(0f, 0f, 0f);
-        run(l, 1f, 0f);
+        run(l, 1f);
         float[] p = l.positions();
         int mid = l.nodeCount() / 2;
         assertFalse(l.isSleeping(), "a body touching the rest pose wakes it");

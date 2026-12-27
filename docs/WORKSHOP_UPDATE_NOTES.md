@@ -10,7 +10,12 @@ lives in `CHANGELOG.md` and `DECISIONS.md`.
 
 ## Pending (next upload)
 
-(nothing yet)
+- **Tents, awnings and market canopies move naturally:** they no longer shake or vibrate in the wind. The canvas swells
+  with the wind and breathes with the gusts: barely in a breeze, clearly in a storm.
+- **All fabrics follow the wind better:** flags, banners, curtains, bunting and tarps move slowly in light wind and
+  faster in strong wind, without flickering or stretching.
+- **More detailed flags:** the cloth of flags has twice the resolution in each direction, near and far, for finer folds.
+- **Smoother motion** on screens faster than 60 frames per second.
 
 ## Published
 

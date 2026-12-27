@@ -53,6 +53,14 @@ public final class Cloth {
     // long-range attachment tethers: free particle k may not be farther than tetherLen[k] from pinned tetherTo[k]
     private final int[] tetherTo;
     private final float[] tetherLen;
+    /**
+     * Cloth pinned on more than one side: along its row / column, a particle also stays within {@link #SIDE_SLACK} of its
+     * rest distance from each pinned end (n·{left, right, top, bottom}; −1 = none). The nearest-pin tether alone lets the
+     * hem between two pinned sides stretch like rubber (84 % for a street banner in a storm, D119).
+     */
+    private final int[] sideTo;
+    private final float[] sideLen;
+    private static final float SIDE_SLACK = 1.03f;
     private final float particleMass;
 
     // triangles (for aerodynamics and rendering), winding gives normal = axisU x axisV at rest
@@ -191,6 +199,15 @@ public final class Cloth {
             }
         }
 
+        sideTo = profile.tethers ? sidePins() : null;
+        sideLen = sideTo == null ? null : new float[4 * n];
+        if (sideTo != null) {
+            for (int q = 0; q < 4 * n; q++) {
+                if (sideTo[q] < 0) continue;
+                sideLen[q] = SIDE_SLACK * (float) Math.hypot(restU[q / 4] - restU[sideTo[q]], restV[q / 4] - restV[sideTo[q]]);
+            }
+        }
+
         // constraints
         int m = 0;
         int structural = (cols - 1) * rows + cols * (rows - 1);
@@ -271,6 +288,26 @@ public final class Cloth {
         }
         System.arraycopy(pos, 0, prev, 0, pos.length);
         if (doSettle) settle();
+    }
+
+    /** Pinned particle at each end of every free particle's row and column, or null if no row or column has two. */
+    private int[] sidePins() {
+        int[] s = new int[4 * n];
+        boolean any = false;
+        for (int j = 0; j < rows; j++) {
+            for (int i = 0; i < cols; i++) {
+                int k = idx(i, j), o = 4 * k;
+                Arrays.fill(s, o, o + 4, -1);
+                if (invMass[k] == 0f) continue;
+                int l = idx(0, j), r = idx(cols - 1, j), t = idx(i, 0), b = idx(i, rows - 1);
+                if (invMass[l] == 0f && invMass[r] == 0f) { s[o] = l; s[o + 1] = r; any = true; }
+                if (invMass[t] == 0f && invMass[b] == 0f) { s[o + 2] = t; s[o + 3] = b; any = true; }
+                if (profile.pinLayout == PinLayout.TOP_AND_BOTTOM_CORNERS) { // tied down by its corners: they carry it all
+                    s[o] = idx(0, rows - 1); s[o + 1] = idx(cols - 1, rows - 1); any = true;
+                }
+            }
+        }
+        return any ? s : null;
     }
 
     private void computeRefBounds() {
@@ -605,6 +642,21 @@ public final class Cloth {
             float s = (d - len) / d;
             pos[o] -= s * dx; pos[o + 1] -= s * dy; pos[o + 2] -= s * dz;
         }
+        if (sideTo == null) return;
+        for (int k = 0; k < n; k++) {
+            int o = 3 * k;
+            for (int e = 0; e < 4; e++) {
+                int p = sideTo[4 * k + e];
+                if (p < 0) continue;
+                int op = 3 * p;
+                float len = sideLen[4 * k + e];
+                float dx = pos[o] - pos[op], dy = pos[o + 1] - pos[op + 1], dz = pos[o + 2] - pos[op + 2];
+                float d2 = dx * dx + dy * dy + dz * dz;
+                if (d2 <= len * len) continue;
+                float s = 1f - len / (float) Math.sqrt(d2);
+                pos[o] -= s * dx; pos[o + 1] -= s * dy; pos[o + 2] -= s * dz;
+            }
+        }
     }
 
     /**
@@ -739,6 +791,11 @@ public final class Cloth {
     public boolean isTriangleAlive(int t) { return triangleAlive[t]; }
 
     public boolean isSleeping() { return sleeping; }
+    /**
+     * How far the current frame lies between the last two simulation steps, 0..1: drawing previous + (current − previous) ·
+     * this moves evenly at any frame rate, where drawing the newest step alone would stand still on some frames.
+     */
+    public float stepFraction() { return sleeping ? 1f : Math.max(0f, Math.min(1f, accumulator / profile.timestep)); }
     public float time() { return time; }
     public long stepsSimulated() { return stepsSimulated; }
     /** How many times the health check had to reset to the reference pose (should stay 0). */

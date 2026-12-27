@@ -1410,3 +1410,23 @@ printing; the rest goes through `FloppyFabrics.debug`, on with `FloppyFabrics_ve
 `FloppyFabrics.log`, or a Lua `print` that is not a failure. Verified in game: 2 `[FloppyFabrics]` lines after loading
 a world. Rule recorded in `CLAUDE.md` (deploy rules).
 
+**D119 · Motion that follows the wind (replaces the oscillators of D81/D86).** Players found the motion strange, tents
+most of all. Frame-by-frame statistics (`MotionReport`: 60 fps, climate wind to 33 m/s) showed why: tent and awning
+panels were modelled as self-excited oscillators and vibrated at 12-23 Hz about zero with ranges near 22 px, so 40-80 %
+of frames reversed direction; lashed banners stretched to 84 %; gusts were a function of wind × session time.
+Now: (1) one `GustField` is advanced by the distance the air has travelled, so a change of wind changes its speed, never
+its phase; (2) a canopy panel follows the static shape for the present pressure through a damped response, with a
+stiffening load curve and a small travelling ripple; (3) cloths pinned at both ends get tethers with 3 % slack; (4) the
+pole flag carries the air it drags along as added mass and steps at 120 Hz; (5) wind at a cloth above 12 m/s is
+compressed, a concession to the frame rate: a real flag in a storm flaps too fast to show at 60 fps;
+(6) drawing interpolates between steps. Result: tents 0.4-1.5 Hz, flags and bunting about 1 Hz in a breeze to
+4-6 Hz in a storm, every kind moving more in more wind. `MotionTest` holds the limits. Known limits: each tent tile is
+its own panel with still seams (D101); outdoor privacy curtains still lift very high at 33 m/s.
+
+**D120 · Flags at twice the resolution.** Grid and render mesh doubled per side (four times the points) at both levels
+of detail: wall 5x8 → 10x16 (far 4x6 → 8x12), pole 8x5 → 16x10 (far 6x4 → 12x8), the Knox pole flag 24x12 (far 12x8).
+Cost in the headless benchmark, 50 near cloths, one step per frame: pole 25 → 143 µs each, wall 13 → 93 µs; a near pole
+flag takes two steps per 60 fps frame. In game 160 flags at 33 m/s took 20 ms per frame (34 fps), so: at most
+the 12 nearest finely meshed cloths (plus 4 of hysteresis) use the near grid (`Scheduler.rankFine`), and far grids take one step
+per 60 fps frame. After that, in game at 33 m/s: 4 flags 1.3 ms, 12 flags 2.3 ms, 40 flags 4.2 ms, 160 flags 6.5 ms
+(58 fps). Window curtains and fence sheets keep their old grids.

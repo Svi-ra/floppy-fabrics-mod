@@ -68,14 +68,14 @@ class SoftContactTest {
     void pennantsKeepFlappingInAStrongWind() {
         StringLine l = new StringLine(StringLine.BUNTING.withPendantLength(0.22f), 2f, 0f, 0f, 0.23f);
         l.setWind(0f, 14f, 0f);
-        float clock = 0f;
-        for (int i = 0; i < 180; i++) { clock += 1f / 60f; l.step(1f / 60f, clock); }
+        GustField air = new GustField();
+        for (int i = 0; i < 180; i++) { air.advance(1f / 60f, 0f, 14f); l.step(1f / 60f, air); }
         int q = 3 * l.pendantOf(l.nodeCount() / 2);
         double sum = 0, sum2 = 0;
         int n = 240;
         for (int i = 0; i < n; i++) {
-            clock += 1f / 60f;
-            l.step(1f / 60f, clock);
+            air.advance(1f / 60f, 0f, 14f);
+            l.step(1f / 60f, air);
             float y = l.positions()[q + 1];
             sum += y;
             sum2 += y * y;

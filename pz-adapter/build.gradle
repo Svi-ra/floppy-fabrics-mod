@@ -46,6 +46,22 @@ tasks.named('test', Test) {
     systemProperty 'floppyfabrics.modDir', rootProject.file('mod').absolutePath
 }
 
+// ---- dev-only: per-frame motion analysis of every fabric over a range of winds (never shipped) ----
+tasks.register('testClasspath') {
+    def cp = sourceSets.test.runtimeClasspath
+    dependsOn tasks.named('testClasses')
+    doLast { println cp.asPath }
+}
+tasks.register('motionReport', JavaExec) {
+    description = 'Runs every kind of fabric at 1..33 m/s and reports its on-screen motion per frame (build/motion).'
+    group = 'verification'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'pzmod.floppyfabrics.MotionReport'
+    systemProperty 'floppyfabrics.modDir', rootProject.file('mod').absolutePath
+    args layout.buildDirectory.dir('motion').get().asFile.absolutePath
+}
+
 jar {
     archiveFileName = "${modId}.jar"
     // bundle cloth-core so the mod is a single jar (ZombieBuddy loads exactly one jar per mod)

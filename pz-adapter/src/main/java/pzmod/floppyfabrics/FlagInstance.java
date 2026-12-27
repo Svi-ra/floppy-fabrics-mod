@@ -4,6 +4,7 @@ import java.util.Arrays;
 import pzmod.floppyfabrics.cloth.AnchorFrame;
 import pzmod.floppyfabrics.cloth.Cloth;
 import pzmod.floppyfabrics.cloth.Colliders;
+import pzmod.floppyfabrics.cloth.PinLayout;
 import pzmod.floppyfabrics.cloth.WindForce;
 
 /**
@@ -33,6 +34,8 @@ final class FlagInstance {
     int lastDrawnFrame = Integer.MIN_VALUE;
     /** Set by the scheduler from the previous frame's distance ranking (cap). */
     boolean allowed = true;
+    /** Set by the scheduler: among the nearest finely meshed cloths, so it may use its near grid (D120). */
+    boolean fine = true;
     float lastWindSpeed;
     /** How fast the cloth moves, for its sound (FabricSound, D111). */
     final MotionProbe motion = new MotionProbe();
@@ -71,8 +74,26 @@ final class FlagInstance {
     float lightLevel, lightPushed;
     int lightFrame = Integer.MIN_VALUE / 2;
 
+    private static final float LASHED_TURBULENCE = 0.8f;
+
+    /** Held at its bottom corners or along its sides as well as its top. */
+    boolean lashed() {
+        PinLayout pins = def.profile.pinLayout;
+        return pins == PinLayout.TOP_SIDES || pins == PinLayout.TOP_AND_BOTTOM_CORNERS;
+    }
+
+    /** Share of a wind blowing away from the wall that a cloth hanging on it feels. */
+    private static final float LEE = 0.45f;
+    /**
+     * A cloth flaps at a frequency proportional to the wind; above about this speed (m/s) that is too fast to see at 60
+     * frames/s and turns into flicker. A stronger wind still moves it more and faster, but only this share as much (D119).
+     */
+    private static final float KNEE = 12f, STORM_SLOPE = 0.3f;
+    private final boolean wallBehind;
+
     FlagInstance(FlagDef def, long seed, int lod) {
         this.def = def;
+        wallBehind = def.kind == FlagDef.Kind.WALL && !def.curtain && !def.drape && !def.freeHanging();
         this.seed = seed;
         this.lod = lod;
         setCloth(new Cloth(Prototypes.get(def, lod)));
@@ -87,6 +108,11 @@ final class FlagInstance {
         cloth = c;
         c.setColliders(colliders);
         wind = new WindForce(seed); // stateless noise: a new source with the same seed continues the same gusts
+        PinLayout pin = c.profile().pinLayout;
+        if (!def.isGroupPiece() && (pin == PinLayout.TOP_SIDES || pin == PinLayout.TOP_AND_BOTTOM_CORNERS)) {
+            // held on several sides: a steady wind only inflates it, the unsteady part is what makes it flap (D119)
+            wind.setTurbulence(LASHED_TURBULENCE, 2.2f).setGusts(0.5f, 0.35f);
+        }
         c.addForceSource(wind);
         int n = c.particleCount();
         screen = new float[2 * n];
@@ -128,6 +154,20 @@ final class FlagInstance {
             bx = air[0];
             by = air[1];
         }
+        if (wallBehind && (bx != 0f || by != 0f)) {
+            // no wind blows out of a wall: on its lee side only the eddies pull at the cloth (D119)
+            float out = bx * def.facing.normalX() + by * def.facing.normalY();
+            if (out > 0f) {
+                bx -= (1f - LEE) * out * def.facing.normalX();
+                by -= (1f - LEE) * out * def.facing.normalY();
+            }
+        }
+        float speed = (float) Math.sqrt(bx * bx + by * by);
+        if (speed > KNEE) {
+            float k = (KNEE + (speed - KNEE) * STORM_SLOPE) / speed;
+            bx *= k;
+            by *= k;
+        }
         // the air wash is local (a car passing right by), so the wall's shelter (exposure) does not reduce it
         float wx = bx + washX, wy = by + washY;
         wind.setWind(wx, wy, 0f);
@@ -140,15 +180,18 @@ final class FlagInstance {
         if (frameNo == projectedFrame) return;
         projectedFrame = frameNo;
         float[] p = cloth.positions();
+        float[] q = cloth.previousPositions();
+        float f = cloth.stepFraction(); // between the last two steps: even motion at any frame rate (D119)
         float[] r = cloth.reference();
         AnchorFrame a = cloth.anchorFrame();
         boolean wall = def.kind == FlagDef.Kind.WALL;
         int n = cloth.particleCount();
         for (int k = 0; k < n; k++) {
             int o = 3 * k;
+            float x = q[o] + (p[o] - q[o]) * f, y = q[o + 1] + (p[o + 1] - q[o + 1]) * f, z = q[o + 2] + (p[o + 2] - q[o + 2]) * f;
             float dx, dy, dz;
-            if (wall) { dx = p[o] - r[o]; dy = p[o + 1] - r[o + 1]; dz = p[o + 2] - r[o + 2]; }
-            else { dx = p[o] - a.ox; dy = p[o + 1] - a.oy; dz = p[o + 2] - a.oz; }
+            if (wall) { dx = x - r[o]; dy = y - r[o + 1]; dz = z - r[o + 2]; }
+            else { dx = x - a.ox; dy = y - a.oy; dz = z - a.oz; }
             Projection.worldToScreen(dx, dy, dz, tileScale, screen, 2 * k);
         }
         computeShade(wall);

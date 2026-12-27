@@ -47,8 +47,8 @@ final class Curtains {
      */
     static final float OUTDOOR_FACE_EXPOSURE = 0.35f;
 
-    private static final ClothProfile FAR = FlagJson.farProfile(ClothProfiles.CURTAIN, FlagDef.Kind.WALL, null);
-    private static final ClothProfile TARP_FAR = FlagJson.farProfile(ClothProfiles.TARP, FlagDef.Kind.WALL, null);
+    private static final ClothProfile FAR = ClothProfiles.CURTAIN.toBuilder().name("curtain@far").grid(4, 6).build();
+    private static final ClothProfile TARP_FAR = ClothProfiles.TARP.toBuilder().name("tarp@far").grid(4, 6).build();
 
     /** What a curtain sprite hangs in: a window (vanilla), or a fence / empty door frame as a sheet or a tarp (D94). */
     enum Cover { NONE, SHEET, TARP }

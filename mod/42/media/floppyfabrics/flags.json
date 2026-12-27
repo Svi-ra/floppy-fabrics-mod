@@ -490,10 +490,10 @@
         "h": 88
       },
       "physics": {
-        "grid": [12, 6],
-        "lodGrid": [6, 4]
+        "grid": [24, 12],
+        "lodGrid": [12, 8]
       },
-      "mesh": [5, 8],
+      "mesh": [10, 16],
       "exposure": 0.35
     },
     {
@@ -511,10 +511,10 @@
         "h": 88
       },
       "physics": {
-        "grid": [12, 6],
-        "lodGrid": [6, 4]
+        "grid": [24, 12],
+        "lodGrid": [12, 8]
       },
-      "mesh": [5, 8],
+      "mesh": [10, 16],
       "exposure": 0.35
     },
     {
@@ -532,10 +532,10 @@
         "h": 88
       },
       "physics": {
-        "grid": [12, 6],
-        "lodGrid": [6, 4]
+        "grid": [24, 12],
+        "lodGrid": [12, 8]
       },
-      "mesh": [5, 8],
+      "mesh": [10, 16],
       "exposure": 0.35
     },
     {
@@ -554,10 +554,10 @@
         "h": 88
       },
       "physics": {
-        "grid": [12, 6],
-        "lodGrid": [6, 4]
+        "grid": [24, 12],
+        "lodGrid": [12, 8]
       },
-      "mesh": [5, 8],
+      "mesh": [10, 16],
       "exposure": 0.35
     },
     {
@@ -575,10 +575,10 @@
         "h": 88
       },
       "physics": {
-        "grid": [12, 6],
-        "lodGrid": [6, 4]
+        "grid": [24, 12],
+        "lodGrid": [12, 8]
       },
-      "mesh": [5, 8],
+      "mesh": [10, 16],
       "exposure": 0.35
     },
     {
@@ -596,10 +596,10 @@
         "h": 88
       },
       "physics": {
-        "grid": [12, 6],
-        "lodGrid": [6, 4]
+        "grid": [24, 12],
+        "lodGrid": [12, 8]
       },
-      "mesh": [5, 8],
+      "mesh": [10, 16],
       "exposure": 0.35
     },
     {

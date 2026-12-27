@@ -12,8 +12,10 @@ package pzmod.floppyfabrics.cloth;
  * On top of the steady wind vector:
  * <ul>
  *   <li><b>gusts</b>: a shared, slowly varying multiplier {@code 1 + gustAmount·noise(t)} (≥ 0);</li>
- *   <li><b>turbulence</b>: per-triangle sideways/vertical jitter proportional to the wind speed, phase-shifted per
- *       triangle so the cloth ripples instead of moving as a rigid sheet.</li>
+ *   <li><b>turbulence</b>: eddies about {@link #EDDY_SIZE} metres across, carried over the cloth by the wind, as velocity
+ *       changes along the wind, sideways and vertically, proportional to the wind speed. They are placed in metres, not by
+ *       triangle index, so the motion does not depend on the grid's resolution; the part along the wind is what makes a
+ *       cloth held on several sides (a tarp, a banner) ripple when the wind blows straight at it (DECISIONS D119).</li>
  * </ul>
  * Fully deterministic for a given seed. One instance may be shared by several cloths only if they are stepped in a
  * fixed order (it holds no per-cloth state, so this is safe).
@@ -29,7 +31,8 @@ public final class WindForce implements ForceSource {
     private float gustFrequency = 0.35f;     // Hz
     private float turbulence = 0.25f;        // fraction of wind speed
     private float turbulenceFrequency = 2.2f; // Hz
-    private float spatialPhase = 0.37f;      // noise phase offset per triangle
+    /** Distance between uncorrelated points of the turbulence, metres. */
+    private static final float EDDY_SIZE = 0.6f;
 
     public WindForce(long seed) {
         this.noise = new GustNoise(seed);
@@ -100,6 +103,7 @@ public final class WindForce implements ForceSource {
         float hl = (float) Math.sqrt(wx * wx + wy * wy);
         float px, py;
         if (hl > 1e-6f) { px = -wy / hl; py = wx / hl; } else { px = 1f; py = 0f; }
+        float ax = py / EDDY_SIZE, ay = -px / EDDY_SIZE; // downwind, per eddy
 
         float[] pos = cloth.positions();
         float[] prev = cloth.previousPositions();
@@ -121,11 +125,15 @@ public final class WindForce implements ForceSource {
 
             float twx = wx, twy = wy, twz = wz;
             if (turbAmp > 0f) {
-                float phase = tt + t * spatialPhase;
-                float side = noise.sample(phase, 2);
-                float up = noise.sample(phase * 1.3f + 11.7f, 3);
-                twx += turbAmp * side * px;
-                twy += turbAmp * side * py;
+                // where the triangle is, along the wind (the eddies run downwind) and vertically
+                float s0 = ((pos[a] + pos[b] + pos[c]) * ax + (pos[a + 1] + pos[b + 1] + pos[c + 1]) * ay) * (1f / 3f);
+                float v0 = (pos[a + 2] + pos[b + 2] + pos[c + 2]) * (1f / (3f * EDDY_SIZE));
+                double q = tt - s0;
+                float side = noise.sample(q, v0, 2);
+                float up = noise.sample(q * 1.3 + 11.7, v0, 3);
+                float head = noise.sample(q + 5.3, v0 * 1.2, 4);
+                twx += turbAmp * (side * px + head * py);
+                twy += turbAmp * (side * py - head * px);
                 twz += turbAmp * 0.5f * up;
             }
 

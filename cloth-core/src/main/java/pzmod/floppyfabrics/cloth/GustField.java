@@ -1,43 +1,57 @@
 package pzmod.floppyfabrics.cloth;
 
 /**
- * One gust field shared by every decoration in the world: a gust is a front of faster air that travels downwind with the
- * wind, so its multiplier is a function of {@code t − (r·ŵ)/U} (Taylor's frozen-turbulence hypothesis). Two strings or
- * awnings side by side are hit by the same gust a moment apart, and a string spanning two tiles sees one continuous
- * field — which is what keeps neighbouring tiles of one decoration moving together.
+ * One moving gust field shared by every decoration in the world. Gusts and eddies are patterns frozen into the air and
+ * carried along by the wind (Taylor's hypothesis): the field at a point is a fixed 2D noise sampled at the point minus
+ * the distance the air has travelled so far. Two awnings side by side are hit by the same gust a moment apart, a string
+ * over two tiles sees one continuous field, and a stronger wind brings gusts more often.
  * <p>
- * Deterministic and stateless (fixed seed); the clock is a shared real-time clock supplied by the caller, not each
- * object's own simulation time, so objects created at different moments still agree.
+ * The travelled distance is <em>integrated</em> ({@link #advance}, once per frame), never computed as speed × clock or
+ * position / speed: with those, a small change of the climate wind shifts the phase by an amount proportional to the
+ * session length and to the map coordinate, so gusts raced past too fast for a fabric to follow (DECISIONS D119).
+ * <p>
+ * Deterministic for one sequence of advances. Main thread only.
  */
 public final class GustField {
     private static final GustNoise NOISE = new GustNoise(0x5EEDF1E1DL);
-    /** Below this speed gusts are not advected (avoids dividing by ~0); they then vary in time only. */
-    private static final float MIN_ADVECT = 1f;
+    /** Size of a gust front, metres (one noise cell; a full gust cycle is about two). */
+    private static final double GUST_CELL = 11.0;
+    /** The air pattern moves at √(REF·U): equal to the wind at REF m/s, slower than it in a storm, so gusts stay visible. */
+    private static final float REF_SPEED = 8f, MIN_SPEED = 0.25f;
 
-    private GustField() {}
+    private double dx, dy, travel;
+    private float dirX = 1f, dirY = 0f;
 
-    /**
-     * Gust multiplier (≥ 0) at world point (x, y) and clock time t.
-     *
-     * @param wx    steady wind x (m/s); with wy gives the advection direction and speed
-     * @param amount 0 = steady, 0.4 = typical
-     * @param freq  gust frequency, Hz
-     */
-    public static float gust(float t, float x, float y, float wx, float wy, float amount, float freq) {
-        if (amount <= 0f) return 1f;
+    /** Moves the air on by {@code dt} seconds of the climate wind (wx, wy), m/s. */
+    public void advance(float dt, float wx, float wy) {
+        if (!(dt > 0f) || !Float.isFinite(wx) || !Float.isFinite(wy)) return;
         float u = (float) Math.sqrt(wx * wx + wy * wy);
-        float lag = 0f;
-        if (u > MIN_ADVECT) lag = (x * wx + y * wy) / (u * u); // (r·ŵ)/U
-        float p = (t - lag) * freq;
-        float g = 0.65f * NOISE.sample(p, 0) + 0.35f * NOISE.sample(p * 2.7f + 11.3f, 1);
+        if (u > 0.05f) { dirX = wx / u; dirY = wy / u; }
+        double d = Math.sqrt(REF_SPEED * Math.max(MIN_SPEED, u)) * Math.min(dt, 0.25f);
+        dx += dirX * d;
+        dy += dirY * d;
+        travel += d;
+    }
+
+    /** Wind speed multiplier (≥ 0) at a world point: 1 ± {@code amount}. */
+    public float gust(float x, float y, float amount) {
+        if (amount <= 0f) return 1f;
+        double px = (x - dx) / GUST_CELL, py = (y - dy) / GUST_CELL;
+        float g = 0.65f * NOISE.sample(px, py, 0) + 0.35f * NOISE.sample(px * 2.7 + 11.3, py * 2.7 + 5.1, 1);
         return Math.max(0f, 1f + amount * g);
     }
 
+    /** Eddies of about {@code cell} metres in [-1, 1] at a world point; {@code channel} selects an independent component. */
+    public float turbulence(float x, float y, float cell, int channel) {
+        return NOISE.sample((x - dx) / cell, (y - dy) / cell, 16 + channel);
+    }
+
     /**
-     * Small-scale turbulence in [-1, 1] at a world point: fixed in space (a short correlation length), varying in time.
-     * {@code channel} selects an independent component.
+     * Phase (radians) of a wave shed by fabric edges: one cycle per {@code metres} of air travel, so its frequency follows
+     * the wind smoothly (√(8U)/metres Hz) and is the same for every object.
      */
-    public static float turbulence(float t, float x, float y, float freq, int channel) {
-        return NOISE.sample(t * freq + x * 1.7f + y * 2.3f, 16 + channel);
+    public float phase(float metres) {
+        double c = travel / metres;
+        return (float) (2 * Math.PI * (c - Math.floor(c)));
     }
 }

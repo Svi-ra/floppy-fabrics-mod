@@ -2,6 +2,24 @@
 
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: SemVer.
 
+## [Unreleased]
+
+### Changed
+- **Fabric motion reworked for every wind force** (D119): tents, awnings and canopies belly with the wind and breathe
+  with the gusts instead of vibrating at 12-23 Hz; flags, banners, bunting and lashed covers speed up with the wind
+  without strobing or stretching like rubber (up to 84 % before, now under 30 %).
+- **Flags have twice the resolution per side** at both levels of detail (D120): wall 10x16 near / 8x12 far, pole
+  16x10 near / 12x8 far. At most the 12 nearest flags use the near grid at once; curtains keep their resolution.
+- Cloth is interpolated between physics steps, so it moves on every frame above 60 fps.
+- Fabric sound levels follow the new, slower motion.
+
+### Fixed
+- Gusts were computed from wind speed × total session time, so any change of wind made the pattern jump.
+
+### Added
+- `gradlew :pz-adapter:motionReport` (per-frame motion statistics) and `MotionTest` (limits on frequency, step,
+  jitter and stretch at 5, 12 and 33 m/s).
+
 ## [0.8.1] - 2026-12-15
 
 ### Changed
