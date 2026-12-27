@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "Toldos, lonas y marquesinas",
     "UI_FloppyFabrics_Canopies_Tooltip": "Los toldos, las lonas y los puestos de mercado se mueven. Desactivado: se dibujan como en el juego base.",
     "UI_FloppyFabrics_SoundVolume": "Volumen del sonido de las telas",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "Telas que ondean, crujen y truenan con el viento, siguiendo el movimiento de cada tela. Escalado por el volumen ambiental del juego. 0 = desactivado."
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "Telas que ondean, crujen y truenan con el viento, siguiendo el movimiento de cada tela. Escalado por el volumen de sonido del juego. 0 = desactivado."
 }

@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "차양, 방수포, 천막",
     "UI_FloppyFabrics_Canopies_Tooltip": "차양, 방수포, 시장 천막이 움직입니다. 끄기: 기본 게임처럼 그려집니다.",
     "UI_FloppyFabrics_SoundVolume": "천 소리 음량",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "바람에 천이 펄럭이고 바스락거리고 탁 튀는 소리로, 각 천의 움직임을 따라갑니다. 게임의 환경음 음량을 따릅니다. 0 = 끔."
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "바람에 천이 펄럭이고 바스락거리고 탁 튀는 소리로, 각 천의 움직임을 따라갑니다. 게임의 효과음 음량을 따릅니다. 0 = 끔."
 }

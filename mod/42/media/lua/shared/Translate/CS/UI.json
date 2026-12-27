@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "Markýzy, plachty a stříšky",
     "UI_FloppyFabrics_Canopies_Tooltip": "Markýzy, plachty a stříšky tržních stánků se pohybují. Vypnuto: vykreslí se jako ve vanilla hře.",
     "UI_FloppyFabrics_SoundVolume": "Hlasitost látek",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "Plácání, šustění a práskání látek ve větru podle pohybu každé látky. Řídí se hlasitostí okolních zvuků hry. 0 = vypnuto."
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "Plácání, šustění a práskání látek ve větru podle pohybu každé látky. Řídí se hlasitostí zvuků hry. 0 = vypnuto."
 }

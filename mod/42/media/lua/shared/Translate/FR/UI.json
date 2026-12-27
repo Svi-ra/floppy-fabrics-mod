@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "Auvents, bâches et toiles",
     "UI_FloppyFabrics_Canopies_Tooltip": "Les auvents, bâches et toiles de marché bougent. Désactivé : affichés comme dans le jeu de base.",
     "UI_FloppyFabrics_SoundVolume": "Volume des tissus",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "Claquements, froissements et coups secs des tissus au vent, selon le mouvement de chaque tissu. Suit le volume d'ambiance du jeu. 0 = désactivé."
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "Claquements, froissements et coups secs des tissus au vent, selon le mouvement de chaque tissu. Suit le volume des sons du jeu. 0 = désactivé."
 }

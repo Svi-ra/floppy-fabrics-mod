@@ -6,6 +6,7 @@ import java.util.SplittableRandom;
 import fmod.javafmod;
 import zombie.GameSounds;
 import zombie.GameTime;
+import zombie.SoundManager;
 import zombie.audio.BaseSoundEmitter;
 import zombie.characters.IsoPlayer;
 import zombie.core.Core;
@@ -17,8 +18,9 @@ import zombie.iso.IsoWorld;
  * the UI render hook) the most audible cloths of each material get a voice. A voice is one emitter playing two
  * seamless loops of that material (calm rustle, hard flapping) and firing one-shot snaps:
  * <pre>
- *   drive    = 0.6 · smoothstep(1, 14 m/s, wind at the cloth) + 0.4 · min(1, cloth speed / full-scale speed)
- *   level    = drive^0.8 · material gain · option volume, faded by distance past {@link #RADIUS}
+ *   drive    = 0.6 · smoothstep(1, 28 m/s, wind at the cloth) + 0.4 · min(1, cloth speed / full-scale speed)
+ *   level    = drive^1.3 · material gain · option volume · the game's Sound Volume · crowd, faded by distance past
+ *              {@link #RADIUS}; crowd = √(2/N) for more than two equally loud voices (D121)
  *   calm     = level · cos(x·π/2), strong = level · sin(x·π/2),   x = smoothstep(0.30, 0.85, drive)
  *   pitch    = calm 0.94 + 0.12·drive, strong 0.90 + 0.18·drive (a faster flutter), ± a slow per-voice drift
  *   snaps    = above drive 0.4, at a rate rising with drive and with sudden jumps in the cloth's speed (a gust
@@ -36,7 +38,7 @@ final class FabricSound {
     enum Material {
         FLAG("flag", 1.0f, 1.0f),
         CURTAIN("curtain", 1.0f, 0.5f),
-        TARP("tarp", 1.0f, 0.9f),
+        TARP("tarp", 0.8f, 0.9f),
         BUNTING("bunting", 0.8f, 1.4f);
 
         final String calm, strong, snap;
@@ -63,8 +65,8 @@ final class FabricSound {
     static final float RADIUS = 24f;
     static final int VOICES_PER_MATERIAL = 3, MAX_VOICES = 10;
 
-    private static final float WIND_START = 1f, WIND_FULL = 14f, WIND_WEIGHT = 0.6f;
-    private static final float XFADE_LO = 0.30f, XFADE_HI = 0.85f, GAIN_CURVE = 0.8f;
+    private static final float WIND_START = 1f, WIND_FULL = 28f, WIND_WEIGHT = 0.6f;
+    private static final float XFADE_LO = 0.30f, XFADE_HI = 0.85f, GAIN_CURVE = 1.3f;
     private static final float ATTACK = 0.12f, RELEASE = 0.45f; // volume smoothing time constants, s
     private static final float SILENT = 0.002f;
 
@@ -203,6 +205,10 @@ final class FabricSound {
             }
         }
 
+        // The game scales only FMOD Studio events by its volume options; a sound shipped as a file plays at whatever we set
+        // (its "master" is ignored), so the Sound Volume option is applied here (D121).
+        float game = Math.max(0f, Math.min(1f, SoundManager.instance.getSoundVolume()));
+        mix = game * crowdLevel();
         for (int i = 0; i < voices.length; i++) {
             Voice v = voices[i];
             if (v == null) continue;
@@ -212,6 +218,28 @@ final class FabricSound {
                 voices[i] = null;
             }
         }
+    }
+
+    /** This frame's common level: the game's Sound Volume × the crowd level. */
+    private static float mix = 1f;
+
+    /** From last frame's levels: how many equally loud voices the present mix amounts to, as a level. */
+    private static float crowdLevel() {
+        float sum = 0f, max = 0f;
+        for (Voice v : voices) {
+            if (v == null) continue;
+            float e = v.calmVol * v.calmVol + v.strongVol * v.strongVol;
+            sum += e;
+            max = Math.max(max, e);
+        }
+        return crowdLevel(sum, max);
+    }
+
+    /** Pure: ten cloths flapping together are no louder than two, so a market street stays under the wind itself. */
+    static float crowdLevel(float energySum, float energyMax) {
+        if (!(energyMax > 1e-8f)) return 1f;
+        float n = energySum / energyMax;
+        return n > 2f ? (float) Math.sqrt(2f / n) : 1f;
     }
 
     /** A free voice slot, or the quietest voice of any material if it is quieter than the newcomer. */
@@ -266,7 +294,7 @@ final class FabricSound {
 
     static String state() {
         StringBuilder sb = new StringBuilder("sound{volume=").append(volume)
-                .append(String.format(java.util.Locale.ROOT, " height=%.2f", height)).append(" voices=").append(activeVoices())
+                .append(String.format(java.util.Locale.ROOT, " mix=%.2f height=%.2f", mix, height)).append(" voices=").append(activeVoices())
                 .append(" started=").append(voicesStarted).append(" snaps=").append(snapsPlayed);
         for (Voice v : voices) {
             if (v == null) continue;
@@ -409,7 +437,7 @@ final class FabricSound {
 
         void step(float dt, boolean paused) {
             float d = wanted ? drive : 0f;
-            float master = paused ? 0f : volume * mat.gain * audibility * heightLevel(height);
+            float master = paused ? 0f : volume * mix * mat.gain * audibility * heightLevel(height);
             float g = (float) Math.pow(d, GAIN_CURVE) * master;
             float x = smoothstep(XFADE_LO, XFADE_HI, d);
             float tc = (float) Math.cos(x * Math.PI / 2) * g, ts = (float) Math.sin(x * Math.PI / 2) * g;

@@ -46,9 +46,12 @@ same measure at every point of that loop: 50 = an ordinary moment, 99 = the most
 `FabricSound` (Java). Each frame every drawn, simulated cloth reports where it is, the wind at it and how fast its
 particles really move (`MotionProbe`). Then:
 
-- **drive** = 0.6 · wind (1 → 14 m/s, smoothstep) + 0.4 · cloth speed / full-scale speed
-  (wall flags and curtains 1.3 m/s, pole flags 2.4, canopies 4.0, bunting 1.8 — measured in the simulator at 16–20 m/s);
-- **level** = drive^0.8 × option volume × (game ambient volume, through `master = Ambient`);
+- **drive** = 0.6 · wind (1 → 28 m/s, smoothstep) + 0.4 · cloth speed / full-scale speed
+  (hanging flags and curtains 1.3 m/s, lashed banners 0.4, pole flags 1.2, canopies 1.0, canopies without a valance 0.12,
+  bunting 1.8 — measured in the simulator at 18 m/s);
+- **level** = drive^1.3 × material gain × option volume × the game's Sound Volume × crowd level. The game does not apply
+  its volume options to sounds shipped as files (`master` is ignored), so `FabricSound` does. The crowd level is √(2/N)
+  for more than two equally loud voices;
 - the **calm** and **strong** loops crossfade (equal power) over drive 0.30 → 0.85;
 - **pitch** follows the drive (faster flutter), with a slow random drift per cloth;
 - **snaps** above drive 0.4, more often in stronger wind and right when a gust fills the cloth.
@@ -71,3 +74,24 @@ and `FloppyFabrics_status()` lists the active voices (`sound{... [flag d=0.62 c=
 4. Market canopy / awning in wind: heavier tarp flapping; bunting: light, fast flutter; string lights: nothing.
 5. Zoom out step by step in a gale: the flapping gets quieter and duller, snaps fade first; zoom back in: crisp again.
 6. Pause: silence; unpause: it comes back. Slider to 0: everything stops at once.
+
+## Measuring real loudness
+
+`tools/sound/gamerec.cs` records only the game's process (build line in its header), before the Windows master volume:
+`gamerec.exe <pid> 5 out.wav`, then `ffmpeg -i out.wav -af ebur128=peak=sample -f null -`. Put one cloth 3 tiles from the
+player on a spot with no other fabric (a removed object keeps sounding until its map chunk is redrawn: move instead).
+Measured 2026-12-27 with the game's Sound Volume at 6, LUFS integrated; "before" with the option at 0.8, "now" at 0.4:
+
+| 3 tiles away | before 60 km/h | before 119 | now 18 km/h | now 60 | now 119 |
+|---|---|---|---|---|---|
+| pole flag | -23 | -23 | -51 | -37 | -34 |
+| street banner | -25 | -25 | -53 | -42 | -37 |
+| wall flag | -40 | -29 | -47 | -42 | -45 |
+| drape (curtain) | -44 | -31 | -52 | -52 | -51 |
+| awning (3 nearby) | -22 | -22 | ≤ -38 | -38 | -32 |
+| tent | -30 | -23 | ≤ -47 | -42 | -40 |
+| bunting | -32 | -30 | -50 | -50 | -42 |
+
+For comparison: M9 shot -22, breaking window -19, wooden door -39, opening a long curtain -49, the game's wind ambience -46 /
+-32 / -21 at wind 0.15 / 0.5 / 1. Birds and other ambience put the floor between about -61 and -47, so the quietest figures
+are upper limits.

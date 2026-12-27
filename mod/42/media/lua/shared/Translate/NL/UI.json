@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "Luifels, zeilen en overkappingen",
     "UI_FloppyFabrics_Canopies_Tooltip": "Luifels, zeilen en marktkramen bewegen. Uit: getekend zoals in het basisspel.",
     "UI_FloppyFabrics_SoundVolume": "Volume van stoffen",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "Wapperen, ritselen en klappen van stof in de wind, volgens de beweging van elk stuk stof. Schaalt mee met het omgevingsvolume van het spel. 0 = uit."
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "Wapperen, ritselen en klappen van stof in de wind, volgens de beweging van elk stuk stof. Schaalt mee met het geluidsvolume van het spel. 0 = uit."
 }

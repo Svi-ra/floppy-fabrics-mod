@@ -33,15 +33,22 @@ class SavedOptionsTest {
         assertEquals(Map.of("enable", "false", "soundVolume", "0.25", "windPreset", "2"), v);
     }
 
+    /** D121: the slider said 0, a stale glued copy said 0.8, and 0.8 won (from a real ModOptions.ini). */
     @Test
-    void readsEntriesGluedWithoutLineBreaks() {
-        // seen in a real ModOptions.ini: the tail of the file written with no separators at all
+    void aStaleGluedCopyNeverOverridesWhatThePlayerSaved() {
         Map<String, String> v = SavedOptions.parse(List.of(
-                "slider|FloppyFabrics|soundVolume|0.8",
-                "tickbox|PerfectPixelTextures|vehicles|truetickbox|FloppyFabrics|canopies|falseslider|FloppyFabrics|soundVolume|0.15tickbox|WindSway|enable|false"));
-        assertEquals("false", v.get("canopies"));
-        assertEquals("0.15", v.get("soundVolume")); // the later entry wins
+                "slider|FloppyFabrics|soundVolume|0",
+                "tickbox|WindSway|enable|truetickbox|FloppyFabrics|canopies|falseslider|FloppyFabrics|soundVolume|0.8tickbox|WindSway|enable|false"));
+        assertEquals("0", v.get("soundVolume"));
+        assertEquals("false", v.get("canopies")); // no line of its own: the glued copy is all there is
         assertEquals(2, v.size());
+    }
+
+    @Test
+    void ofSeveralGluedCopiesTheFirstIsTheNewest() {
+        Map<String, String> v = SavedOptions.parse(List.of(
+                "tickbox|X|a|trueslider|FloppyFabrics|soundVolume|0.15tickbox|X|b|trueslider|FloppyFabrics|soundVolume|0.8"));
+        assertEquals(Map.of("soundVolume", "0.15"), v);
     }
 
     @Test

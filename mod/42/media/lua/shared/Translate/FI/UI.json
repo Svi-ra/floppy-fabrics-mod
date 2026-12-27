@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "Markiisit, pressut ja katokset",
     "UI_FloppyFabrics_Canopies_Tooltip": "Markiisit, pressut ja torikojujen katokset liikkuvat. Pois: piirretään kuten peruspelissä.",
     "UI_FloppyFabrics_SoundVolume": "Kankaiden äänenvoimakkuus",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "Kankaiden lepatus, kahina ja läiskähdykset tuulessa kunkin kankaan oman liikkeen mukaan. Seuraa pelin ympäristöäänten voimakkuutta. 0 = pois."
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "Kankaiden lepatus, kahina ja läiskähdykset tuulessa kunkin kankaan oman liikkeen mukaan. Seuraa pelin äänenvoimakkuutta. 0 = pois."
 }

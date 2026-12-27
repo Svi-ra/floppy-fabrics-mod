@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "Awnings, tarps and canopies",
     "UI_FloppyFabrics_Canopies_Tooltip": "Awnings, tarps and market canopies move. Off: drawn as in vanilla.",
     "UI_FloppyFabrics_SoundVolume": "Fabric sound volume",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "Cloth flapping, rustling and snapping in the wind, following each cloth's own motion. Scaled by the game's ambient volume. 0 = off."
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "Cloth flapping, rustling and snapping in the wind, following each cloth's own motion. Scaled by the game's sound volume. 0 = off."
 }

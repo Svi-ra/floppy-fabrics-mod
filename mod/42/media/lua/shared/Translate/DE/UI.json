@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "Markisen, Planen und Vordächer",
     "UI_FloppyFabrics_Canopies_Tooltip": "Markisen, Planen und Marktstanddächer bewegen sich. Aus: wie im Vanilla-Spiel gezeichnet.",
     "UI_FloppyFabrics_SoundVolume": "Lautstärke der Stoffe",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "Flattern, Rascheln und Knallen von Stoff im Wind, passend zur Bewegung jedes einzelnen Stoffs. Skaliert mit der Umgebungslautstärke des Spiels. 0 = aus."
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "Flattern, Rascheln und Knallen von Stoff im Wind, passend zur Bewegung jedes einzelnen Stoffs. Skaliert mit der Soundlautstärke des Spiels. 0 = aus."
 }

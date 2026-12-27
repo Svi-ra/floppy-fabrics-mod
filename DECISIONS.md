@@ -1430,3 +1430,14 @@ flag takes two steps per 60 fps frame. In game 160 flags at 33 m/s took 20 ms pe
 the 12 nearest finely meshed cloths (plus 4 of hysteresis) use the near grid (`Scheduler.rankFine`), and far grids take one step
 per 60 fps frame. After that, in game at 33 m/s: 4 flags 1.3 ms, 12 flags 2.3 ms, 40 flags 4.2 ms, 160 flags 6.5 ms
 (58 fps). Window curtains and fence sheets keep their old grids.
+
+**D121 · Fabric loudness, measured in the running game.** Players (FF-10) still found the sound too loud and the slider dead
+after 0.8.1. Three causes. (1) `PZAPI.ModOptions:save` writes the lines of inactive mods back without line breaks, so
+any save made while this mod is off leaves a glued copy of its options at the end of `ModOptions.ini` for good. Vanilla
+ignores it; `SavedOptions` (D116) let the last entry win and re-applied the stale value two seconds after Accept. A line
+of its own now wins; among glued copies the first (the newest) does. (2) The game scales only FMOD Studio events
+by its volume options; `master` means nothing for file sounds, so its Sound Volume had no effect (-30 LUFS at 1 and at
+6 of 10). `FabricSound` now multiplies by `SoundManager.getSoundVolume()`. (3) The level itself: with the option at 0.8 one flag 3 tiles
+away measured -23 LUFS, as an M9 shot (-22), already at half the strongest wind. Now the wind scale ends at 28 m/s, the
+level is drive^1.3, tarps are 0.8, and N voices sum to at most two. Target: under the game's wind ambience at every wind,
+near a wooden door (-39) in a strong one. Default 0.4 kept. Table and method: `docs/SOUND_DESIGN.md`.

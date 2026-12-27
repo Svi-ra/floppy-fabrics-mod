@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "Toldos, lonas e coberturas",
     "UI_FloppyFabrics_Canopies_Tooltip": "Os toldos, as lonas e as barracas de feira se movem. Desligado: desenhados como no jogo base.",
     "UI_FloppyFabrics_SoundVolume": "Volume dos tecidos",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "Tecidos tremulando, farfalhando e estalando ao vento, seguindo o movimento de cada tecido. Ajustado pelo volume de ambiente do jogo. 0 = desligado."
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "Tecidos tremulando, farfalhando e estalando ao vento, seguindo o movimento de cada tecido. Ajustado pelo volume de som do jogo. 0 = desligado."
 }

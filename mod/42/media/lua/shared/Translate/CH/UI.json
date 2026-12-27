@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "遮陽篷、帆布和頂棚",
     "UI_FloppyFabrics_Canopies_Tooltip": "遮陽篷、帆布和市集頂棚會飄動。關閉：按原版繪製。",
     "UI_FloppyFabrics_SoundVolume": "布料音量",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "布料在風中的拍打、沙沙聲與啪響，隨每塊布料自身的擺動而變化。受遊戲環境音量影響。0 = 關閉。"
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "布料在風中的拍打、沙沙聲與啪響，隨每塊布料自身的擺動而變化。受遊戲音效音量影響。0 = 關閉。"
 }

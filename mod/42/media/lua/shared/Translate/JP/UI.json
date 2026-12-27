@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "日よけ、防水シート、天幕",
     "UI_FloppyFabrics_Canopies_Tooltip": "日よけ、防水シート、市場の天幕が動きます。オフ：バニラと同じように描画されます。",
     "UI_FloppyFabrics_SoundVolume": "布の音量",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "風で布がはためき、こすれ、はじける音。それぞれの布の動きに合わせて変化します。ゲームの環境音量に従います。0 = オフ。"
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "風で布がはためき、こすれ、はじける音。それぞれの布の動きに合わせて変化します。ゲームの効果音量に従います。0 = オフ。"
 }

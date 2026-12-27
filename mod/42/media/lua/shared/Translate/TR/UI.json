@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "Tenteler, brandalar ve saçaklar",
     "UI_FloppyFabrics_Canopies_Tooltip": "Tenteler, brandalar ve pazar tezgâhı saçakları hareket eder. Kapalı: temel oyundaki gibi çizilir.",
     "UI_FloppyFabrics_SoundVolume": "Kumaş ses düzeyi",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "Kumaşların rüzgârda dalgalanma, hışırtı ve şaklama sesleri; her kumaşın kendi hareketini izler. Oyunun ortam ses düzeyine göre ölçeklenir. 0 = kapalı."
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "Kumaşların rüzgârda dalgalanma, hışırtı ve şaklama sesleri; her kumaşın kendi hareketini izler. Oyunun ses düzeyine göre ölçeklenir. 0 = kapalı."
 }

@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "Toldos, lonas y marquesinas",
     "UI_FloppyFabrics_Canopies_Tooltip": "Los toldos, las lonas y los puestos de mercado se mueven. Desactivado: se dibujan como en el juego base.",
     "UI_FloppyFabrics_SoundVolume": "مستوى صوت القماش",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "رفرفة القماش وحفيفه وطقطقته في الريح، تتبع حركة كل قطعة قماش. يتأثر بمستوى صوت البيئة في اللعبة. 0 = إيقاف."
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "رفرفة القماش وحفيفه وطقطقته في الريح، تتبع حركة كل قطعة قماش. يتأثر بمستوى الصوت في اللعبة. 0 = إيقاف."
 }

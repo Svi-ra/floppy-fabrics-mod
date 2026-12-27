@@ -11,12 +11,18 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 - **Flags have twice the resolution per side** at both levels of detail (D120): wall 10x16 near / 8x12 far, pole
   16x10 near / 12x8 far. At most the 12 nearest flags use the near grid at once; curtains keep their resolution.
 - Cloth is interpolated between physics steps, so it moves on every frame above 60 fps.
-- Fabric sound levels follow the new, slower motion.
+- **Fabric sounds are much quieter and grow with the wind** (D121): at the default setting one cloth nearby measures
+  about -50 LUFS in a breeze and -32 to -45 in the strongest wind, always under the game's own wind ambience. Many cloths
+  together are no louder than two.
 
 ### Fixed
+- **The sound volume setting was overridden** (D121): stale copies of the options that vanilla leaves glued to the end
+  of `ModOptions.ini` won over the saved value, so every option snapped back about two seconds after Accept.
+- **The game's Sound Volume option now applies to fabric sounds** (D121); vanilla ignores it for sounds shipped as files.
 - Gusts were computed from wind speed × total session time, so any change of wind made the pattern jump.
 
 ### Added
+- `tools/sound/gamerec.cs`: records only the game's audio output, for loudness measurements.
 - `gradlew :pz-adapter:motionReport` (per-frame motion statistics) and `MotionTest` (limits on frequency, step,
   jitter and stretch at 5, 12 and 33 m/s).
 

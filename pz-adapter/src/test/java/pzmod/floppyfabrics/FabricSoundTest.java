@@ -80,12 +80,23 @@ class FabricSoundTest {
         assertEquals(0f, FabricSound.windDrive(0f));
         assertEquals(0f, FabricSound.windDrive(1f));
         float prev = 0f;
-        for (float w = 1.5f; w <= 14f; w += 0.5f) {
+        for (float w = 1.5f; w <= 28f; w += 0.5f) {
             float d = FabricSound.windDrive(w);
             assertTrue(d > prev, "w=" + w);
             prev = d;
         }
-        assertEquals(1f, FabricSound.windDrive(20f));
+        assertEquals(1f, FabricSound.windDrive(33f));
+        assertTrue(FabricSound.windDrive(17f) < 0.7f, "half of the game's strongest wind is not yet a gale (D121)");
+    }
+
+    /** D121: ten cloths together carry the energy of two, and quiet company does not duck a loud one. */
+    @Test
+    void aCrowdOfClothsIsNoLouderThanTwo() {
+        assertEquals(1f, FabricSound.crowdLevel(0f, 0f));
+        assertEquals(1f, FabricSound.crowdLevel(2f, 1f));
+        assertEquals(1f, FabricSound.crowdLevel(1.3f, 1f));
+        float g = FabricSound.crowdLevel(10f, 1f);
+        assertEquals(2f, 10f * g * g, 1e-4f);
     }
 
     @Test

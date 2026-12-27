@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "Tendals, lones i marquesines",
     "UI_FloppyFabrics_Canopies_Tooltip": "Els tendals, les lones i les parades de mercat es mouen. Desactivat: es dibuixen com al joc base.",
     "UI_FloppyFabrics_SoundVolume": "Volum del so de les teles",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "Teles que onegen, fan fru-fru i petarden amb el vent, seguint el moviment de cada tela. Escalat pel volum ambiental del joc. 0 = desactivat."
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "Teles que onegen, fan fru-fru i petarden amb el vent, seguint el moviment de cada tela. Escalat pel volum de so del joc. 0 = desactivat."
 }

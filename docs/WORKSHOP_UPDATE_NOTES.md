@@ -16,6 +16,11 @@ lives in `CHANGELOG.md` and `DECISIONS.md`.
   faster in strong wind, without flickering or stretching.
 - **More detailed flags:** the cloth of flags has twice the resolution in each direction, near and far, for finer folds.
 - **Smoother motion** on screens faster than 60 frames per second.
+- **Fixed:** the fabric sound volume and other Floppy Fabrics settings could jump back to old values right after you
+  changed them. What you set now stays.
+- **Quieter fabric sounds:** a flag or tent in a storm used to be as loud as a gunshot. Fabrics are now a soft rustle in a
+  breeze, grow with the wind and stay below the sound of the wind itself, even in a street full of them.
+- **Fixed:** the game's own Sound Volume option now also turns fabric sounds up and down.
 
 ## Published
 

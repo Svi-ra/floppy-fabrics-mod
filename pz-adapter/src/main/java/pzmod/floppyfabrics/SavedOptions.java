@@ -80,16 +80,31 @@ final class SavedOptions {
         return fs == null ? null : new File(fs.getCacheDirSub("Lua"), "ModOptions.ini");
     }
 
-    // An entry anywhere in the text: a real ModOptions.ini had entries glued together with no line break at all.
-    private static final Pattern ENTRY = Pattern.compile("(?:tickbox|slider|combobox|keybind)\\|" + MOD_ID
-            + "\\|([A-Za-z0-9_]+)\\|(true|false|-?[0-9]+(?:\\.[0-9]+)?(?:[eE]-?[0-9]+)?)");
+    private static final String ENTRY = "(?:tickbox|slider|combobox|keybind)\\|" + MOD_ID
+            + "\\|([A-Za-z0-9_]+)\\|(true|false|-?[0-9]+(?:\\.[0-9]+)?(?:[eE]-?[0-9]+)?)";
+    private static final Pattern LINE = Pattern.compile("\\s*" + ENTRY + "\\s*");
+    private static final Pattern GLUED = Pattern.compile(ENTRY);
 
-    /** Pure: this mod's option id → saved value; a later entry wins, as when the Lua side loads the file. */
+    /**
+     * Pure: this mod's option id → saved value. An entry on a line of its own is what the options screen saved last and
+     * always wins. Vanilla's {@code PZAPI.ModOptions:save} writes the lines of mods that are not active back without
+     * line breaks, so every save made while this mod is off leaves a glued copy of the old values at the end of the file,
+     * for good; vanilla ignores those, and so must we as soon as a proper line exists (D121: a stale volume of 0.8 used to
+     * override the slider). With only glued copies the first is the newest: older tails are appended after it.
+     */
     static Map<String, String> parse(List<String> lines) {
-        Map<String, String> out = new HashMap<>();
-        Matcher m = ENTRY.matcher(String.join("\n", lines));
-        while (m.find()) out.put(m.group(1), m.group(2));
-        return out;
+        Map<String, String> own = new HashMap<>(), glued = new HashMap<>();
+        for (String line : lines) {
+            Matcher m = LINE.matcher(line);
+            if (m.matches()) {
+                own.put(m.group(1), m.group(2));
+                continue;
+            }
+            m = GLUED.matcher(line);
+            while (m.find()) glued.putIfAbsent(m.group(1), m.group(2));
+        }
+        glued.putAll(own);
+        return glued;
     }
 
     /** Pure: saved values (by option id) → settings, with the presets resolved as the Lua side does. */

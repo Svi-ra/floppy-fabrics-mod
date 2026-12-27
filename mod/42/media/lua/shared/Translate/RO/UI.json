@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "Copertine, prelate și acoperișuri",
     "UI_FloppyFabrics_Canopies_Tooltip": "Copertinele, prelatele și tarabele din piață se mișcă. Oprit: desenate ca în jocul de bază.",
     "UI_FloppyFabrics_SoundVolume": "Volumul țesăturilor",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "Fluturatul, foșnetul și pocnetul țesăturilor în vânt, după mișcarea fiecărei țesături. Scalat de volumul ambiental al jocului. 0 = oprit."
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "Fluturatul, foșnetul și pocnetul țesăturilor în vânt, după mișcarea fiecărei țesături. Scalat de volumul sunetului din joc. 0 = oprit."
 }

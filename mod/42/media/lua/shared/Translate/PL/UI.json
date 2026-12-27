@@ -45,5 +45,5 @@
     "UI_FloppyFabrics_Canopies": "Markizy, plandeki i daszki",
     "UI_FloppyFabrics_Canopies_Tooltip": "Markizy, plandeki i daszki straganów poruszają się. Wył.: rysowane jak w podstawowej grze.",
     "UI_FloppyFabrics_SoundVolume": "Głośność tkanin",
-    "UI_FloppyFabrics_SoundVolume_Tooltip": "Łopotanie, szelest i trzaskanie tkanin na wietrze, zgodnie z ruchem każdej tkaniny. Skalowane głośnością otoczenia w grze. 0 = wyłączone."
+    "UI_FloppyFabrics_SoundVolume_Tooltip": "Łopotanie, szelest i trzaskanie tkanin na wietrze, zgodnie z ruchem każdej tkaniny. Skalowane głośnością dźwięków w grze. 0 = wyłączone."
 }
