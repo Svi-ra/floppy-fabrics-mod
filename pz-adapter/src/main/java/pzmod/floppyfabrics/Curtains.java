@@ -175,6 +175,17 @@ final class Curtains {
         return 0f;
     }
 
+    /** Share of the window its barricades leave free, whatever state the window is in (D74): 1 without any. */
+    static float barricades(IsoObject curtain, FlagDef def) {
+        IsoGridSquare sq = curtain.getSquare();
+        if (sq == null) return 0f;
+        IsoWindow w = sq.getWindow(edgeOf(def.facing));
+        if (w != null) return barricadeFactor(w.getBarricadeOnSameSquare()) * barricadeFactor(w.getBarricadeOnOppositeSquare());
+        IsoWindowFrame f = sq.getWindowFrame(edgeOf(def.facing));
+        return f == null ? 1f
+                : barricadeFactor(f.getBarricadeOnSameSquare()) * barricadeFactor(f.getBarricadeOnOppositeSquare());
+    }
+
     /**
      * A window curtain hung on the outdoor face of its window (D97): its own square is outdoors — a sheet hung from
      * outside (vanilla's {@code IsoWindow.addSheet} hangs it on the side the player stands on), or one refitted by a mod

@@ -251,7 +251,7 @@ enabled) makes that flag draw as vanilla.
 | `FloppyFabrics_curtains(bool)` | Window curtains move while their window is open or broken (default on; off = all vanilla) |
 | `FloppyFabrics_curtainExposure(x)` | Fraction of the outside wind reaching a curtain through a fully open window (default 0.5) |
 | `FloppyFabrics_curtainLight(bool)` | Daylight flickers into the room past a closed curtain the wind lifts (default on) |
-| `FloppyFabrics_curtainLightGain(x)` | Strength of that light at a fully lifted curtain in full daylight (default 0.12; max 0.5) |
+| `FloppyFabrics_curtainLightGain(x)` | Share of an open curtain's daylight that a fully lifted one lets in, 0 to 1 (default 0.9) |
 | `FloppyFabrics_decorations(bool)` | Strings (bunting, string lights) and canopies move (default on); off draws them as vanilla |
 | `FloppyFabrics_setDetail(x)` | Simulation detail 0.5–4× (also Options > Mods > Floppy Fabrics); every simulation restarts from rest at the new resolution |
 

@@ -29,7 +29,7 @@ import zombie.iso.weather.ClimateManager;
  *   FloppyFabrics_curtains(bool)      -> window curtains move while their window is open or broken (default on)
  *   FloppyFabrics_curtainExposure(x)  -> fraction of the outside wind reaching a curtain through a fully open window (default 0.5)
  *   FloppyFabrics_curtainLight(bool)  -> daylight flickers in past a closed curtain the wind lifts (default on)
- *   FloppyFabrics_curtainLightGain(x) -> strength of that light at a fully lifted curtain (default 0.12)
+ *   FloppyFabrics_curtainLightGain(x) -> share of daylight a fully lifted curtain lets in, 0..1 (default 0.9)
  *   FloppyFabrics_decorations(bool)   -> bunting and string lights move (default on)
  *   FloppyFabrics_canopies(bool)      -> awnings, tarps and market canopies move (default on)
  *   FloppyFabrics_setDetail(x)        -> simulation detail 0.5..4 (x the shipped resolution; mod options set it too)
@@ -177,10 +177,10 @@ public final class LuaApi {
         return statusLine();
     }
 
-    /** Strength of that light (lamppost level before the engine's ×2) at a fully lifted curtain; clamped to [0, 0.5]. */
+    /** Share of an open curtain's daylight that a fully lifted one lets in; clamped to [0, 1]. */
     @LuaMethod(name = "FloppyFabrics_curtainLightGain", global = true)
     public static String curtainLightGain(double x) {
-        FloppyFabrics.curtainLightGain = (float) Math.max(0.0, Math.min(0.5, x));
+        FloppyFabrics.curtainLightGain = (float) Math.max(0.0, Math.min(1.0, x));
         return statusLine();
     }
 

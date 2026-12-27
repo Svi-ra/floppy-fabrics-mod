@@ -20,6 +20,8 @@ lives in `CHANGELOG.md` and `DECISIONS.md`.
   changed them. What you set now stays.
 - **Quieter fabric sounds:** a flag or tent in a storm used to be as loud as a gunshot. Fabrics are now a soft rustle in a
   breeze, grow with the wind and stay below the sound of the wind itself, even in a street full of them.
+- **Fixed: light past fluttering curtains.** By day, wind lifting a closed curtain at an open window now really brightens the
+  room, and the light moves with the cloth. Before, the effect was too weak to be seen.
 - **Fixed:** the game's own Sound Volume option now also turns fabric sounds up and down.
 
 ## Published

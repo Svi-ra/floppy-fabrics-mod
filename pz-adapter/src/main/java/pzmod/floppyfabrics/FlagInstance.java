@@ -72,7 +72,7 @@ final class FlagInstance {
     zombie.iso.IsoLightSource light;
     /** Smoothed light level, the last level pushed to the lighting engine, and the frame it was pushed. */
     float lightLevel, lightPushed;
-    int lightFrame = Integer.MIN_VALUE / 2;
+    int lightFrame = Integer.MIN_VALUE / 2, lightSky;
 
     private static final float LASHED_TURBULENCE = 0.8f;
 

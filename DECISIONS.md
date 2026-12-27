@@ -1441,3 +1441,15 @@ by its volume options; `master` means nothing for file sounds, so its Sound Volu
 away measured -23 LUFS, as an M9 shot (-22), already at half the strongest wind. Now the wind scale ends at 28 m/s, the
 level is drive^1.3, tarps are 0.8, and N voices sum to at most two. Target: under the game's wind ambience at every wind,
 near a wooden door (-39) in a strong one. Default 0.4 kept. Table and method: `docs/SOUND_DESIGN.md`.
+
+**D122 · Curtain light replaces the closed curtain's daylight instead of adding to it (changes D73).** Player report: no
+light change at all. Measured in 42.23 with `getLightInfo` per tile (closed bedroom, noon, one open window): the engine
+does not add lights, each tile shows its **brightest** source. Vanilla lets 0.33 of the sky through a closed curtain, D73's
+lamppost peaked at 0.12 x 2 = 0.24, so it could never show. Its radius 3 also fell off 1/3 per tile (daylight: 1/16), and
+`getSkyLightLevel` returns a packed 0xRRGGBB, which was read as a 0..1 level, so the light was at full strength at night.
+Now the lamppost is the daylight: `sky colour x (0.33 .. 1)` by the light level, radius 15 (falloff 1/15; checked per
+tile: it stays in the room, not next door, outdoors or a floor below). It fades in from black below level 0.12, because at a
+dim level a lamppost reaches farther than dim daylight and popped the far side of the room (0.20 <-> 0.26). Barricades cap it.
+The level is no longer mean lift (constant 0.5 m from 60 km/h up, so no flutter) but the share of the window height the
+cloth uncovers (75 %) and the hem's swing (25 %). tau 0.12 s, at most 10 updates/s of 3/48 (1/48 while fading in).
+`FloppyFabrics_curtainLightGain` is now the share of an open curtain's daylight at full lift (0..1, default 0.9).

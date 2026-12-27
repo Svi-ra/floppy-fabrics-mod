@@ -16,6 +16,9 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
   together are no louder than two.
 
 ### Fixed
+- **Daylight past a fluttering curtain was never visible** (D122): the engine shows each tile's brightest light, and ours
+  was always dimmer than what the closed curtain already lets through. The room now brightens and dims with the cloth. The
+  light also follows the real sky colour; before, it stayed at full daylight strength at night.
 - **The sound volume setting was overridden** (D121): stale copies of the options that vanilla leaves glued to the end
   of `ModOptions.ini` won over the saved value, so every option snapped back about two seconds after Accept.
 - **The game's Sound Volume option now applies to fabric sounds** (D121); vanilla ignores it for sounds shipped as files.

@@ -67,8 +67,8 @@ public final class FloppyFabrics {
     static volatile float curtainExposure = 0.5f;
     /** Daylight flickers into the room past a closed curtain the wind lifts (D73). Lua: FloppyFabrics_curtainLight. */
     static volatile boolean curtainLight = true;
-    /** Strength of that light at a fully lifted curtain in full daylight. Lua: FloppyFabrics_curtainLightGain. */
-    static volatile float curtainLightGain = 0.12f;
+    /** Share of an open curtain's daylight that a fully lifted one lets in, 0..1 (D122). Lua: FloppyFabrics_curtainLightGain. */
+    static volatile float curtainLightGain = 0.9f;
     /** Strings (bunting, string lights) move (D80). Canopies have their own switch since FF-11. Lua: FloppyFabrics_decorations. */
     static volatile boolean decorations = true;
     /** Awnings, tarps and market canopies move (FF-11: own switch, split from {@link #decorations}). Lua: FloppyFabrics_canopies. */

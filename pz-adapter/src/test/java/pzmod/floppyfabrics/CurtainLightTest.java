@@ -2,7 +2,6 @@ package pzmod.floppyfabrics;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.Random;
 import org.junit.jupiter.api.Test;
 
 /** Light past a lifted closed curtain (D73) and barricades (D74): the pure parts. */
@@ -18,47 +17,74 @@ class CurtainLightTest {
         assertEquals(0.2f, Curtains.barricadeFactor(false, 9), 1e-6f, "clamped to 4 planks");
     }
 
+    /** The engine shows each tile's brightest source, so anything below the closed curtain's own light is invisible (D122). */
     @Test
-    void lightGrowsWithLiftAndDaylightAndIsZeroAtNightOrAtRest() {
-        float g = 0.12f;
-        assertEquals(0f, CurtainLight.level(g, 1f, 0f), "flat curtain lets nothing extra in");
-        assertEquals(0f, CurtainLight.level(g, 0f, 0.5f), "night: no daylight to let in");
-        assertEquals(g, CurtainLight.level(g, 1f, CurtainLight.GAP_FULL * 2f), 1e-6f, "fully lifted, full sun = gain");
-        float small = CurtainLight.level(g, 1f, 0.03f), mid = CurtainLight.level(g, 1f, 0.15f);
-        assertTrue(small < 0.01f * 3, "a ripple adds almost nothing: " + small);
-        assertTrue(mid > small && mid < g);
+    void lightStartsAtTheClosedCurtainsDaylightAndRisesAboveIt() {
+        assertEquals(0f, CurtainLight.lamp(1f, 1f, 0f), "at rest: nothing, so it can come and go unseen");
+        assertTrue(2f * CurtainLight.lamp(1f, 1f, 1f / CurtainLight.STEPS) < 0.08f, "the first step is below any lit tile");
+        assertTrue(2f * CurtainLight.lamp(1f, 1f, 0.12f) > CurtainLight.CLOSED + 0.05f, "a small gap already shows");
+        assertEquals(1f, 2f * CurtainLight.lamp(1f, 1f, 1f), 1e-6f, "uncovered: as an open curtain");
+        assertEquals(CurtainLight.CLOSED, 2f * CurtainLight.lamp(1f, 0.2f, 1f), 1e-6f, "four planks: nothing extra");
+    }
+
+    @Test
+    void lightFollowsTheSkyColour() {
+        int dusk = 0x40_30_20;
+        assertEquals(0x40 / 255f, CurtainLight.channel(dusk, 16), 1e-6f);
+        assertEquals(0x30 / 255f, CurtainLight.channel(dusk, 8), 1e-6f);
+        assertEquals(0x20 / 255f, CurtainLight.channel(dusk, 0), 1e-6f);
+        assertEquals(1f, CurtainLight.channel(0xFFFFFF, 0), 1e-6f);
+        assertEquals(0f, CurtainLight.lamp(CurtainLight.channel(0, 16), 1f, 1f), "night: no daylight to let in");
     }
 
     /**
-     * A billowing curtain's lift is noisy frame to frame. After smoothing, quantisation and the push-rate limit, the light
-     * must change at most 4 times a second, by small steps, while still following the slow billow.
+     * A real curtain at an open window with wind blowing in: the room must visibly brighten and keep changing, in small
+     * steps, and get brighter with the wind; still air adds nothing.
      */
     @Test
-    void noisyBillowGivesSlowSmallLightChanges() {
-        Random rnd = new Random(3);
-        float dt = 1f / 60f, gain = 0.12f;
-        float level = 0f, pushed = 0f;
-        int lastPush = -1000, pushes = 0;
-        float maxStep = 0f, maxLevel = 0f;
-        int frames = 600; // 10 s
-        for (int f = 0; f < frames; f++) {
-            float t = f * dt;
-            // slow billow 0..0.35 m with a 2.5 s period, plus ±0.08 m frame-to-frame flutter
-            float lift = 0.175f + 0.175f * (float) Math.sin(t * 2.5f) + (rnd.nextFloat() - 0.5f) * 0.16f;
-            float target = CurtainLight.level(gain, 1f, Math.max(0f, lift));
-            level = CurtainLight.smooth(level, target, dt);
-            float q = CurtainLight.next(pushed, level);
-            if (q != pushed && f - lastPush >= CurtainLight.MIN_FRAMES) {
-                maxStep = Math.max(maxStep, Math.abs(q - pushed));
-                pushed = q;
-                lastPush = f;
-                pushes++;
+    void flutteringCurtainVisiblyChangesTheRoomLight() {
+        try {
+            float[] calm = room(0f), breeze = room(20f), wind = room(30f), strong = room(60f);
+            assertTrue(calm[1] < CurtainLight.CLOSED + 0.02f, "still air: " + calm[1]);
+            assertTrue(breeze[0] > CurtainLight.CLOSED + 0.03f, "breeze: " + breeze[0]);
+            assertTrue(wind[0] > breeze[0] + 0.05f && strong[0] > wind[0] + 0.05f,
+                    "brighter with the wind: " + breeze[0] + " " + wind[0] + " " + strong[0]);
+            assertTrue(wind[2] > 0.08f && strong[2] > 0.08f, "it flickers: " + wind[2] + " " + strong[2]);
+            for (float[] r : new float[][] {breeze, wind, strong}) {
+                assertTrue(r[3] <= 0.06f, "no hard jumps: " + r[3]);
             }
-            maxLevel = Math.max(maxLevel, level);
+        } finally {
+            WindProvider.setForTests(0f, 0f);
         }
-        assertTrue(pushes <= frames / CurtainLight.MIN_FRAMES, "at most 4 updates/s, got " + pushes);
-        assertTrue(pushes >= 5, "it does follow the billow: " + pushes + " updates");
-        assertTrue(maxStep <= 1f / CurtainLight.STEPS + 1e-6f, "no hard jumps: largest step " + maxStep);
-        assertTrue(maxLevel > 0.03f && maxLevel <= gain, "visible but subtle: peak " + maxLevel);
+    }
+
+    /** The window tile: the brightest of our light and what the closed curtain lets through. */
+    private static float seen(float level) {
+        return Math.max(CurtainLight.CLOSED, 2f * CurtainLight.lamp(1f, 1f, level));
+    }
+
+    /** {mean, max, 5..95 % range, largest step} of the window tile's brightness over 40 s at 60 fps, full daylight. */
+    private static float[] room(float kph) {
+        FlagInstance f = new FlagInstance(
+                Curtains.measure("fixtures_windows_curtains_02_18", FlagDef.Facing.S, 30f, 60f, 60f, 110f), 1L, 0);
+        WindProvider.setForTests(0f, kph / 3.6f);
+        float dt = 1f / 60f, level = 0f, pushed = 0f, sum = 0f, step = 0f;
+        float[] seen = new float[2400];
+        for (int i = 0; i < 2700; i++) {
+            f.update(i, dt, FloppyFabrics.curtainExposure * 0.5f);
+            level = CurtainLight.smooth(level, 0.9f * CurtainLight.gap(f), dt);
+            float before = seen(pushed);
+            if (i % CurtainLight.MIN_FRAMES == 0) pushed = CurtainLight.next(pushed, level);
+            float now = seen(pushed);
+            step = Math.max(step, Math.abs(now - before));
+            if (i >= 300) {
+                seen[i - 300] = now;
+                sum += now;
+            }
+        }
+        java.util.Arrays.sort(seen);
+        float[] r = {sum / seen.length, seen[seen.length - 1], seen[seen.length * 19 / 20] - seen[seen.length / 20], step};
+        System.out.printf("curtain light %.0f km/h: mean %.2f range %.2f step %.3f%n", kph, r[0], r[2], r[3]);
+        return r;
     }
 }
