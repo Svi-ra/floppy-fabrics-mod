@@ -1,7 +1,7 @@
 # Floppy Fabrics — dynamic physics for every fabric in Project Zomboid (Build 42)
 
 <p align="center">
-  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3842366760"><img src="docs/images/workshop/icon.gif" width="320" alt="Floppy Fabrics Workshop preview: a curtain moving in a living room"></a>
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3842366760"><img src="docs/images/hero.gif" width="960" alt="Floppy Fabrics: curtains, string lights, flags, awnings and bunting moving in the wind"></a>
   <br>
   <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3842366760"><b>Floppy Fabrics on the Steam Workshop</b></a>
 </p>
@@ -23,6 +23,8 @@ hanging coat do not move alike), and the mod is built so new kinds of fabric are
 | ![Daylight flickers past the curtain](docs/images/promo/floppy-fabrics-05-dark-room-light.gif) | ![Market tents](docs/images/promo/floppy-fabrics-06-tents.gif) | ![Bunting](docs/images/promo/floppy-fabrics-07-bunting.gif) | ![String lights at night](docs/images/promo/floppy-fabrics-08-string-lights.gif) |
 
 **From the Workshop page:**
+
+<p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3842366760"><img src="docs/images/workshop/icon.gif" width="320" alt="Floppy Fabrics Workshop preview: a curtain moving in a living room"></a></p>
 
 | Flag on a pole | Poolside parasol |
 |:---:|:---:|
