@@ -1,7 +1,7 @@
 # Floppy Fabrics — dynamic physics for every fabric in Project Zomboid (Build 42)
 
 <p align="center">
-  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3842366760"><img src="docs/images/hero.gif" width="960" alt="Floppy Fabrics: curtains, string lights, flags, awnings and bunting moving in the wind"></a>
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3842366760"><img src="docs/images/hero.gif" width="960" alt="Floppy Fabrics: a parasol, awnings, string lights, flags, a curtain and bunting moving in the wind"></a>
   <br>
   <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3842366760"><b>Floppy Fabrics on the Steam Workshop</b></a>
 </p>
