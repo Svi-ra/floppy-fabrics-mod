@@ -1,12 +1,39 @@
 # Floppy Fabrics — dynamic physics for every fabric in Project Zomboid (Build 42)
 
+<p align="center">
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3842366760"><img src="docs/images/workshop/icon.gif" width="320" alt="Floppy Fabrics Workshop preview: a curtain moving in a living room"></a>
+  <br>
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3842366760"><b>Floppy Fabrics on the Steam Workshop</b></a>
+</p>
+
 **Floppy Fabrics gives every piece of fabric in Project Zomboid real, dynamic physics.** Cloth that hangs, drapes or
 flaps in the vanilla world stops being a frozen painting and starts to move: it billows in the wind, swings when
 something brushes past, is pushed by players, zombies and vehicles, drapes over furniture and stops at walls. Each
 fabric type has its own simulation tuned to how it behaves (a flag, a curtain, an awning, a string of bunting and a
 hanging coat do not move alike), and the mod is built so new kinds of fabric are added as data, not as new code.
 
-**Fabrics covered today:**
+## See it move
+
+| Vanilla, then Floppy Fabrics | Flag in a light breeze | Storm: flag and awnings | Curtain at an open window |
+|:---:|:---:|:---:|:---:|
+| ![Vanilla, then Floppy Fabrics](docs/images/promo/floppy-fabrics-01-before-after.gif) | ![Flag in a light breeze](docs/images/promo/floppy-fabrics-02-breeze-dock.gif) | ![Storm: flag and awnings](docs/images/promo/floppy-fabrics-03-storm.gif) | ![Curtain at an open window](docs/images/promo/floppy-fabrics-04-curtains.gif) |
+
+| Daylight flickers past the curtain | Market tents | Bunting | String lights at night |
+|:---:|:---:|:---:|:---:|
+| ![Daylight flickers past the curtain](docs/images/promo/floppy-fabrics-05-dark-room-light.gif) | ![Market tents](docs/images/promo/floppy-fabrics-06-tents.gif) | ![Bunting](docs/images/promo/floppy-fabrics-07-bunting.gif) | ![String lights at night](docs/images/promo/floppy-fabrics-08-string-lights.gif) |
+
+**From the Workshop page:**
+
+| Flag on a pole | Poolside parasol |
+|:---:|:---:|
+| ![Flag on a pole](docs/images/workshop/preview-flag.gif) | ![Poolside parasol](docs/images/workshop/preview-pool.gif) |
+
+| Bunting and lights at a market | Shop awnings |
+|:---:|:---:|
+| ![Bunting and lights at a market](docs/images/workshop/preview-market-night.gif) | ![Shop awnings](docs/images/workshop/preview-street.gif) |
+
+## Fabrics covered today
+
 - **Flags:** wall flags, the American Flag pole flag (a shipped canvas that turns with the wind and droops when calm),
   the Fort Knox flags and the white bar banner. Multi-tile flags are one cloth across their tiles.
 - **Curtains:** window curtains and player-hung sheets (they move while the window is open or broken; sheets on doors while they face the outdoors, and any sheet hung on the outside of a window — also the Fitted Sheets mod's), hospital
