@@ -4,6 +4,8 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-29
+
 ### Added
 - **A switch for every kind of fabric** (D123, FF-11): flags and banners, window curtains, hospital and stage curtains,
   awnings, tents, bunting, string lights, nets. A kind that is off goes back to vanilla completely: picture, cached layer,
