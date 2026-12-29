@@ -19,6 +19,7 @@ in mod load order, files sorted by name; for the same sprite a later file wins. 
 | `kind` | `"wall"` / `"pole"` / `"drape"` / `"line"` / `"canopy"` | `"wall"` | Wall-mounted cloth, flag on a pole, cloth over furniture, string with pennants or bulbs, fabric over a frame |
 | `profile` | `"wall"` / `"pole"` | = kind | Built-in physics profile (`ClothProfiles`) |
 | `physics` | object | — | Overrides: `grid` [cols, rows] (defaults wall 10×16, pole 16×10), `mass` kg (default for wall kinds: 0.3 kg/m² × the cloth's area), `drag` (Cd), `friction` (Cf), `damping`, `stiffness` [stretch, shear, bend], `iterations` (default 4), `pin` (`top`, `left`, `right`, `top_corners`, `left_corners`, `top_sides`, `top_and_bottom_corners`), `restore` (pose memory 1/s; pole default 5), `lodGrid` [cols, rows] for the far LOD (defaults wall 8×12, pole 12×8) |
+| `category` | string | from the other fields | Which switch of the mod options it belongs to (D123): `flags`, `hangings`, `nets`, `bunting`, `lights`, `awnings`, `tents`. Default: `bunting` strings → bunting, other strings → lights; `tent` canopies → tents, other canopies → awnings; a `run` → nets; a drape or the `curtain` profile → hangings; everything else → flags |
 | `exposure` | number 0–4 | wall 0.35, pole 1 | Fraction of the climate wind the flag feels |
 | `timeScale` | number (0–4] | 1 | Simulation seconds per real second (canopies and strings: their gusts and eddies too, so 0.5 halves every frequency) |
 

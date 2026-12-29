@@ -6,7 +6,8 @@ Floppy Fabrics: mod options (Build 42 PZAPI.ModOptions, Options > Mods). DECISIO
   the minimum and capped at the maximum; direction stays the game's. Vanilla = no change. Custom = the two sliders.
 - Quality: one preset sets simulation detail, the number of cloths simulated at once, the coarse-LOD distance and the
   distance beyond which cloths are drawn still. Custom = the three sliders.
-- Feature switches: interactions, curtains, curtain light, decorations; fabric sound volume (D111, 0 = off).
+- Fabrics: one switch per kind of fabric (D123). Off = that kind is drawn as vanilla, the rest keeps moving.
+- Feature switches: interactions, curtain light; fabric sound volume (D111, 0 = off).
 
 Combo indices are what ModOptions.ini stores: never reorder the items, append only.
 The Java side clamps every value. Vanilla reads ModOptions.ini only when the options screen opens
@@ -78,12 +79,46 @@ FloppyFabricsOptions.detail = options:addSlider("detail", "UI_FloppyFabrics_Deta
 FloppyFabricsOptions.maxActive = options:addSlider("maxActive", "UI_FloppyFabrics_MaxActive", 8, 256, 8, 64, "UI_FloppyFabrics_MaxActive_Tooltip")
 FloppyFabricsOptions.simDistance = options:addSlider("simDistance", "UI_FloppyFabrics_SimDistance", 15, 100, 5, 45, "UI_FloppyFabrics_SimDistance_Tooltip")
 
+options:addTitle("UI_FloppyFabrics_FabricsTitle")
+options:addDescription("UI_FloppyFabrics_Fabrics_Description")
+-- { category (Category.java), option id, label [, tooltip] }. In 0.8 and 0.9 "decorations" was bunting and string lights,
+-- "canopies" awnings and tents; the ids stay with bunting and awnings. Keep in step with SavedOptions.optionIds.
+local fabrics = {
+    { "flags", "flags", "UI_FloppyFabrics_Flags" },
+    { "curtains", "curtains", "UI_FloppyFabrics_Curtains", "UI_FloppyFabrics_Curtains_Tooltip" },
+    { "hangings", "hangings", "UI_FloppyFabrics_Hangings", "UI_FloppyFabrics_Hangings_Tooltip" },
+    { "awnings", "canopies", "UI_FloppyFabrics_Canopies" },
+    { "tents", "tents", "UI_FloppyFabrics_Tents" },
+    { "bunting", "decorations", "UI_FloppyFabrics_Decorations" },
+    { "lights", "stringLights", "UI_FloppyFabrics_StringLights" },
+    { "nets", "nets", "UI_FloppyFabrics_Nets" },
+}
+for _, f in ipairs(fabrics) do
+    FloppyFabricsOptions[f[2]] = options:addTickBox(f[2], f[3], true, f[4])
+end
+
+-- New switch -> the older one it was split from: until the player saves the new one, it starts at the old one's saved
+-- value, so string lights and tents switched off in 0.9 stay off. Lines as PZAPI.ModOptions:save writes them.
+local function inheritSaved()
+    local reader = getFileReader("ModOptions.ini", false)
+    if not reader then return end
+    local saved = {}
+    local line = reader:readLine()
+    while line do
+        local id, value = string.match(line, "^tickbox|FloppyFabrics|(%w+)|(%a+)%s*$")
+        if id then saved[id] = value end
+        line = reader:readLine()
+    end
+    reader:close()
+    for new, old in pairs({ stringLights = "decorations", tents = "canopies" }) do
+        if saved[new] == nil and saved[old] == "false" then FloppyFabricsOptions[new]:setValue(false) end
+    end
+end
+inheritSaved()
+
 options:addTitle("UI_FloppyFabrics_FeaturesTitle")
 FloppyFabricsOptions.interactions = options:addTickBox("interactions", "UI_FloppyFabrics_Interactions", true, "UI_FloppyFabrics_Interactions_Tooltip")
-FloppyFabricsOptions.curtains = options:addTickBox("curtains", "UI_FloppyFabrics_Curtains", true, "UI_FloppyFabrics_Curtains_Tooltip")
 FloppyFabricsOptions.curtainLight = options:addTickBox("curtainLight", "UI_FloppyFabrics_CurtainLight", true, "UI_FloppyFabrics_CurtainLight_Tooltip")
-FloppyFabricsOptions.decorations = options:addTickBox("decorations", "UI_FloppyFabrics_Decorations", true, "UI_FloppyFabrics_Decorations_Tooltip")
-FloppyFabricsOptions.canopies = options:addTickBox("canopies", "UI_FloppyFabrics_Canopies", true, "UI_FloppyFabrics_Canopies_Tooltip")
 FloppyFabricsOptions.soundVolume = options:addSlider("soundVolume", "UI_FloppyFabrics_SoundVolume", 0, 1, 0.05, 0.4, "UI_FloppyFabrics_SoundVolume_Tooltip")
 
 function FloppyFabricsOptions.applyWind()
@@ -112,10 +147,10 @@ function FloppyFabricsOptions.applyAll()
     FloppyFabricsOptions.applyWind()
     FloppyFabricsOptions.applyQuality()
     call("FloppyFabrics_interactions", FloppyFabricsOptions.interactions:getValue())
-    call("FloppyFabrics_curtains", FloppyFabricsOptions.curtains:getValue())
     call("FloppyFabrics_curtainLight", FloppyFabricsOptions.curtainLight:getValue())
-    call("FloppyFabrics_decorations", FloppyFabricsOptions.decorations:getValue())
-    call("FloppyFabrics_canopies", FloppyFabricsOptions.canopies:getValue())
+    for _, f in ipairs(fabrics) do
+        call("FloppyFabrics_category", f[1], FloppyFabricsOptions[f[2]]:getValue())
+    end
     call("FloppyFabrics_soundVolume", FloppyFabricsOptions.soundVolume:getValue())
 end
 

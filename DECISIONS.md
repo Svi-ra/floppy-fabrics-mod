@@ -1453,3 +1453,14 @@ dim level a lamppost reaches farther than dim daylight and popped the far side o
 The level is no longer mean lift (constant 0.5 m from 60 km/h up, so no flutter) but the share of the window height the
 cloth uncovers (75 %) and the hem's swing (25 %). tau 0.12 s, at most 10 updates/s of 3/48 (1/48 while fading in).
 `FloppyFabrics_curtainLightGain` is now the share of an open curtain's daylight at full lift (0..1, default 0.9).
+
+**D123 · One switch per kind of fabric (extends D115).** Rossilandia keeps an addon that holds awnings, bunting and string
+lights still; its author asked for this upstream (FF-11). `Category` = flags, curtains, hangings, nets, bunting, lights,
+awnings, tents; each `FlagDef` has one, derived from its kind, type and profile, or named by `"category"` in the JSON.
+A category that is off is not a special case in the renderer: `FlagRegistry.forSprite` answers "not ours", so every hook leaves
+the sprite to vanilla, `LayerRoute` takes its depth bit back and the chunks are re-baked into the cached layer. Before, a
+switched-off decoration was still drawn every frame with vanilla's quad. `Interactions` asks `definedFor` instead: a still
+flag is no wall for its neighbours. Window curtains keep `FloppyFabrics.curtains`, whose hooks also restore light and model.
+Saved options: `decorations` and `canopies` keep their ids for bunting and awnings; `stringLights` and `tents` start at their
+saved value until saved themselves (`SavedOptions.optionIds`, and `inheritSaved` in Lua, because vanilla's loader cannot).
+The two old Lua functions switch both halves, so mods that force them off still work.

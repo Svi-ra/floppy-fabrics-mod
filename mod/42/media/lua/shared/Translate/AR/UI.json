@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Distancia de movimiento (personalizado)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Solo con Personalizado. La tela a más de este número de casillas de vos se queda quieta. Por defecto 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Telas que se mueven",
+    "UI_FloppyFabrics_Fabrics_Description": "Desmarcá un tipo de tela para dejarlo quieto, igual que en el juego base. Todo lo demás se sigue moviendo.",
+    "UI_FloppyFabrics_Flags": "Banderas y estandartes",
+    "UI_FloppyFabrics_Hangings": "Cortinas de hospital y de escenario",
+    "UI_FloppyFabrics_Hangings_Tooltip": "También los manteles de altar y las tiras del lavadero de autos.",
+    "UI_FloppyFabrics_Nets": "Redes deportivas y de entrenamiento",
+    "UI_FloppyFabrics_Decorations": "Banderines",
+    "UI_FloppyFabrics_StringLights": "Guirnaldas de luces",
+    "UI_FloppyFabrics_Canopies": "Toldos y marquesinas",
+    "UI_FloppyFabrics_Tents": "Carpas y refugios de lona",
+
     "UI_FloppyFabrics_FeaturesTitle": "Funciones",
     "UI_FloppyFabrics_Interactions": "Personas y vehículos empujan la tela",
     "UI_FloppyFabrics_Interactions_Tooltip": "Jugadores, zombis, vehículos y muebles empujan la tela y esta cae sobre ellos. Desactivado: solo viento.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Las cortinas se mueven mientras su ventana está abierta o rota.",
     "UI_FloppyFabrics_CurtainLight": "Luz a través de las cortinas",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "La luz del día parpadea en la habitación cuando el viento levanta una cortina.",
-    "UI_FloppyFabrics_Decorations": "Banderines y guirnaldas de luces",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Los banderines y las guirnaldas de luces se mueven. Desactivado: se dibujan como en el juego base.",
-    "UI_FloppyFabrics_Canopies": "Toldos, lonas y marquesinas",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Los toldos, las lonas y los puestos de mercado se mueven. Desactivado: se dibujan como en el juego base.",
     "UI_FloppyFabrics_SoundVolume": "مستوى صوت القماش",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "رفرفة القماش وحفيفه وطقطقته في الريح، تتبع حركة كل قطعة قماش. يتأثر بمستوى الصوت في اللعبة. 0 = إيقاف."
 }

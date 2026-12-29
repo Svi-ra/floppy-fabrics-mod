@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Jarak gerak (kustom)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Hanya dengan Kustom. Kain yang lebih jauh dari sekian petak dari Anda tetap diam. Bawaan 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Kain yang bergerak",
+    "UI_FloppyFabrics_Fabrics_Description": "Hapus centang agar jenis kain itu tetap diam, sama seperti di game dasar. Yang lainnya tetap bergerak.",
+    "UI_FloppyFabrics_Flags": "Bendera dan spanduk",
+    "UI_FloppyFabrics_Hangings": "Tirai rumah sakit dan panggung",
+    "UI_FloppyFabrics_Hangings_Tooltip": "Juga kain altar dan tirai strip tempat cuci mobil.",
+    "UI_FloppyFabrics_Nets": "Jaring olahraga dan latihan",
+    "UI_FloppyFabrics_Decorations": "Bendera hias",
+    "UI_FloppyFabrics_StringLights": "Lampu untai",
+    "UI_FloppyFabrics_Canopies": "Awning dan kanopi",
+    "UI_FloppyFabrics_Tents": "Tenda dan naungan terpal",
+
     "UI_FloppyFabrics_FeaturesTitle": "Fitur",
     "UI_FloppyFabrics_Interactions": "Orang dan kendaraan mendorong kain",
     "UI_FloppyFabrics_Interactions_Tooltip": "Pemain, zombi, kendaraan, dan perabot mendorong kain, dan kain menjuntai di atasnya. Mati: hanya angin.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Tirai bergerak selama jendelanya terbuka atau pecah.",
     "UI_FloppyFabrics_CurtainLight": "Cahaya melewati tirai",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "Cahaya siang berkedip masuk ke ruangan saat angin mengangkat tirai.",
-    "UI_FloppyFabrics_Decorations": "Bendera hias dan lampu untai",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Bendera hias dan lampu untai bergerak. Mati: digambar seperti di game dasar.",
-    "UI_FloppyFabrics_Canopies": "Kanopi, terpal, dan tenda",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Kanopi, terpal, dan tenda pasar bergerak. Mati: digambar seperti di game dasar.",
     "UI_FloppyFabrics_SoundVolume": "Volume suara kain",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Kain yang berkibar, berdesir, dan menyentak tertiup angin, mengikuti gerakan masing-masing kain. Mengikuti volume suara game. 0 = mati."
 }

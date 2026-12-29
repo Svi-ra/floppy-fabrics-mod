@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Bevegelsesavstand (egendefinert)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Bare med Egendefinert. Stoff lenger enn så mange ruter fra deg står stille. Standard 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Stoffer som beveger seg",
+    "UI_FloppyFabrics_Fabrics_Description": "Fjern haken for å holde en type stoff i ro, som i grunnspillet. Alt annet beveger seg fortsatt.",
+    "UI_FloppyFabrics_Flags": "Flagg og bannere",
+    "UI_FloppyFabrics_Hangings": "Sykehus- og sceneforheng",
+    "UI_FloppyFabrics_Hangings_Tooltip": "Også alterduker og strimler i bilvasken.",
+    "UI_FloppyFabrics_Nets": "Sports- og treningsnett",
+    "UI_FloppyFabrics_Decorations": "Vimpler",
+    "UI_FloppyFabrics_StringLights": "Lysslynger",
+    "UI_FloppyFabrics_Canopies": "Markiser og baldakiner",
+    "UI_FloppyFabrics_Tents": "Telt og presenningsly",
+
     "UI_FloppyFabrics_FeaturesTitle": "Funksjoner",
     "UI_FloppyFabrics_Interactions": "Folk og kjøretøy dytter stoff",
     "UI_FloppyFabrics_Interactions_Tooltip": "Spillere, zombier, kjøretøy og møbler dytter stoffet, og det legger seg over dem. Av: bare vind.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Gardiner beveger seg mens vinduet er åpent eller knust.",
     "UI_FloppyFabrics_CurtainLight": "Lys forbi gardiner",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "Dagslys flakker inn i rommet når vinden løfter et gardin.",
-    "UI_FloppyFabrics_Decorations": "Vimpler og lysslynger",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Vimpler og lysslynger beveger seg. Av: tegnes som i grunnspillet.",
-    "UI_FloppyFabrics_Canopies": "Markiser, presenninger og baldakiner",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Markiser, presenninger og markedsboder beveger seg. Av: tegnes som i grunnspillet.",
     "UI_FloppyFabrics_SoundVolume": "Lydstyrke for stoff",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Stoff som blafrer, rasler og smeller i vinden, etter hvert stoffs egen bevegelse. Skaleres med spillets lydstyrke. 0 = av."
 }

@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Bewegungsdistanz (benutzerdefiniert)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Nur bei Benutzerdefiniert. Stoff, der weiter als so viele Felder von dir entfernt ist, bleibt still. Standard 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Bewegliche Stoffe",
+    "UI_FloppyFabrics_Fabrics_Description": "Entferne das Häkchen, damit eine Stoffart stillsteht wie im Vanilla-Spiel. Alles andere bewegt sich weiter.",
+    "UI_FloppyFabrics_Flags": "Flaggen und Banner",
+    "UI_FloppyFabrics_Hangings": "Krankenhaus- und Bühnenvorhänge",
+    "UI_FloppyFabrics_Hangings_Tooltip": "Auch Altartücher und Waschanlagen-Streifen.",
+    "UI_FloppyFabrics_Nets": "Sport- und Trainingsnetze",
+    "UI_FloppyFabrics_Decorations": "Wimpelketten",
+    "UI_FloppyFabrics_StringLights": "Lichterketten",
+    "UI_FloppyFabrics_Canopies": "Markisen und Vordächer",
+    "UI_FloppyFabrics_Tents": "Zelte und Planenunterstände",
+
     "UI_FloppyFabrics_FeaturesTitle": "Funktionen",
     "UI_FloppyFabrics_Interactions": "Personen und Fahrzeuge schieben Stoff",
     "UI_FloppyFabrics_Interactions_Tooltip": "Spieler, Zombies, Fahrzeuge und Möbel schieben Stoff an und lassen ihn darüber fallen. Aus: nur Wind.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Vorhänge bewegen sich, solange ihr Fenster offen oder zerbrochen ist.",
     "UI_FloppyFabrics_CurtainLight": "Licht an Vorhängen vorbei",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "Tageslicht flackert in den Raum, wenn der Wind einen Vorhang anhebt.",
-    "UI_FloppyFabrics_Decorations": "Wimpelketten und Lichterketten",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Wimpelketten und Lichterketten bewegen sich. Aus: wie im Vanilla-Spiel gezeichnet.",
-    "UI_FloppyFabrics_Canopies": "Markisen, Planen und Vordächer",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Markisen, Planen und Marktstanddächer bewegen sich. Aus: wie im Vanilla-Spiel gezeichnet.",
     "UI_FloppyFabrics_SoundVolume": "Lautstärke der Stoffe",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Flattern, Rascheln und Knallen von Stoff im Wind, passend zur Bewegung jedes einzelnen Stoffs. Skaliert mit der Soundlautstärke des Spiels. 0 = aus."
 }

@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "飘动距离（自定义）",
     "UI_FloppyFabrics_SimDistance_Tooltip": "仅限自定义。距离你超过这么多格的布料保持静止。默认 45。",
 
+    "UI_FloppyFabrics_FabricsTitle": "会飘动的布料",
+    "UI_FloppyFabrics_Fabrics_Description": "取消勾选某类布料，它就会像原版一样保持静止，其余布料照常飘动。",
+    "UI_FloppyFabrics_Flags": "旗帜和横幅",
+    "UI_FloppyFabrics_Hangings": "医院隔帘和舞台幕布",
+    "UI_FloppyFabrics_Hangings_Tooltip": "也包括祭坛布和洗车帘条。",
+    "UI_FloppyFabrics_Nets": "运动和训练用网",
+    "UI_FloppyFabrics_Decorations": "彩旗",
+    "UI_FloppyFabrics_StringLights": "灯串",
+    "UI_FloppyFabrics_Canopies": "遮阳篷和顶棚",
+    "UI_FloppyFabrics_Tents": "帐篷和篷布棚",
+
     "UI_FloppyFabrics_FeaturesTitle": "功能",
     "UI_FloppyFabrics_Interactions": "人和车辆推动布料",
     "UI_FloppyFabrics_Interactions_Tooltip": "玩家、僵尸、车辆和家具会推动布料，布料也会搭落在它们身上。关闭：仅受风影响。",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "窗户打开或破碎时，窗帘会飘动。",
     "UI_FloppyFabrics_CurtainLight": "透过窗帘的光",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "风掀起窗帘时，日光在房间里闪动。",
-    "UI_FloppyFabrics_Decorations": "彩旗和灯串",
-    "UI_FloppyFabrics_Decorations_Tooltip": "彩旗和灯串会飘动。关闭：按原版绘制。",
-    "UI_FloppyFabrics_Canopies": "遮阳篷、篷布和顶棚",
-    "UI_FloppyFabrics_Canopies_Tooltip": "遮阳篷、篷布和集市顶棚会飘动。关闭：按原版绘制。",
     "UI_FloppyFabrics_SoundVolume": "布料音量",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "布料在风中的拍打、沙沙声与啪响，随每块布料自身的摆动而变化。受游戏音效音量影响。0 = 关闭。"
 }

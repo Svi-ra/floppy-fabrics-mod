@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -63,9 +64,35 @@ class SavedOptionsTest {
         assertEquals(16, s.cap);
         assertEquals(6, s.lod);
         assertEquals(25, s.sim);
-        assertFalse(s.canopies);
-        assertTrue(s.decorations);
+        assertEquals(EnumSet.of(Category.AWNINGS, Category.TENTS), s.off, "0.9's shared switch, tents not saved yet");
         assertEquals(0.1, s.volume, 1e-9);
+    }
+
+    /** D123: every kind of fabric has its own switch; a split-off one follows the old shared value until it is saved. */
+    @Test
+    void everyCategoryHasItsOwnSwitch() {
+        for (Category c : Category.values()) {
+            java.util.HashMap<String, String> v = new java.util.HashMap<>();
+            for (Category o : Category.values()) v.put(SavedOptions.optionIds(o)[0], String.valueOf(o != c));
+            assertEquals(EnumSet.of(c), SavedOptions.resolve(v).off);
+        }
+        assertEquals(EnumSet.of(Category.BUNTING, Category.LIGHTS), SavedOptions.resolve(Map.of("decorations", "false")).off);
+        assertEquals(EnumSet.of(Category.BUNTING),
+                SavedOptions.resolve(Map.of("decorations", "false", "stringLights", "true")).off);
+    }
+
+    @Test
+    void switchesMatchTheLuaOptions() throws Exception {
+        Map<String, String> lua = new java.util.HashMap<>();
+        Matcher m = Pattern.compile("\\{ \"(\\w+)\", \"(\\w+)\", \"UI_").matcher(optionsLua());
+        while (m.find()) lua.put(m.group(1), m.group(2));
+        Map<String, String> java = new java.util.HashMap<>();
+        for (Category c : Category.values()) {
+            String[] ids = SavedOptions.optionIds(c);
+            java.put(c.id, ids[0]);
+            if (ids.length > 1) assertTrue(optionsLua().contains(ids[0] + " = \"" + ids[1] + "\""), c + " inherits in Lua too");
+        }
+        assertEquals(java, lua);
     }
 
     @Test
@@ -84,7 +111,7 @@ class SavedOptionsTest {
     @Test
     void missingValuesKeepTheOptionDefaults() throws Exception {
         SavedOptions.Settings s = SavedOptions.resolve(Map.of());
-        assertTrue(s.enabled && s.interactions && s.curtains && s.curtainLight && s.decorations && s.canopies);
+        assertTrue(s.enabled && s.interactions && s.curtainLight && s.off.isEmpty());
         assertEquals(0.0, s.windMin);
         assertEquals(1.0, s.windMax);
         assertEquals(45, s.sim);

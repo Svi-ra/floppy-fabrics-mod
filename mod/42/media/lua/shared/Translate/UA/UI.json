@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Відстань руху (власна)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Лише для режиму Власна. Тканина, далі від вас ніж це число клітинок, лишається нерухомою. Типово 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Які тканини рухаються",
+    "UI_FloppyFabrics_Fabrics_Description": "Зніміть позначку, щоб цей вид тканини залишався нерухомим, як у звичайній грі. Решта рухатиметься далі.",
+    "UI_FloppyFabrics_Flags": "Прапори та банери",
+    "UI_FloppyFabrics_Hangings": "Лікарняні та театральні завіси",
+    "UI_FloppyFabrics_Hangings_Tooltip": "А також вівтарні покрови та смуги на автомийці.",
+    "UI_FloppyFabrics_Nets": "Спортивні та тренувальні сітки",
+    "UI_FloppyFabrics_Decorations": "Прапорці на мотузці",
+    "UI_FloppyFabrics_StringLights": "Гірлянди з лампочками",
+    "UI_FloppyFabrics_Canopies": "Маркізи та навіси",
+    "UI_FloppyFabrics_Tents": "Намети й укриття з брезенту",
+
     "UI_FloppyFabrics_FeaturesTitle": "Функції",
     "UI_FloppyFabrics_Interactions": "Люди й машини штовхають тканину",
     "UI_FloppyFabrics_Interactions_Tooltip": "Гравці, зомбі, машини й меблі штовхають тканину, і вона лягає на них складками. Вимк.: лише вітер.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Штори рухаються, поки їхнє вікно відчинене або розбите.",
     "UI_FloppyFabrics_CurtainLight": "Світло з-за штор",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "Денне світло мерехтить у кімнаті, коли вітер піднімає штору.",
-    "UI_FloppyFabrics_Decorations": "Прапорці та гірлянди",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Прапорці та гірлянди рухаються. Вимк.: малюються як у звичайній грі.",
-    "UI_FloppyFabrics_Canopies": "Маркізи, тенти та навіси",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Маркізи, тенти та ринкові навіси рухаються. Вимк.: малюються як у звичайній грі.",
     "UI_FloppyFabrics_SoundVolume": "Гучність тканини",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Ляскіт, шелест і клацання тканини на вітрі відповідно до руху кожного полотна. Залежить від гучності звуків у грі. 0 = вимк."
 }

@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "動く距離（カスタム）",
     "UI_FloppyFabrics_SimDistance_Tooltip": "カスタム時のみ。自分からこのタイル数より遠い布は静止します。デフォルト 45。",
 
+    "UI_FloppyFabrics_FabricsTitle": "動く布",
+    "UI_FloppyFabrics_Fabrics_Description": "チェックを外した種類の布は、バニラと同じように静止します。その他の布は動き続けます。",
+    "UI_FloppyFabrics_Flags": "旗とバナー",
+    "UI_FloppyFabrics_Hangings": "病院のカーテンと舞台幕",
+    "UI_FloppyFabrics_Hangings_Tooltip": "祭壇布と洗車場のすだれも含みます。",
+    "UI_FloppyFabrics_Nets": "スポーツ用・訓練用ネット",
+    "UI_FloppyFabrics_Decorations": "旗飾り",
+    "UI_FloppyFabrics_StringLights": "ストリングライト",
+    "UI_FloppyFabrics_Canopies": "日よけと天幕",
+    "UI_FloppyFabrics_Tents": "テントとタープシェルター",
+
     "UI_FloppyFabrics_FeaturesTitle": "機能",
     "UI_FloppyFabrics_Interactions": "人や車両が布を押す",
     "UI_FloppyFabrics_Interactions_Tooltip": "プレイヤー、ゾンビ、車両、家具が布を押し、布はそれらに掛かります。オフ：風のみ。",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "窓が開いているか割れている間、カーテンが動きます。",
     "UI_FloppyFabrics_CurtainLight": "カーテン越しの光",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "風がカーテンをめくると、日光が部屋の中でちらつきます。",
-    "UI_FloppyFabrics_Decorations": "旗飾りとストリングライト",
-    "UI_FloppyFabrics_Decorations_Tooltip": "旗飾りとストリングライトが動きます。オフ：バニラと同じように描画されます。",
-    "UI_FloppyFabrics_Canopies": "日よけ、防水シート、天幕",
-    "UI_FloppyFabrics_Canopies_Tooltip": "日よけ、防水シート、市場の天幕が動きます。オフ：バニラと同じように描画されます。",
     "UI_FloppyFabrics_SoundVolume": "布の音量",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "風で布がはためき、こすれ、はじける音。それぞれの布の動きに合わせて変化します。ゲームの効果音量に従います。0 = オフ。"
 }

@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "움직임 거리 (사용자 지정)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "사용자 지정에서만. 당신에게서 이 타일 수보다 먼 천은 멈춰 있습니다. 기본값 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "움직이는 천",
+    "UI_FloppyFabrics_Fabrics_Description": "체크를 해제하면 해당 종류의 천은 기본 게임처럼 가만히 있습니다. 나머지는 계속 움직입니다.",
+    "UI_FloppyFabrics_Flags": "깃발과 현수막",
+    "UI_FloppyFabrics_Hangings": "병원 커튼과 무대 막",
+    "UI_FloppyFabrics_Hangings_Tooltip": "제단보와 세차장 가림막도 포함됩니다.",
+    "UI_FloppyFabrics_Nets": "스포츠 및 훈련용 그물",
+    "UI_FloppyFabrics_Decorations": "깃발 장식",
+    "UI_FloppyFabrics_StringLights": "줄 조명",
+    "UI_FloppyFabrics_Canopies": "차양과 캐노피",
+    "UI_FloppyFabrics_Tents": "텐트와 방수포 쉼터",
+
     "UI_FloppyFabrics_FeaturesTitle": "기능",
     "UI_FloppyFabrics_Interactions": "사람과 차량이 천을 밀기",
     "UI_FloppyFabrics_Interactions_Tooltip": "플레이어, 좀비, 차량, 가구가 천을 밀고, 천은 그 위로 늘어집니다. 끄기: 바람만.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "창문이 열려 있거나 깨져 있는 동안 커튼이 움직입니다.",
     "UI_FloppyFabrics_CurtainLight": "커튼 사이로 드는 빛",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "바람이 커튼을 들어 올리면 햇빛이 방 안에서 일렁입니다.",
-    "UI_FloppyFabrics_Decorations": "깃발 장식과 줄 조명",
-    "UI_FloppyFabrics_Decorations_Tooltip": "깃발 장식과 줄 조명이 움직입니다. 끄기: 기본 게임처럼 그려집니다.",
-    "UI_FloppyFabrics_Canopies": "차양, 방수포, 천막",
-    "UI_FloppyFabrics_Canopies_Tooltip": "차양, 방수포, 시장 천막이 움직입니다. 끄기: 기본 게임처럼 그려집니다.",
     "UI_FloppyFabrics_SoundVolume": "천 소리 음량",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "바람에 천이 펄럭이고 바스락거리고 탁 튀는 소리로, 각 천의 움직임을 따라갑니다. 게임의 효과음 음량을 따릅니다. 0 = 끔."
 }

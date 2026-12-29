@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Zasięg ruchu (własne)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Tylko z Własne. Tkanina dalej niż tyle pól od ciebie pozostaje nieruchoma. Domyślnie 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Ruchome tkaniny",
+    "UI_FloppyFabrics_Fabrics_Description": "Odznacz rodzaj tkaniny, aby pozostał nieruchomy jak w podstawowej grze. Cała reszta nadal się porusza.",
+    "UI_FloppyFabrics_Flags": "Flagi i transparenty",
+    "UI_FloppyFabrics_Hangings": "Zasłony szpitalne i kurtyny sceniczne",
+    "UI_FloppyFabrics_Hangings_Tooltip": "Także obrusy ołtarzowe i paski w myjni.",
+    "UI_FloppyFabrics_Nets": "Siatki sportowe i treningowe",
+    "UI_FloppyFabrics_Decorations": "Girlandy chorągiewek",
+    "UI_FloppyFabrics_StringLights": "Girlandy lampek",
+    "UI_FloppyFabrics_Canopies": "Markizy i daszki",
+    "UI_FloppyFabrics_Tents": "Namioty i schronienia z plandeki",
+
     "UI_FloppyFabrics_FeaturesTitle": "Funkcje",
     "UI_FloppyFabrics_Interactions": "Ludzie i pojazdy popychają tkaninę",
     "UI_FloppyFabrics_Interactions_Tooltip": "Gracze, zombie, pojazdy i meble popychają tkaninę, a ona się na nich układa. Wył.: tylko wiatr.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Zasłony poruszają się, gdy ich okno jest otwarte lub wybite.",
     "UI_FloppyFabrics_CurtainLight": "Światło zza zasłon",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "Światło dzienne migocze w pokoju, gdy wiatr unosi zasłonę.",
-    "UI_FloppyFabrics_Decorations": "Girlandy chorągiewek i lampek",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Girlandy chorągiewek i lampek poruszają się. Wył.: rysowane jak w podstawowej grze.",
-    "UI_FloppyFabrics_Canopies": "Markizy, plandeki i daszki",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Markizy, plandeki i daszki straganów poruszają się. Wył.: rysowane jak w podstawowej grze.",
     "UI_FloppyFabrics_SoundVolume": "Głośność tkanin",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Łopotanie, szelest i trzaskanie tkanin na wietrze, zgodnie z ruchem każdej tkaniny. Skalowane głośnością dźwięków w grze. 0 = wyłączone."
 }

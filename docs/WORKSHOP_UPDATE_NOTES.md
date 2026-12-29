@@ -10,7 +10,10 @@ lives in `CHANGELOG.md` and `DECISIONS.md`.
 
 ## Pending (next upload)
 
-(nothing yet)
+- **Choose which fabrics move:** Options > Mods > Floppy Fabrics now has a separate switch for flags and banners, window
+  curtains, hospital and stage curtains, awnings, tents, bunting, string lights, and nets. Anything you switch off stays
+  still, exactly as in the original game, and everything else keeps moving. Requested by Rossinauta (Rossilandia).
+- Settings you already saved are kept: if bunting and string lights, or awnings and tents, were off, both stay off.
 
 ## Published
 

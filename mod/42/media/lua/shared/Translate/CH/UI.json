@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "飄動距離（自訂）",
     "UI_FloppyFabrics_SimDistance_Tooltip": "僅限自訂。距離你超過這麼多格的布料保持靜止。預設 45。",
 
+    "UI_FloppyFabrics_FabricsTitle": "會飄動的布料",
+    "UI_FloppyFabrics_Fabrics_Description": "取消勾選某類布料，它就會像原版一樣保持靜止，其餘布料照常飄動。",
+    "UI_FloppyFabrics_Flags": "旗幟與橫幅",
+    "UI_FloppyFabrics_Hangings": "醫院隔簾與舞台布幕",
+    "UI_FloppyFabrics_Hangings_Tooltip": "也包括祭壇布和洗車簾條。",
+    "UI_FloppyFabrics_Nets": "運動與訓練用網",
+    "UI_FloppyFabrics_Decorations": "彩旗",
+    "UI_FloppyFabrics_StringLights": "燈串",
+    "UI_FloppyFabrics_Canopies": "遮陽篷與頂棚",
+    "UI_FloppyFabrics_Tents": "帳篷與帆布棚",
+
     "UI_FloppyFabrics_FeaturesTitle": "功能",
     "UI_FloppyFabrics_Interactions": "人和車輛推動布料",
     "UI_FloppyFabrics_Interactions_Tooltip": "玩家、殭屍、車輛和家具會推動布料，布料也會垂落在它們身上。關閉：僅受風影響。",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "窗戶打開或破碎時，窗簾會飄動。",
     "UI_FloppyFabrics_CurtainLight": "透過窗簾的光",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "風掀起窗簾時，日光在房間裡閃動。",
-    "UI_FloppyFabrics_Decorations": "彩旗和燈串",
-    "UI_FloppyFabrics_Decorations_Tooltip": "彩旗和燈串會飄動。關閉：按原版繪製。",
-    "UI_FloppyFabrics_Canopies": "遮陽篷、帆布和頂棚",
-    "UI_FloppyFabrics_Canopies_Tooltip": "遮陽篷、帆布和市集頂棚會飄動。關閉：按原版繪製。",
     "UI_FloppyFabrics_SoundVolume": "布料音量",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "布料在風中的拍打、沙沙聲與啪響，隨每塊布料自身的擺動而變化。受遊戲音效音量影響。0 = 關閉。"
 }

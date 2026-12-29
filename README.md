@@ -252,7 +252,8 @@ enabled) makes that flag draw as vanilla.
 | `FloppyFabrics_curtainExposure(x)` | Fraction of the outside wind reaching a curtain through a fully open window (default 0.5) |
 | `FloppyFabrics_curtainLight(bool)` | Daylight flickers into the room past a closed curtain the wind lifts (default on) |
 | `FloppyFabrics_curtainLightGain(x)` | Share of an open curtain's daylight that a fully lifted one lets in, 0 to 1 (default 0.9) |
-| `FloppyFabrics_decorations(bool)` | Strings (bunting, string lights) and canopies move (default on); off draws them as vanilla |
+| `FloppyFabrics_category(id, bool)` | One kind of fabric moves (default on); off = its tiles are vanilla's again. Ids: `flags`, `curtains`, `hangings`, `nets`, `bunting`, `lights`, `awnings`, `tents` |
+| `FloppyFabrics_decorations(bool)` / `FloppyFabrics_canopies(bool)` | Bunting and string lights together / awnings and tents together (kept for mods that call them) |
 | `FloppyFabrics_setDetail(x)` | Simulation detail 0.5–4× (also Options > Mods > Floppy Fabrics); every simulation restarts from rest at the new resolution |
 
 Lua needs the parentheses: `FloppyFabrics_status()`, not `FloppyFabrics_status`.

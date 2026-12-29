@@ -58,6 +58,8 @@ public final class FlagDef {
 
     public final String sprite;
     public final Kind kind;
+    /** Which switch of the mod options this cloth belongs to (D123). */
+    public final Category category;
     /** A window curtain (generated from the sprite, {@link Curtains}): wall cloth gated by its window's state. */
     public final boolean curtain;
     /**
@@ -173,6 +175,7 @@ public final class FlagDef {
     public final String source;
 
     private FlagDef(Builder b) {
+        category = b.category != null ? b.category : Category.of(b);
         sprite = b.sprite; kind = b.kind; curtain = b.curtain; cover = b.cover; profile = b.profile; profileFar = b.profileFar; exposure = b.exposure; timeScale = b.timeScale;
         facing = b.facing; clothX = b.clothX; clothY = b.clothY; clothW = b.clothW; clothH = b.clothH; inset = b.inset;
         meshCols = b.meshCols; meshRows = b.meshRows;
@@ -259,6 +262,7 @@ public final class FlagDef {
     static Builder copyOf(FlagDef d) {
         Builder b = new Builder();
         b.sprite = d.sprite; b.source = d.source; b.canvasTexture = d.canvasTexture;
+        b.category = d.category; // a synthesized piece has no run id to derive it from
         b.kind = d.kind; b.curtain = d.curtain; b.cover = d.cover; b.profile = d.profile; b.profileFar = d.profileFar;
         b.exposure = d.exposure; b.timeScale = d.timeScale; b.facing = d.facing;
         b.clothX = d.clothX; b.clothY = d.clothY; b.clothW = d.clothW; b.clothH = d.clothH; b.inset = d.inset;
@@ -281,6 +285,8 @@ public final class FlagDef {
     static final class Builder {
         String sprite, source, canvasTexture;
         Kind kind = Kind.WALL;
+        /** Null = derived from the other fields ({@link Category#of}). */
+        Category category;
         boolean curtain, cover;
         ClothProfile profile, profileFar;
         float exposure = 1f, timeScale = 1f;

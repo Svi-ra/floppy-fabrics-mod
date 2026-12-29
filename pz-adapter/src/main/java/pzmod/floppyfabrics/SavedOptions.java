@@ -3,9 +3,11 @@ package pzmod.floppyfabrics;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -39,7 +41,9 @@ final class SavedOptions {
         boolean enabled = true;
         double windMin = 0, windMax = 1;
         double detail = 1, cap = 64, lod = 12, sim = 45;
-        boolean interactions = true, curtains = true, curtainLight = true, decorations = true, canopies = true;
+        boolean interactions = true, curtainLight = true;
+        /** The categories that are switched off (D123). */
+        final Set<Category> off = EnumSet.noneOf(Category.class);
         double volume = 0.4;
     }
 
@@ -130,12 +134,32 @@ final class SavedOptions {
             s.lod = s.sim * 12 / 45; // as FloppyFabricsOptions.applyQuality
         }
         s.interactions = bool(v, "interactions", true);
-        s.curtains = bool(v, "curtains", true);
         s.curtainLight = bool(v, "curtainLight", true);
-        s.decorations = bool(v, "decorations", true);
-        s.canopies = bool(v, "canopies", true);
+        for (Category c : Category.values()) {
+            String[] ids = optionIds(c);
+            // a switch split off a shared one takes the shared one's saved value until the player saves it itself
+            if (!bool(v, ids[0], ids.length < 2 || bool(v, ids[1], true))) s.off.add(c);
+        }
         s.volume = number(v, "soundVolume", s.volume);
         return s;
+    }
+
+    /**
+     * The option id of a category's switch, then the older option it was split from, if any. {@code decorations} and
+     * {@code canopies} were one switch for two kinds each in 0.8 and 0.9; their ids stay with the kind named first in
+     * their label. Must match FloppyFabricsOptions.lua.
+     */
+    static String[] optionIds(Category c) {
+        return switch (c) {
+            case FLAGS -> new String[]{"flags"};
+            case CURTAINS -> new String[]{"curtains"};
+            case HANGINGS -> new String[]{"hangings"};
+            case NETS -> new String[]{"nets"};
+            case BUNTING -> new String[]{"decorations"};
+            case LIGHTS -> new String[]{"stringLights", "decorations"};
+            case AWNINGS -> new String[]{"canopies"};
+            case TENTS -> new String[]{"tents", "canopies"};
+        };
     }
 
     private static void apply(Settings s) {
@@ -146,10 +170,8 @@ final class SavedOptions {
         LuaApi.lodDistance(s.lod);
         LuaApi.simDistance(s.sim);
         LuaApi.interactions(s.interactions);
-        LuaApi.curtains(s.curtains);
         LuaApi.curtainLight(s.curtainLight);
-        LuaApi.decorations(s.decorations);
-        LuaApi.canopies(s.canopies);
+        for (Category c : Category.values()) LuaApi.setCategory(c, !s.off.contains(c));
         LuaApi.soundVolume(s.volume);
     }
 

@@ -275,7 +275,7 @@ final class Interactions {
                         IsoObject o = objects.get(i);
                         if (o == null || o == flag || o instanceof IsoWorldInventoryObject) continue;
                         IsoSprite s = o.getSprite();
-                        if (s == null || FlagRegistry.forSprite(s) != null) continue; // other flags are cloth, not walls
+                        if (s == null || FlagRegistry.definedFor(s) != null) continue; // other flags are cloth, not walls
                         float[] b = Scenery.boxes(s);
                         if (b == Scenery.NONE) continue;
                         float lift = z * Projection.LEVEL_M + o.getRenderYOffset() * 2f / Projection.PX_PER_M_Z_2X - inst.oz;

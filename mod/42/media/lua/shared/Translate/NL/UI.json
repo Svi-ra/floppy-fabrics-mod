@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Bewegingsafstand (aangepast)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Alleen bij Aangepast. Stof die verder dan zoveel tegels van je af is, blijft stil. Standaard 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Stoffen die bewegen",
+    "UI_FloppyFabrics_Fabrics_Description": "Haal het vinkje weg om een soort stof stil te houden, zoals in het basisspel. Al het andere blijft bewegen.",
+    "UI_FloppyFabrics_Flags": "Vlaggen en spandoeken",
+    "UI_FloppyFabrics_Hangings": "Ziekenhuis- en toneelgordijnen",
+    "UI_FloppyFabrics_Hangings_Tooltip": "Ook altaarkleden en wasstraatstroken.",
+    "UI_FloppyFabrics_Nets": "Sport- en trainingsnetten",
+    "UI_FloppyFabrics_Decorations": "Vlaggenlijnen",
+    "UI_FloppyFabrics_StringLights": "Lichtsnoeren",
+    "UI_FloppyFabrics_Canopies": "Luifels en overkappingen",
+    "UI_FloppyFabrics_Tents": "Tenten en schuilplaatsen van zeil",
+
     "UI_FloppyFabrics_FeaturesTitle": "Functies",
     "UI_FloppyFabrics_Interactions": "Mensen en voertuigen duwen stof",
     "UI_FloppyFabrics_Interactions_Tooltip": "Spelers, zombies, voertuigen en meubels duwen tegen stof en de stof drapeert zich eroverheen. Uit: alleen wind.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Gordijnen bewegen zolang hun raam open of kapot is.",
     "UI_FloppyFabrics_CurtainLight": "Licht langs gordijnen",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "Daglicht flakkert de kamer in wanneer de wind een gordijn optilt.",
-    "UI_FloppyFabrics_Decorations": "Vlaggenlijnen en lichtsnoeren",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Vlaggenlijnen en lichtsnoeren bewegen. Uit: getekend zoals in het basisspel.",
-    "UI_FloppyFabrics_Canopies": "Luifels, zeilen en overkappingen",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Luifels, zeilen en marktkramen bewegen. Uit: getekend zoals in het basisspel.",
     "UI_FloppyFabrics_SoundVolume": "Volume van stoffen",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Wapperen, ritselen en klappen van stof in de wind, volgens de beweging van elk stuk stof. Schaalt mee met het geluidsvolume van het spel. 0 = uit."
 }

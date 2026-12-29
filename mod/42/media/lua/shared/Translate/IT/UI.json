@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Distanza di movimento (personalizzato)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Solo con Personalizzato. Il tessuto oltre questo numero di caselle da te resta fermo. Predefinito 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Tessuti che si muovono",
+    "UI_FloppyFabrics_Fabrics_Description": "Togli la spunta a un tipo di tessuto per tenerlo fermo, come nel gioco base. Tutto il resto continua a muoversi.",
+    "UI_FloppyFabrics_Flags": "Bandiere e striscioni",
+    "UI_FloppyFabrics_Hangings": "Tende da ospedale e da palcoscenico",
+    "UI_FloppyFabrics_Hangings_Tooltip": "Anche le tovaglie d'altare e le strisce dell'autolavaggio.",
+    "UI_FloppyFabrics_Nets": "Reti sportive e da addestramento",
+    "UI_FloppyFabrics_Decorations": "Festoni di bandierine",
+    "UI_FloppyFabrics_StringLights": "Catene di luci",
+    "UI_FloppyFabrics_Canopies": "Tende da sole e tettoie",
+    "UI_FloppyFabrics_Tents": "Tende da campeggio e ripari di telo",
+
     "UI_FloppyFabrics_FeaturesTitle": "Funzionalità",
     "UI_FloppyFabrics_Interactions": "Persone e veicoli spingono il tessuto",
     "UI_FloppyFabrics_Interactions_Tooltip": "Giocatori, zombi, veicoli e mobili spingono il tessuto, che vi si adagia sopra. Disattivato: solo vento.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Le tende si muovono finché la loro finestra è aperta o rotta.",
     "UI_FloppyFabrics_CurtainLight": "Luce oltre le tende",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "La luce del giorno tremola nella stanza quando il vento solleva una tenda.",
-    "UI_FloppyFabrics_Decorations": "Festoni e catene di luci",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Festoni e catene di luci si muovono. Disattivato: disegnati come nel gioco base.",
-    "UI_FloppyFabrics_Canopies": "Tende, teloni e tettoie",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Tende da sole, teloni e tettoie dei mercati si muovono. Disattivato: disegnati come nel gioco base.",
     "UI_FloppyFabrics_SoundVolume": "Volume dei tessuti",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Sbattere, fruscio e schiocchi dei tessuti al vento, secondo il movimento di ciascun tessuto. Scalato dal volume dei suoni del gioco. 0 = disattivato."
 }

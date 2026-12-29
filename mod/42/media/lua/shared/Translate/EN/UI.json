@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Movement distance (custom)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Only with Custom. Fabric farther than this many tiles from you holds still. Default 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Fabrics that move",
+    "UI_FloppyFabrics_Fabrics_Description": "Untick a kind of fabric to keep it still, exactly as in the original game. Everything else keeps moving.",
+    "UI_FloppyFabrics_Flags": "Flags and banners",
+    "UI_FloppyFabrics_Hangings": "Hospital and stage curtains",
+    "UI_FloppyFabrics_Hangings_Tooltip": "Also altar cloths and car-wash strips.",
+    "UI_FloppyFabrics_Nets": "Sports and training nets",
+    "UI_FloppyFabrics_Decorations": "Bunting",
+    "UI_FloppyFabrics_StringLights": "String lights",
+    "UI_FloppyFabrics_Canopies": "Awnings and canopies",
+    "UI_FloppyFabrics_Tents": "Tents and tarp shelters",
+
     "UI_FloppyFabrics_FeaturesTitle": "Features",
     "UI_FloppyFabrics_Interactions": "People and vehicles push fabric",
     "UI_FloppyFabrics_Interactions_Tooltip": "Players, zombies, vehicles and furniture push and drape cloth. Off: wind only.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Curtains move while their window is open or broken.",
     "UI_FloppyFabrics_CurtainLight": "Light past curtains",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "Daylight flickers into the room when the wind lifts a curtain.",
-    "UI_FloppyFabrics_Decorations": "Bunting and string lights",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Bunting and string lights move. Off: drawn as in vanilla.",
-    "UI_FloppyFabrics_Canopies": "Awnings, tarps and canopies",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Awnings, tarps and market canopies move. Off: drawn as in vanilla.",
     "UI_FloppyFabrics_SoundVolume": "Fabric sound volume",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Cloth flapping, rustling and snapping in the wind, following each cloth's own motion. Scaled by the game's sound volume. 0 = off."
 }

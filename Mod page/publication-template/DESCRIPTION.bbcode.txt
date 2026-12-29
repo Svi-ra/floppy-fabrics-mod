@@ -37,7 +37,7 @@ Every supported tile, with a preview picture, is listed in the [url=https://gith
 [/list]
 
 [h1]Settings[/h1]
-[b]Options > Mods > Floppy Fabrics[/b]: an Enable switch; Wind (Vanilla, Calm, Breezy, Windy or Custom, felt only by fabric); Quality (Low to Ultra, or Custom); fabric sound volume; switches for interactions, curtains, curtain light, bunting and string lights, and awnings and canopies (each on its own).
+[b]Options > Mods > Floppy Fabrics[/b]: an Enable switch; Wind (Vanilla, Calm, Breezy, Windy or Custom, felt only by fabric); Quality (Low to Ultra, or Custom); fabric sound volume; switches for interactions and curtain light; and a separate switch for every kind of fabric: flags and banners, window curtains, hospital and stage curtains, awnings, tents, bunting, string lights, nets. Whatever you switch off stays still, as in the original game.
 
 [h1]Performance[/h1]
 [list]

@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Distância de movimento (personalizado)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Apenas com Personalizado. O tecido a mais deste número de casas de ti fica parado. Predefinição 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Tecidos que se mexem",
+    "UI_FloppyFabrics_Fabrics_Description": "Desmarque um tipo de tecido para o deixar parado, como no jogo base. Tudo o resto continua a mexer-se.",
+    "UI_FloppyFabrics_Flags": "Bandeiras e faixas",
+    "UI_FloppyFabrics_Hangings": "Cortinas de hospital e de palco",
+    "UI_FloppyFabrics_Hangings_Tooltip": "Também toalhas de altar e tiras de lavagem de carros.",
+    "UI_FloppyFabrics_Nets": "Redes desportivas e de treino",
+    "UI_FloppyFabrics_Decorations": "Bandeirolas",
+    "UI_FloppyFabrics_StringLights": "Cordões de luzes",
+    "UI_FloppyFabrics_Canopies": "Toldos e coberturas",
+    "UI_FloppyFabrics_Tents": "Tendas e abrigos de lona",
+
     "UI_FloppyFabrics_FeaturesTitle": "Funcionalidades",
     "UI_FloppyFabrics_Interactions": "Pessoas e veículos empurram o tecido",
     "UI_FloppyFabrics_Interactions_Tooltip": "Jogadores, zombies, veículos e móveis empurram o tecido, que cai sobre eles. Desligado: só vento.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "As cortinas movem-se enquanto a janela estiver aberta ou partida.",
     "UI_FloppyFabrics_CurtainLight": "Luz através das cortinas",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "A luz do dia tremeluz na divisão quando o vento levanta uma cortina.",
-    "UI_FloppyFabrics_Decorations": "Bandeirolas e cordões de luzes",
-    "UI_FloppyFabrics_Decorations_Tooltip": "As bandeirolas e os cordões de luzes mexem-se. Desligado: desenhados como no jogo base.",
-    "UI_FloppyFabrics_Canopies": "Toldos, lonas e coberturas",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Os toldos, as lonas e as bancas de mercado mexem-se. Desligado: desenhados como no jogo base.",
     "UI_FloppyFabrics_SoundVolume": "Volume dos tecidos",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Tecidos a esvoaçar, a roçar e a estalar ao vento, seguindo o movimento de cada tecido. Ajustado pelo volume do som do jogo. 0 = desligado."
 }

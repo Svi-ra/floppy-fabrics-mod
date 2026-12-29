@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Дальность движения (своё)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Только для режима Своё. Ткань дальше этого числа клеток от вас остаётся неподвижной. По умолчанию 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Какие ткани двигаются",
+    "UI_FloppyFabrics_Fabrics_Description": "Снимите галочку, чтобы этот вид ткани оставался неподвижным, как в обычной игре. Остальные продолжат двигаться.",
+    "UI_FloppyFabrics_Flags": "Флаги и баннеры",
+    "UI_FloppyFabrics_Hangings": "Больничные и театральные занавесы",
+    "UI_FloppyFabrics_Hangings_Tooltip": "А также алтарные покровы и полосы на автомойке.",
+    "UI_FloppyFabrics_Nets": "Спортивные и тренировочные сетки",
+    "UI_FloppyFabrics_Decorations": "Флажки на верёвке",
+    "UI_FloppyFabrics_StringLights": "Гирлянды с лампочками",
+    "UI_FloppyFabrics_Canopies": "Маркизы и навесы",
+    "UI_FloppyFabrics_Tents": "Палатки и укрытия из брезента",
+
     "UI_FloppyFabrics_FeaturesTitle": "Функции",
     "UI_FloppyFabrics_Interactions": "Люди и машины толкают ткань",
     "UI_FloppyFabrics_Interactions_Tooltip": "Игроки, зомби, машины и мебель толкают ткань, и она ложится на них складками. Выкл.: только ветер.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Шторы двигаются, пока их окно открыто или разбито.",
     "UI_FloppyFabrics_CurtainLight": "Свет из-за штор",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "Дневной свет мерцает в комнате, когда ветер приподнимает штору.",
-    "UI_FloppyFabrics_Decorations": "Флажки и гирлянды",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Флажки и гирлянды двигаются. Выкл.: рисуются как в обычной игре.",
-    "UI_FloppyFabrics_Canopies": "Маркизы, тенты и навесы",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Маркизы, тенты и рыночные навесы двигаются. Выкл.: рисуются как в обычной игре.",
     "UI_FloppyFabrics_SoundVolume": "Громкость ткани",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Хлопанье, шелест и щелчки ткани на ветру по движению каждого полотна. Зависит от громкости звуков в игре. 0 = выкл."
 }

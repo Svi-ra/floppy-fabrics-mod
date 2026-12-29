@@ -30,8 +30,9 @@ import zombie.iso.weather.ClimateManager;
  *   FloppyFabrics_curtainExposure(x)  -> fraction of the outside wind reaching a curtain through a fully open window (default 0.5)
  *   FloppyFabrics_curtainLight(bool)  -> daylight flickers in past a closed curtain the wind lifts (default on)
  *   FloppyFabrics_curtainLightGain(x) -> share of daylight a fully lifted curtain lets in, 0..1 (default 0.9)
- *   FloppyFabrics_decorations(bool)   -> bunting and string lights move (default on)
- *   FloppyFabrics_canopies(bool)      -> awnings, tarps and market canopies move (default on)
+ *   FloppyFabrics_category(id, bool)  -> one kind of fabric moves: flags, curtains, hangings, nets, bunting, lights, awnings, tents
+ *   FloppyFabrics_decorations(bool)   -> bunting and lights together (kept for other mods)
+ *   FloppyFabrics_canopies(bool)      -> awnings and tents together (kept for other mods)
  *   FloppyFabrics_setDetail(x)        -> simulation detail 0.5..4 (x the shipped resolution; mod options set it too)
  *   FloppyFabrics_simDistance(tiles)  -> cloths farther than this are drawn still (default 45; mod options set it too)
  *   FloppyFabrics_windBand(min, max)  -> wind floor and ceiling, game wind power 0..1 (x120 km/h); 0, 1 = vanilla
@@ -65,7 +66,7 @@ public final class LuaApi {
                 + " curtains=" + FloppyFabrics.curtains + "@" + FloppyFabrics.curtainExposure
                 + " curtainLight=" + FloppyFabrics.curtainLight + "@" + FloppyFabrics.curtainLightGain
                 + " detail=" + Detail.factor() + "x"
-                + " decorations=" + FloppyFabrics.decorations + " canopies=" + FloppyFabrics.canopies
+                + " off=" + FloppyFabrics.offList()
                 + String.format(java.util.Locale.ROOT, " windBand=%.2f..%.2f simDist=%.0f", WindProvider.bandMin,
                         WindProvider.bandMax, FloppyFabrics.simDistance)
                 + String.format(java.util.Locale.ROOT, "{drawn=%d awake=%d stepped=%d bodies=%d}", Decorations.lastDrawn,
@@ -124,19 +125,39 @@ public final class LuaApi {
         return statusLine();
     }
 
-    /** Strings (bunting, string lights) move (default on). Off: drawn as vanilla. Canopies have their own switch. */
-    @LuaMethod(name = "FloppyFabrics_decorations", global = true)
-    public static String decorations(boolean on) {
-        FloppyFabrics.decorations = on;
-        if (!on) Decorations.clearLines();
+    /**
+     * One category of fabric ({@link Category}) moves (default on). Off: its tiles are vanilla's again at once, picture,
+     * layer and cost, and make no sound (D123). Ids: flags, curtains, hangings, nets, bunting, lights, awnings, tents.
+     */
+    @LuaMethod(name = "FloppyFabrics_category", global = true)
+    public static String category(String id, boolean on) {
+        Category c = Category.byId(id);
+        if (c == null) return "FloppyFabrics: unknown category '" + id + "'";
+        setCategory(c, on);
         return statusLine();
     }
 
-    /** Awnings, tarps and market canopies move (default on). Off: drawn as vanilla (FF-11). */
+    static void setCategory(Category c, boolean on) {
+        if (!FloppyFabrics.setOn(c, on)) return;
+        FloppyFabrics.invalidateReclassified(); // re-baked in the layer the new setting asks for
+        if (c == Category.CURTAINS) return;
+        if (!on) Decorations.clear(c);
+        LayerGuard.categoriesChanged();
+    }
+
+    /** Bunting and string lights together: the switch of 0.8 and 0.9, kept for mods that call it. */
+    @LuaMethod(name = "FloppyFabrics_decorations", global = true)
+    public static String decorations(boolean on) {
+        setCategory(Category.BUNTING, on);
+        setCategory(Category.LIGHTS, on);
+        return statusLine();
+    }
+
+    /** Awnings and tents together: the switch of 0.8 and 0.9 (FF-11), kept for mods that call it. */
     @LuaMethod(name = "FloppyFabrics_canopies", global = true)
     public static String canopies(boolean on) {
-        FloppyFabrics.canopies = on;
-        if (!on) Decorations.clearCanopies();
+        setCategory(Category.AWNINGS, on);
+        setCategory(Category.TENTS, on);
         return statusLine();
     }
 
@@ -163,9 +184,7 @@ public final class LuaApi {
      */
     @LuaMethod(name = "FloppyFabrics_curtains", global = true)
     public static String curtains(boolean on) {
-        boolean was = FloppyFabrics.curtains;
-        FloppyFabrics.curtains = on;
-        if (was != on) FloppyFabrics.invalidateReclassified();
+        setCategory(Category.CURTAINS, on);
         return statusLine();
     }
 

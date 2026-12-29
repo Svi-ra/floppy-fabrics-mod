@@ -34,8 +34,17 @@ public final class FlagRegistry {
 
     private FlagRegistry() {}
 
-    /** The flag definition for a sprite, or null. */
+    /**
+     * The definition to simulate and draw a sprite with, or null: not a cloth, or its category is switched off (D123).
+     * Window curtains are returned even when off: their hooks check the switch and still hand the curtain back to vanilla.
+     */
     public static FlagDef forSprite(IsoSprite sprite) {
+        FlagDef def = definedFor(sprite);
+        return def == null || def.curtain || FloppyFabrics.isOn(def.category) ? def : null;
+    }
+
+    /** The definition of a sprite whether or not its category is on, or null if it is not a cloth. */
+    static FlagDef definedFor(IsoSprite sprite) {
         if (sprite == null) return null;
         Object hit = bySprite.get(sprite);
         if (hit == null) {
@@ -164,14 +173,18 @@ public final class FlagRegistry {
     /**
      * Names of every sprite that is always drawn in the per-frame layer (D107): every loaded definition and its "_on_"
      * overlay. Curtains are not listed: they are generated per sprite and move to that layer only while their window is
-     * open, which needs the per-object decision of {@link Hooks#onCalculateLayer}.
+     * open, which needs the per-object decision of {@link Hooks#onCalculateLayer}. Categories that are off are left out.
      */
     static List<String> perFrameSpriteNames() {
         ensureLoaded();
         List<String> out = new ArrayList<>(byName.size() + onAliases.size());
-        for (FlagDef def : byName.values()) if (!def.curtain) out.add(def.sprite);
-        for (Map.Entry<String, FlagDef> e : onAliases.entrySet()) if (!e.getValue().curtain) out.add(e.getKey());
+        for (FlagDef def : byName.values()) if (perFrame(def)) out.add(def.sprite);
+        for (Map.Entry<String, FlagDef> e : onAliases.entrySet()) if (perFrame(e.getValue())) out.add(e.getKey());
         return out;
+    }
+
+    private static boolean perFrame(FlagDef def) {
+        return !def.curtain && FloppyFabrics.isOn(def.category);
     }
 
     /** True if {@code def} is still in use (not replaced by a later load); curtain definitions are generated, always current. */

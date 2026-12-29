@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Distanța de mișcare (personalizat)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Doar cu Personalizat. Materialul aflat la mai mult de atâtea pătrățele de tine stă nemișcat. Implicit 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Țesături care se mișcă",
+    "UI_FloppyFabrics_Fabrics_Description": "Debifează un tip de țesătură pentru a rămâne nemișcat, ca în jocul de bază. Restul se mișcă în continuare.",
+    "UI_FloppyFabrics_Flags": "Steaguri și bannere",
+    "UI_FloppyFabrics_Hangings": "Perdele de spital și cortine de scenă",
+    "UI_FloppyFabrics_Hangings_Tooltip": "De asemenea, fețe de altar și fâșii de spălătorie auto.",
+    "UI_FloppyFabrics_Nets": "Plase sportive și de antrenament",
+    "UI_FloppyFabrics_Decorations": "Ghirlande de stegulețe",
+    "UI_FloppyFabrics_StringLights": "Ghirlande de lumini",
+    "UI_FloppyFabrics_Canopies": "Copertine și acoperișuri",
+    "UI_FloppyFabrics_Tents": "Corturi și adăposturi din prelată",
+
     "UI_FloppyFabrics_FeaturesTitle": "Funcții",
     "UI_FloppyFabrics_Interactions": "Oamenii și vehiculele împing materialul",
     "UI_FloppyFabrics_Interactions_Tooltip": "Jucătorii, zombii, vehiculele și mobila împing materialul, care se drapează peste ele. Oprit: doar vânt.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Perdelele se mișcă cât timp fereastra lor este deschisă sau spartă.",
     "UI_FloppyFabrics_CurtainLight": "Lumină pe lângă perdele",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "Lumina zilei pâlpâie în cameră când vântul ridică o perdea.",
-    "UI_FloppyFabrics_Decorations": "Ghirlande de stegulețe și de lumini",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Ghirlandele de stegulețe și de lumini se mișcă. Oprit: desenate ca în jocul de bază.",
-    "UI_FloppyFabrics_Canopies": "Copertine, prelate și acoperișuri",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Copertinele, prelatele și tarabele din piață se mișcă. Oprit: desenate ca în jocul de bază.",
     "UI_FloppyFabrics_SoundVolume": "Volumul țesăturilor",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Fluturatul, foșnetul și pocnetul țesăturilor în vânt, după mișcarea fiecărei țesături. Scalat de volumul sunetului din joc. 0 = oprit."
 }

@@ -110,6 +110,15 @@ final class LayerGuard {
         LayerRoute.invalidateLoadedChunks();
     }
 
+    /**
+     * A category was switched on or off (D123): sprites switched off go back to vanilla's cached layer now, sprites
+     * switched on are marked at the next {@link #tick}.
+     */
+    static void categoriesChanged() {
+        if (LayerRoute.releaseSwitchedOff() > 0) LayerRoute.invalidateLoadedChunks();
+        sinceRecheck = RECHECK_FRAMES;
+    }
+
     /** @return null on success, else why it could not be done */
     static String retransform(Class<?> target) {
         Instrumentation inst = findInstrumentation();

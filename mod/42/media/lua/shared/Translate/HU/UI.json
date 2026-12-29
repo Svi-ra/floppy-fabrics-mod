@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Mozgási távolság (egyéni)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Csak Egyéni módban. A tőled ennyi mezőnél messzebb lévő anyag mozdulatlan marad. Alapértelmezett 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Mozgó anyagok",
+    "UI_FloppyFabrics_Fabrics_Description": "Vedd ki a pipát, és az adott anyag mozdulatlan marad, mint az alapjátékban. Minden más tovább mozog.",
+    "UI_FloppyFabrics_Flags": "Zászlók és transzparensek",
+    "UI_FloppyFabrics_Hangings": "Kórházi és színpadi függönyök",
+    "UI_FloppyFabrics_Hangings_Tooltip": "Az oltárterítők és az autómosó szalagjai is.",
+    "UI_FloppyFabrics_Nets": "Sport- és edzőhálók",
+    "UI_FloppyFabrics_Decorations": "Zászlófüzérek",
+    "UI_FloppyFabrics_StringLights": "Fényfüzérek",
+    "UI_FloppyFabrics_Canopies": "Napellenzők és előtetők",
+    "UI_FloppyFabrics_Tents": "Sátrak és ponyvamenedékek",
+
     "UI_FloppyFabrics_FeaturesTitle": "Funkciók",
     "UI_FloppyFabrics_Interactions": "Emberek és járművek lökik az anyagot",
     "UI_FloppyFabrics_Interactions_Tooltip": "Játékosok, zombik, járművek és bútorok lökik az anyagot, ami rájuk omlik. Ki: csak szél.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "A függönyök mozognak, amíg az ablakuk nyitva vagy betörve van.",
     "UI_FloppyFabrics_CurtainLight": "Fény a függönyök mellett",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "A napfény vibrál a szobában, amikor a szél felemel egy függönyt.",
-    "UI_FloppyFabrics_Decorations": "Zászlófüzérek és fényfüzérek",
-    "UI_FloppyFabrics_Decorations_Tooltip": "A zászlófüzérek és fényfüzérek mozognak. Ki: az alapjátékhoz hasonlóan jelennek meg.",
-    "UI_FloppyFabrics_Canopies": "Napellenzők, ponyvák és tetők",
-    "UI_FloppyFabrics_Canopies_Tooltip": "A napellenzők, ponyvák és piaci standok tetői mozognak. Ki: az alapjátékhoz hasonlóan jelennek meg.",
     "UI_FloppyFabrics_SoundVolume": "Szövetek hangereje",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "A szövetek csattogása, susogása és pattogása a szélben, az egyes szövetek mozgását követve. A játék hangerejével skálázódik. 0 = ki."
 }

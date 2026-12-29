@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Distància de moviment (personalitzat)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Només amb Personalitzat. La tela a més d'aquest nombre de caselles de tu es queda quieta. Per defecte 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Teles que es mouen",
+    "UI_FloppyFabrics_Fabrics_Description": "Desmarca un tipus de tela per deixar-lo quiet, igual que al joc base. Tota la resta es continua movent.",
+    "UI_FloppyFabrics_Flags": "Banderes i estendards",
+    "UI_FloppyFabrics_Hangings": "Cortines d'hospital i d'escenari",
+    "UI_FloppyFabrics_Hangings_Tooltip": "També les tovalles d'altar i les tires del túnel de rentat.",
+    "UI_FloppyFabrics_Nets": "Xarxes esportives i d'entrenament",
+    "UI_FloppyFabrics_Decorations": "Banderoles",
+    "UI_FloppyFabrics_StringLights": "Garlandes de llums",
+    "UI_FloppyFabrics_Canopies": "Tendals i marquesines",
+    "UI_FloppyFabrics_Tents": "Tendes de campanya i refugis de lona",
+
     "UI_FloppyFabrics_FeaturesTitle": "Funcions",
     "UI_FloppyFabrics_Interactions": "Persones i vehicles empenyen la tela",
     "UI_FloppyFabrics_Interactions_Tooltip": "Jugadors, zombis, vehicles i mobles empenyen la tela, que cau per sobre d'ells. Desactivat: només vent.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Les cortines es mouen mentre la finestra és oberta o trencada.",
     "UI_FloppyFabrics_CurtainLight": "Llum a través de les cortines",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "La llum del dia parpelleja a l'habitació quan el vent aixeca una cortina.",
-    "UI_FloppyFabrics_Decorations": "Banderoles i garlandes de llums",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Les banderoles i les garlandes de llums es mouen. Desactivat: es dibuixen com al joc base.",
-    "UI_FloppyFabrics_Canopies": "Tendals, lones i marquesines",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Els tendals, les lones i les parades de mercat es mouen. Desactivat: es dibuixen com al joc base.",
     "UI_FloppyFabrics_SoundVolume": "Volum del so de les teles",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Teles que onegen, fan fru-fru i petarden amb el vent, seguint el moviment de cada tela. Escalat pel volum de so del joc. 0 = desactivat."
 }

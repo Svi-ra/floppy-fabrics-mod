@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Vzdálenost pohybu (vlastní)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Pouze s Vlastní. Látka dál než tolik polí od tebe zůstává v klidu. Výchozí 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Látky, které se hýbou",
+    "UI_FloppyFabrics_Fabrics_Description": "Zrušte zaškrtnutí a daný druh látky zůstane nehybný jako ve vanilla hře. Vše ostatní se hýbe dál.",
+    "UI_FloppyFabrics_Flags": "Vlajky a prapory",
+    "UI_FloppyFabrics_Hangings": "Nemocniční a divadelní závěsy",
+    "UI_FloppyFabrics_Hangings_Tooltip": "Také oltářní pokrývky a pásy v myčce aut.",
+    "UI_FloppyFabrics_Nets": "Sportovní a tréninkové sítě",
+    "UI_FloppyFabrics_Decorations": "Praporky",
+    "UI_FloppyFabrics_StringLights": "Světelné řetězy",
+    "UI_FloppyFabrics_Canopies": "Markýzy a stříšky",
+    "UI_FloppyFabrics_Tents": "Stany a přístřešky z plachty",
+
     "UI_FloppyFabrics_FeaturesTitle": "Funkce",
     "UI_FloppyFabrics_Interactions": "Lidé a vozidla tlačí do látky",
     "UI_FloppyFabrics_Interactions_Tooltip": "Hráči, zombie, vozidla a nábytek tlačí do látky a ta se přes ně překládá. Vyp.: pouze vítr.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Záclony se hýbou, dokud je jejich okno otevřené nebo rozbité.",
     "UI_FloppyFabrics_CurtainLight": "Světlo kolem záclon",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "Denní světlo se mihotá v místnosti, když vítr nadzvedne záclonu.",
-    "UI_FloppyFabrics_Decorations": "Praporky a světelné řetězy",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Praporky a světelné řetězy se pohybují. Vypnuto: vykreslí se jako ve vanilla hře.",
-    "UI_FloppyFabrics_Canopies": "Markýzy, plachty a stříšky",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Markýzy, plachty a stříšky tržních stánků se pohybují. Vypnuto: vykreslí se jako ve vanilla hře.",
     "UI_FloppyFabrics_SoundVolume": "Hlasitost látek",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Plácání, šustění a práskání látek ve větru podle pohybu každé látky. Řídí se hlasitostí zvuků hry. 0 = vypnuto."
 }

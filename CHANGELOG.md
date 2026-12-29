@@ -4,6 +4,15 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- **A switch for every kind of fabric** (D123, FF-11): flags and banners, window curtains, hospital and stage curtains,
+  awnings, tents, bunting, string lights, nets. A kind that is off goes back to vanilla completely: picture, cached layer,
+  cost and sound. Lua: `FloppyFabrics_category(id, bool)`; data: optional `category` in flags.json. In all 28 languages.
+
+### Changed
+- *Bunting and string lights* and *Awnings, tarps and canopies* are split in two each. A saved "off" applies to both halves
+  until the new switch is saved. `FloppyFabrics_decorations(bool)` and `FloppyFabrics_canopies(bool)` still switch both.
+
 ## [0.9.0] - 2026-12-27
 
 ### Changed

@@ -48,6 +48,13 @@ public final class FlagJson {
         FlagDef.Builder b = new FlagDef.Builder();
         b.source = source;
         b.sprite = str(e, "sprite", null);
+        String category = str(e, "category", null);
+        if (category != null) {
+            b.category = Category.byId(category);
+            if (b.category == null || b.category == Category.CURTAINS) { // curtains are generated, never listed (D64)
+                throw new IllegalArgumentException((b.sprite != null ? b.sprite : "?") + ": unknown category '" + category + "'");
+            }
+        }
         String kind = str(e, "kind", "wall");
         if ("drape".equalsIgnoreCase(kind)) { // a wall cloth over furniture (D82)
             b.kind = FlagDef.Kind.WALL;

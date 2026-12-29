@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Distance de mouvement (personnalisé)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Seulement avec Personnalisé. Le tissu situé à plus de ce nombre de cases de vous reste immobile. Par défaut 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Tissus animés",
+    "UI_FloppyFabrics_Fabrics_Description": "Décochez un type de tissu pour qu'il reste immobile, comme dans le jeu de base. Tout le reste continue de bouger.",
+    "UI_FloppyFabrics_Flags": "Drapeaux et bannières",
+    "UI_FloppyFabrics_Hangings": "Rideaux d'hôpital et de scène",
+    "UI_FloppyFabrics_Hangings_Tooltip": "Aussi les nappes d'autel et les lanières de station de lavage.",
+    "UI_FloppyFabrics_Nets": "Filets de sport et d'entraînement",
+    "UI_FloppyFabrics_Decorations": "Fanions",
+    "UI_FloppyFabrics_StringLights": "Guirlandes lumineuses",
+    "UI_FloppyFabrics_Canopies": "Auvents et marquises",
+    "UI_FloppyFabrics_Tents": "Tentes et abris en bâche",
+
     "UI_FloppyFabrics_FeaturesTitle": "Fonctionnalités",
     "UI_FloppyFabrics_Interactions": "Personnes et véhicules poussent le tissu",
     "UI_FloppyFabrics_Interactions_Tooltip": "Les joueurs, zombies, véhicules et meubles poussent le tissu et le font draper. Désactivé : vent uniquement.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Les rideaux bougent quand leur fenêtre est ouverte ou brisée.",
     "UI_FloppyFabrics_CurtainLight": "Lumière à travers les rideaux",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "La lumière du jour vacille dans la pièce quand le vent soulève un rideau.",
-    "UI_FloppyFabrics_Decorations": "Fanions et guirlandes lumineuses",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Les fanions et guirlandes lumineuses bougent. Désactivé : affichés comme dans le jeu de base.",
-    "UI_FloppyFabrics_Canopies": "Auvents, bâches et toiles",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Les auvents, bâches et toiles de marché bougent. Désactivé : affichés comme dans le jeu de base.",
     "UI_FloppyFabrics_SoundVolume": "Volume des tissus",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Claquements, froissements et coups secs des tissus au vent, selon le mouvement de chaque tissu. Suit le volume des sons du jeu. 0 = désactivé."
 }

@@ -33,6 +33,17 @@
     "UI_FloppyFabrics_SimDistance": "Bevægelsesafstand (brugerdefineret)",
     "UI_FloppyFabrics_SimDistance_Tooltip": "Kun med Brugerdefineret. Stof længere end så mange felter fra dig står stille. Standard 45.",
 
+    "UI_FloppyFabrics_FabricsTitle": "Stoffer, der bevæger sig",
+    "UI_FloppyFabrics_Fabrics_Description": "Fjern fluebenet for at holde en type stof i ro, som i basisspillet. Alt andet bevæger sig stadig.",
+    "UI_FloppyFabrics_Flags": "Flag og bannere",
+    "UI_FloppyFabrics_Hangings": "Hospitals- og scenetæpper",
+    "UI_FloppyFabrics_Hangings_Tooltip": "Også alterduge og strimler i bilvasken.",
+    "UI_FloppyFabrics_Nets": "Sports- og træningsnet",
+    "UI_FloppyFabrics_Decorations": "Vimpler",
+    "UI_FloppyFabrics_StringLights": "Lyskæder",
+    "UI_FloppyFabrics_Canopies": "Markiser og baldakiner",
+    "UI_FloppyFabrics_Tents": "Telte og presenningslæ",
+
     "UI_FloppyFabrics_FeaturesTitle": "Funktioner",
     "UI_FloppyFabrics_Interactions": "Folk og køretøjer skubber til stof",
     "UI_FloppyFabrics_Interactions_Tooltip": "Spillere, zombier, køretøjer og møbler skubber til stof, og stoffet lægger sig hen over dem. Fra: kun vind.",
@@ -40,10 +51,6 @@
     "UI_FloppyFabrics_Curtains_Tooltip": "Gardiner bevæger sig, mens deres vindue er åbent eller smadret.",
     "UI_FloppyFabrics_CurtainLight": "Lys forbi gardiner",
     "UI_FloppyFabrics_CurtainLight_Tooltip": "Dagslys flakker ind i rummet, når vinden løfter et gardin.",
-    "UI_FloppyFabrics_Decorations": "Vimpler og lyskæder",
-    "UI_FloppyFabrics_Decorations_Tooltip": "Vimpler og lyskæder bevæger sig. Fra: tegnes som i basisspillet.",
-    "UI_FloppyFabrics_Canopies": "Markiser, presenninger og baldakiner",
-    "UI_FloppyFabrics_Canopies_Tooltip": "Markiser, presenninger og markedsboder bevæger sig. Fra: tegnes som i basisspillet.",
     "UI_FloppyFabrics_SoundVolume": "Lydstyrke for stof",
     "UI_FloppyFabrics_SoundVolume_Tooltip": "Stof der blafrer, rasler og smælder i vinden og følger hvert stykke stofs egen bevægelse. Skaleres af spillets lydstyrke. 0 = fra."
 }

@@ -2,6 +2,7 @@ package pzmod.floppyfabrics;
 
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Set;
@@ -84,6 +85,25 @@ final class LayerRoute {
         }
         marked.clear();
         witnessName = null;
+    }
+
+    /**
+     * Clears the bit on the sprites we marked whose category has been switched off (D123).
+     * @return the number of sprites handed back
+     */
+    static int releaseSwitchedOff() {
+        Set<String> keep = new HashSet<>(FlagRegistry.perFrameSpriteNames());
+        int before = marked.size();
+        marked.entrySet().removeIf(e -> {
+            if (keep.contains(e.getKey())) return false;
+            IsoSprite s = e.getValue();
+            if (IsoSpriteManager.instance.namedMap.get(e.getKey()) == s) s.depthFlags = withoutTranslucent(s.depthFlags);
+            return true;
+        });
+        if (witnessName != null && !marked.containsKey(witnessName)) {
+            witnessName = marked.isEmpty() ? null : marked.keySet().iterator().next();
+        }
+        return before - marked.size();
     }
 
     static int markedCount() {

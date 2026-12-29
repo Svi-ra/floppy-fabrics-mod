@@ -44,8 +44,8 @@ final class Overlay {
         lines[4] = String.format(Locale.ROOT, "interactions %s   blocked %d (> %.2f m)   in contact %d   bodies near flags %d",
                 FloppyFabrics.interactions ? "on" : "off", Scheduler.lastBlocked, FloppyFabrics.blockHeight, Scheduler.lastContact,
                 Scheduler.lastBodies);
-        lines[5] = String.format(Locale.ROOT, "decorations %s   drawn %d  awake %d  stepped %d  bodies %d   strings %d  canopies %d",
-                FloppyFabrics.decorations ? "on" : "off", Decorations.lastDrawn, Decorations.lastAwake, Decorations.lastStepped,
+        lines[5] = String.format(Locale.ROOT, "off: %s   decorations drawn %d  awake %d  stepped %d  bodies %d   strings %d  canopies %d",
+                FloppyFabrics.offList(), Decorations.lastDrawn, Decorations.lastAwake, Decorations.lastStepped,
                 Decorations.lastBodies, Decorations.lineCount(), Decorations.canopyCount());
     }
 }
