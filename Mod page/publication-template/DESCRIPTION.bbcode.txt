@@ -1,4 +1,4 @@
-[h1]Floppy Fabrics[/h1]
+[img]https://raw.githubusercontent.com/Svi-ra/floppy-fabrics-mod/main/docs/images/hero.gif[/img]
 Have you ever noticed how unnatural fabric looks in the wind? Even in a heavy storm, with gusts tearing down the street, your curtains and the flags outside hang as if they were carved from stone.
 
 With this mod, wind is no longer something the game only tells you about. Now you can actually see it, and the world feels far more alive for it.
@@ -22,7 +22,7 @@ Your ZombieBuddy could not download its list of known authors (console.txt: [i]A
 [*][b]Strings, awnings and canopies:[/b] bunting and string lights swing on their strings (the glow of lit bulbs follows them); awnings and market canopies billow and flap in strong wind while their valances flutter.
 [*][b]Tents and shelters:[/b] tarp, camping and improvised tents, tarp and hide shelters, and the military tents (roof, gables and eaves) breathe in the wind and flap in a storm.
 [*][b]Nets:[/b] volleyball nets and the military training nets sway and give when you walk into them, each as one piece across its whole length.
-[*][b]Fence and doorway covers:[/b] sheets and tarps from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3785740658]Fence Sheets[/url] (see Compatible mods).
+[*][b]Fence and doorway covers:[/b] sheets and tarps from Fence Sheets (see Compatible mods).
 [/list]
 Every supported tile, with a preview picture, is listed in the [url=https://github.com/Svi-ra/floppy-fabrics-mod/blob/main/docs/TILE_REGISTRY.md]tile registry[/url].
 
